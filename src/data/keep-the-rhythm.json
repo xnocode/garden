@@ -82,7 +82,10 @@
       "2026-08-10",
       "2026-08-11",
       "2026-08-14",
-      "2026-09-20"
+      "2026-09-20",
+      "2026-10-19",
+      "2026-11-07",
+      "2026-11-12"
     ],
     "dailyActivity": [
       {
@@ -20479,7 +20482,7 @@
       },
       {
         "date": "2026-09-15",
-        "filePath": "Untitled.md",
+        "filePath": "Human.md",
         "wordCountStart": 0,
         "charCountStart": 0,
         "changes": [
@@ -20525,7 +20528,7 @@
       },
       {
         "date": "2026-09-20",
-        "filePath": "Untitled.md",
+        "filePath": "Human.md",
         "wordCountStart": 0,
         "charCountStart": 0,
         "changes": [
@@ -20539,7 +20542,7 @@
       },
       {
         "date": "2026-09-21",
-        "filePath": "Untitled.md",
+        "filePath": "Human.md",
         "wordCountStart": 2024,
         "charCountStart": 18594,
         "changes": [],
@@ -20561,7 +20564,7 @@
       },
       {
         "date": "2026-09-22",
-        "filePath": "Untitled.md",
+        "filePath": "Human.md",
         "wordCountStart": 2024,
         "charCountStart": 18594,
         "changes": [
@@ -20583,7 +20586,7 @@
       },
       {
         "date": "2026-09-23",
-        "filePath": "Untitled.md",
+        "filePath": "Human.md",
         "wordCountStart": 0,
         "charCountStart": 0,
         "changes": [],
@@ -20604,9 +20607,345 @@
         "charCountStart": 675,
         "changes": [],
         "id": 1273
+      },
+      {
+        "date": "2026-09-25",
+        "filePath": "python-loops.md",
+        "wordCountStart": 103,
+        "charCountStart": 675,
+        "changes": [],
+        "id": 1274
+      },
+      {
+        "date": "2026-09-25",
+        "filePath": "Human.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "15:45",
+            "w": 91,
+            "c": 533
+          },
+          {
+            "timeKey": "15:50",
+            "w": 8,
+            "c": 56
+          }
+        ],
+        "id": 1275
+      },
+      {
+        "date": "2026-10-07",
+        "filePath": "python-loops.md",
+        "wordCountStart": 103,
+        "charCountStart": 643,
+        "changes": [],
+        "id": 1276
+      },
+      {
+        "date": "2026-10-14",
+        "filePath": "python-loops.md",
+        "wordCountStart": 103,
+        "charCountStart": 643,
+        "changes": [],
+        "id": 1277
+      },
+      {
+        "date": "2026-10-19",
+        "filePath": "about.md",
+        "wordCountStart": 292,
+        "charCountStart": 1666,
+        "changes": [],
+        "id": 1278
+      },
+      {
+        "date": "2026-10-19",
+        "filePath": "books.md",
+        "wordCountStart": 351,
+        "charCountStart": 3125,
+        "changes": [],
+        "id": 1279
+      },
+      {
+        "date": "2026-10-19",
+        "filePath": "apna-time.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "10:50",
+            "w": 20,
+            "c": 148
+          },
+          {
+            "timeKey": "10:55",
+            "w": 27,
+            "c": 148
+          },
+          {
+            "timeKey": "11:00",
+            "w": 20,
+            "c": 522
+          },
+          {
+            "timeKey": "11:05",
+            "w": 2,
+            "c": 0
+          },
+          {
+            "timeKey": "11:20",
+            "w": 8635,
+            "c": 49130
+          },
+          {
+            "timeKey": "11:30",
+            "w": -900,
+            "c": -7856
+          },
+          {
+            "timeKey": "11:35",
+            "w": -18,
+            "c": 0
+          },
+          {
+            "timeKey": "11:45",
+            "w": 86,
+            "c": 850
+          },
+          {
+            "timeKey": "11:50",
+            "w": -8,
+            "c": 63
+          },
+          {
+            "timeKey": "11:55",
+            "w": 87,
+            "c": 695
+          },
+          {
+            "timeKey": "12:00",
+            "w": -94,
+            "c": -695
+          },
+          {
+            "timeKey": "12:05",
+            "w": 11,
+            "c": 53
+          },
+          {
+            "timeKey": "12:10",
+            "w": -49,
+            "c": -353
+          },
+          {
+            "timeKey": "12:30",
+            "w": -53,
+            "c": -349
+          }
+        ],
+        "id": 1280
+      },
+      {
+        "date": "2026-10-19",
+        "filePath": "ai-and-ml-index.md",
+        "wordCountStart": 146,
+        "charCountStart": 2230,
+        "changes": [],
+        "id": 1281
+      },
+      {
+        "date": "2026-10-22",
+        "filePath": "apna-time.md",
+        "wordCountStart": 7766,
+        "charCountStart": 42356,
+        "changes": [],
+        "id": 1282
+      },
+      {
+        "date": "2026-10-23",
+        "filePath": "apna-time.md",
+        "wordCountStart": 7766,
+        "charCountStart": 42356,
+        "changes": [
+          {
+            "timeKey": "22:05",
+            "w": -1,
+            "c": 0
+          },
+          {
+            "timeKey": "22:10",
+            "w": -1,
+            "c": 0
+          },
+          {
+            "timeKey": "22:25",
+            "w": -1,
+            "c": 0
+          },
+          {
+            "timeKey": "22:30",
+            "w": -1,
+            "c": 0
+          },
+          {
+            "timeKey": "23:45",
+            "w": -1,
+            "c": 0
+          },
+          {
+            "timeKey": "23:50",
+            "w": -1,
+            "c": 0
+          }
+        ],
+        "id": 1283
+      },
+      {
+        "date": "2026-10-24",
+        "filePath": "apna-time.md",
+        "wordCountStart": 7760,
+        "charCountStart": 42356,
+        "changes": [
+          {
+            "timeKey": "10:55",
+            "w": -6,
+            "c": 0
+          },
+          {
+            "timeKey": "18:25",
+            "w": -9,
+            "c": 0
+          },
+          {
+            "timeKey": "19:05",
+            "w": -8,
+            "c": 0
+          }
+        ],
+        "id": 1284
+      },
+      {
+        "date": "2026-11-06",
+        "filePath": "apna-time.md",
+        "wordCountStart": 7737,
+        "charCountStart": 42356,
+        "changes": [],
+        "id": 1285
+      },
+      {
+        "date": "2026-11-06",
+        "filePath": "file:/home/ridoy/.gemini/antigravity/brain/609d5f03-b18f-4168-a224-0b5481f3be72/python_campus_share_architecture.md",
+        "wordCountStart": 1336,
+        "charCountStart": 13117,
+        "changes": [],
+        "id": 1286
+      },
+      {
+        "date": "2026-11-07",
+        "filePath": "file:/home/ridoy/.gemini/antigravity/brain/609d5f03-b18f-4168-a224-0b5481f3be72/python_campus_share_architecture.md",
+        "wordCountStart": 1336,
+        "charCountStart": 13117,
+        "changes": [],
+        "id": 1287
+      },
+      {
+        "date": "2026-11-07",
+        "filePath": "Untitled.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "00:40",
+            "w": 48,
+            "c": 304
+          },
+          {
+            "timeKey": "01:05",
+            "w": 920,
+            "c": 6232
+          },
+          {
+            "timeKey": "01:10",
+            "w": 213,
+            "c": 1388
+          },
+          {
+            "timeKey": "01:15",
+            "w": 15,
+            "c": 125
+          }
+        ],
+        "id": 1288
+      },
+      {
+        "date": "2026-11-08",
+        "filePath": "Untitled.md",
+        "wordCountStart": 1196,
+        "charCountStart": 8049,
+        "changes": [
+          {
+            "timeKey": "19:20",
+            "w": 11,
+            "c": 63
+          }
+        ],
+        "id": 1289
+      },
+      {
+        "date": "2026-11-12",
+        "filePath": "Untitled.md",
+        "wordCountStart": 1207,
+        "charCountStart": 8112,
+        "changes": [
+          {
+            "timeKey": "10:25",
+            "w": 783,
+            "c": 6780
+          },
+          {
+            "timeKey": "10:45",
+            "w": -40,
+            "c": 3657
+          },
+          {
+            "timeKey": "12:45",
+            "w": 258,
+            "c": 1787
+          }
+        ],
+        "id": 1290
+      },
+      {
+        "date": "2026-11-16",
+        "filePath": "Untitled.md",
+        "wordCountStart": 2208,
+        "charCountStart": 20336,
+        "changes": [
+          {
+            "timeKey": "19:55",
+            "w": -2208,
+            "c": -20336
+          }
+        ],
+        "id": 1291
+      },
+      {
+        "date": "2026-11-19",
+        "filePath": "compounding-knowledge.md",
+        "wordCountStart": 394,
+        "charCountStart": 2353,
+        "changes": [],
+        "id": 1292
+      },
+      {
+        "date": "2026-11-20",
+        "filePath": "compounding-knowledge.md",
+        "wordCountStart": 394,
+        "charCountStart": 2353,
+        "changes": [],
+        "id": 1293
       }
-    ],
-    "wholeVaultWordCount": 45345,
-    "wholeVaultCharCount": 373185
+    ]
   }
 }

@@ -10,8 +10,8 @@ books:
     author: "Ridoy"
     category: "Architecture"
     cover: "https://images.unsplash.com/photo-1541888946425-d0fbb18f15f8?q=80&w=800&auto=format&fit=crop"
-    link: "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms/view?usp=sharing"
-    pages: "128 pages"
+    link: "https://drive.google.com/file/d/1UDHDeG_hDj-eH9XaPCnrRNOBKGH0vIjU/view?usp=sharing"
+    pages: "24 pages"
     color: "#86bfa8"
     description: "Illustrated eco-design notebook featuring architectural line sketches, urban perspectives, and historical monuments of Budapest."
     tags: [architecture, design, sketches]

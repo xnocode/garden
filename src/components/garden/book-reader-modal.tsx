@@ -19,6 +19,7 @@ import {
   RefreshCw,
   Eye,
   Sparkles,
+  ExternalLink,
 } from "lucide-react";
 
 interface BookReaderModalProps {
@@ -184,6 +185,30 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
               )}
             </button>
 
+            {/* Open Direct Link in New Tab */}
+            <button
+              type="button"
+              onClick={openDirectLink}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface hover:bg-surface-2 text-muted-foreground hover:text-garden hover:border-garden/40 transition-colors"
+              title={`Open in ${cloud.providerName}`}
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+            </button>
+
+            {/* Direct Download */}
+            {cloud.downloadUrl && (
+              <a
+                href={cloud.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface hover:bg-surface-2 text-muted-foreground hover:text-garden hover:border-garden/40 transition-colors"
+                title="Download directly"
+              >
+                <Download className="h-3.5 w-3.5" />
+              </a>
+            )}
+
             {/* Toggle Fullscreen */}
             <button
               type="button"
@@ -213,14 +238,19 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
         {/* ── MODAL BODY: SPLIT VIEW ──────────────────────────────────── */}
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border overflow-hidden">
           
-          {/* ── LEFT PANE: BOOK DETAILS, SYNOPSIS & SIDE LINK PANEL ────── */}
+          {/* ── LEFT PANE: BOOK DETAILS, SYNOPSIS & ARCHIVAL METADATA ──── */}
           <div
             className={`lg:col-span-4 p-5 sm:p-6 overflow-y-auto space-y-6 bg-surface/30 ${
               activeTab === "details" ? "block" : "hidden lg:block"
             }`}
           >
-            {/* Book Cover Preview Thumbnail or Styled Hardcover Fallback */}
-            <div className="relative w-full max-w-[190px] mx-auto aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border border-border bg-surface-2 flex flex-col transform-gpu">
+            {/* Realistic Archival Hardcover Book Preview */}
+            <div className="relative w-44 sm:w-48 aspect-[3/4.2] mx-auto rounded-r-xl rounded-l-xs overflow-hidden shadow-2xl border border-black/20 dark:border-white/10 flex flex-col transform-gpu transition-all">
+              {/* Spine Crease & Shadow */}
+              <div className="absolute left-0 top-0 bottom-0 w-3.5 z-20 pointer-events-none bg-gradient-to-r from-black/40 via-black/15 to-transparent border-r border-black/10" />
+              {/* Gloss Specular Highlight */}
+              <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-tr from-transparent via-white/5 to-white/15 opacity-80" />
+
               {hasValidCover ? (
                 <>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -231,32 +261,37 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
                     onError={() => setCoverError(true)}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10 rounded-2xl pointer-events-none" />
+                  <div className="absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10 rounded-r-xl pointer-events-none" />
                 </>
               ) : (
                 <div
-                  className="w-full h-full p-4 flex flex-col justify-between text-white"
+                  className="w-full h-full p-4 flex flex-col justify-between text-white relative select-none"
                   style={{ backgroundColor: coverBg }}
                 >
-                  <div className="w-2.5 h-full absolute left-0 top-0 bottom-0 bg-black/25 pointer-events-none" />
-                  <div>
-                    <span className="text-[9px] uppercase tracking-widest font-mono opacity-80">
+                  {/* Header Title on Spine Cover */}
+                  <div className="pt-2 pl-2 z-10">
+                    <span className="font-mono text-[9px] uppercase tracking-widest opacity-75 block">
                       {book.category || "Notebook"}
                     </span>
-                    <h4 className="font-serif text-sm font-bold leading-tight mt-1 line-clamp-3">
+                    <h4 className="font-serif text-sm sm:text-base font-bold leading-snug mt-1.5 line-clamp-3 drop-shadow-sm">
                       {book.title}
                     </h4>
+                    {book.author && (
+                      <p className="text-[11px] italic opacity-85 mt-1">
+                        by {book.author}
+                      </p>
+                    )}
                   </div>
-                  <div className="py-2 px-3 rounded-lg bg-black/20 backdrop-blur-xs text-[10px] space-y-1">
-                    <p className="line-clamp-2 italic opacity-90">
-                      {book.description || "Manuscript & Derivations"}
-                    </p>
-                    <div className="flex items-center justify-between text-[9px] font-mono opacity-75">
-                      <span>{book.pages || "Notes"}</span>
-                      <span>{book.author || "Archive"}</span>
-                    </div>
+
+                  {/* Kraft Belly-Band Wrap */}
+                  <div className="relative -mx-4 my-auto py-2.5 px-4 bg-[#e8decb] text-[#2c2419] dark:bg-[#c9b89e] dark:text-[#1e170e] border-y border-black/15 shadow-sm z-10 flex items-center justify-between font-mono text-[9px] uppercase tracking-wider">
+                    <span>{book.pages || "Notes"}</span>
+                    <span className="opacity-40">·</span>
+                    <span className="truncate max-w-[90px]">{book.category || "Manuscript"}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[9px] font-mono opacity-70">
+
+                  {/* Footer Seal */}
+                  <div className="flex items-center justify-between text-[9px] font-mono opacity-70 z-10 pl-2">
                     <span>Garden Library</span>
                     <Sparkles className="h-3 w-3" />
                   </div>
@@ -264,105 +299,81 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
               )}
             </div>
 
-            {/* ── PROMINENT SIDE LINK ICON BOX ──────────────────────────── */}
-            <div className="rounded-2xl border border-garden/30 bg-garden/10 p-4 space-y-3 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-garden flex items-center gap-1.5">
-                  <Cloud className="h-3.5 w-3.5" />
-                  {cloud.providerName}
+            {/* Editorial Title & Author Info */}
+            <div className="space-y-1.5 pt-1">
+              {book.category && (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-garden/10 text-garden border border-garden/25 font-mono text-[10px] uppercase tracking-wider font-semibold">
+                  {book.category}
                 </span>
-                <span className="text-[10px] font-mono text-muted-foreground">
-                  Cloud Resource
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={openDirectLink}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-garden px-4 py-2.5 text-xs sm:text-sm font-semibold text-garden-foreground hover:bg-garden-hover shadow-md transition-all transform hover:scale-[1.01] active:scale-[0.99]"
-              >
-                <ArrowUpRight className="h-4 w-4" />
-                Open in {cloud.providerName}
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={copyCloudLink}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-border bg-surface py-1.5 text-xs text-muted-foreground hover:text-foreground hover:border-garden/40 transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3 w-3 text-garden" />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" />
-                      Copy Link
-                    </>
-                  )}
-                </button>
-
-                {cloud.downloadUrl && (
-                  <a
-                    href={cloud.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-border bg-surface py-1.5 text-xs text-muted-foreground hover:text-foreground hover:border-garden/40 transition-colors"
-                  >
-                    <Download className="h-3 w-3" />
-                    Download
-                  </a>
-                )}
-              </div>
-            </div>
-
-            {/* Title & Author Info */}
-            <div>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-garden">
-                {book.category || "Notebook & Reference"}
-              </span>
-              <h3 className="mt-1 font-serif text-xl font-bold text-heading leading-snug">
+              )}
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-heading leading-tight tracking-tight">
                 {book.title}
               </h3>
-              {book.author && (
-                <p className="mt-1 text-sm text-muted-foreground font-medium">
-                  By <span className="text-foreground">{book.author}</span>
-                </p>
-              )}
             </div>
 
-            {/* Description / Summary */}
+            {/* Archival Specifications Grid */}
+            <div className="grid grid-cols-2 gap-2.5 p-3 rounded-xl border border-border/70 bg-surface/50 text-xs">
+              <div className="space-y-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
+                  Author
+                </span>
+                <span className="font-medium text-foreground text-xs truncate block">
+                  {book.author || "Archival"}
+                </span>
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
+                  Pages
+                </span>
+                <span className="font-medium text-foreground text-xs font-mono">
+                  {book.pages || "Manuscript"}
+                </span>
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
+                  Category
+                </span>
+                <span className="font-medium text-foreground text-xs truncate block">
+                  {book.category || "General"}
+                </span>
+              </div>
+              <div className="space-y-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
+                  Storage
+                </span>
+                <span className="font-medium text-foreground text-xs flex items-center gap-1.5 truncate">
+                  <Cloud className="h-3 w-3 text-garden shrink-0" />
+                  <span className="truncate">{cloud.providerName}</span>
+                </span>
+              </div>
+            </div>
+
+            {/* About / Description */}
             {book.description && (
-              <div className="rounded-xl border border-border/80 bg-surface/60 p-4">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1.5">
-                  <FileText className="h-3.5 w-3.5 text-garden" />
-                  Synopsis & Notes
-                </h4>
-                <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-line">
+              <div className="space-y-1.5 pt-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground block">
+                  About
+                </span>
+                <p className="text-xs text-muted-foreground leading-relaxed">
                   {book.description}
                 </p>
               </div>
             )}
 
-            {/* Tags */}
+            {/* Tags / Subjects */}
             {book.tags && book.tags.length > 0 && (
-              <div>
-                <div className="text-[10px] uppercase font-mono text-muted-foreground mb-2">
-                  Keywords & Subjects
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {book.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="inline-flex items-center gap-1 font-mono text-xs rounded-md bg-surface-2 px-2 py-0.5 text-garden/90 border border-border"
-                    >
-                      <Tag className="h-2.5 w-2.5" />
-                      {t}
-                    </span>
-                  ))}
-                </div>
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/40">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground/60 mr-0.5">
+                  Tags:
+                </span>
+                {book.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="font-mono text-[11px] text-muted-foreground hover:text-garden transition-colors cursor-default"
+                  >
+                    #{t}
+                  </span>
+                ))}
               </div>
             )}
           </div>
@@ -385,7 +396,7 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
                   setIframeLoaded(false);
                   setIframeKey((k) => k + 1);
                 }}
-                className="hover:text-foreground inline-flex items-center gap-1 text-[11px]"
+                className="hover:text-foreground inline-flex items-center gap-1 text-[11px] transition-colors"
                 title="Reload viewer"
               >
                 <RefreshCw className="h-3 w-3" />
@@ -395,7 +406,7 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
 
             {/* Embedded Iframe Reader */}
             {cloud.embedUrl ? (
-              <div className="relative w-full h-full flex-1 min-h-0">
+              <div className="relative w-full h-full flex-1 min-h-0 overflow-hidden">
                 {(!iframeLoaded || !iframeReady) && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface z-10 transition-opacity duration-200">
                     <div className="h-7 w-7 animate-spin rounded-full border-2 border-garden border-t-transparent" />
@@ -416,7 +427,11 @@ export function BookReaderModal({ book, onClose }: BookReaderModalProps) {
                     key={iframeKey}
                     src={cloud.embedUrl}
                     title={book.title}
-                    className="w-full h-full border-0"
+                    className={`w-full border-0 ${
+                      cloud.provider === "google-drive"
+                        ? "-mt-[54px] h-[calc(100%+54px)]"
+                        : "h-full"
+                    }`}
                     loading="lazy"
                     allow="autoplay; encrypted-media; fullscreen; clipboard-read; clipboard-write;"
                     sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-presentation"

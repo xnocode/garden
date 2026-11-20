@@ -1,5 +1,18 @@
 [
   {
+    "version": "v1.6.0",
+    "date": "2026-11-20",
+    "title": "Manuscript Reader Refinement & Automatic PDF Page Count",
+    "badge": "READER",
+    "category": "feature",
+    "changes": [
+      "Redesigned the interactive Manuscript & Book reader modal with a realistic 3D hardcover presentation, clean archival specifications grid, and publisher-grade typography",
+      "Added direct PDF download button in the modal toolbar with support for Google Drive attachment streaming",
+      "Automated PDF page count detection during publish to automatically extract and update accurate page counts for linked cloud documents",
+      "Cleaned up redundant action buttons and eliminated Google Drive default viewer UI clutter"
+    ]
+  },
+  {
     "version": "v1.5.0",
     "date": "2026-09-24",
     "title": "Taskwarrior Analytics Dashboard",
