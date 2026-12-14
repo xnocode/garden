@@ -199,14 +199,6 @@ export function GraphView({
     st.idToIndex = idToIndex;
     st.frame = 0;
     st.running = true;
-
-    // Fit full graph neatly inside compact sidebar boxes (<= 340px wide)
-    if (st.width > 0 && st.width <= 340 && simNodes.length > 15) {
-      const fitScale = 0.55;
-      st.scale = fitScale;
-      st.offsetX = (st.width / 2) * (1 - fitScale);
-      st.offsetY = (st.height / 2) * (1 - fitScale);
-    }
   }, [nodes, edges, height, sized]);
 
   /** Mount-once effect: sizing, animation loop, all canvas listeners. */
@@ -249,7 +241,7 @@ export function GraphView({
     };
 
     const nodeRadius = (node: SimNode) => {
-      const base = Math.min(6.5, 2.5 + node.degree * 0.55);
+      const base = Math.min(8.5, 3 + node.degree * 0.75);
       const isCurrent = currentSlugRef.current === node.id;
       return isCurrent ? base + 1 : base;
     };
@@ -449,7 +441,7 @@ export function GraphView({
       ctx.font = LABEL_FONT;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      const showAll = st.scale > 0.8;
+      const showAll = st.scale > 0.7;
       for (let i = 0; i < ns.length; i++) {
         const node = ns[i];
         const isHovered = i === hovered;
