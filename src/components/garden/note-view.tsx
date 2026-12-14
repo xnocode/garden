@@ -23,10 +23,8 @@ import type { NoteDetail, GraphData } from "@/lib/notes";
 import { TableOfContents, extractToc } from "./table-of-contents";
 import { LocalGraph } from "./local-graph";
 import { Backlinks } from "./backlinks";
-import { RelatedNotes } from "./related-notes";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
-import { CommentsSection } from "./comments-section";
 import { BooksGallery } from "./books-gallery";
 import { fetchNoteDetail } from "./note-loader";
 import { useUIStore } from "@/lib/ui-store";
@@ -688,24 +686,12 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             )}
           </nav>
 
-          {/* Related notes */}
-          {note.related.length > 0 && (
-            <div className="mt-8">
-              <RelatedNotes notes={note.related} />
-            </div>
-          )}
-
           {/* Backlinks */}
           {note.backlinks.length > 0 && (
             <div className="mt-8">
               <Backlinks backlinks={note.backlinks} currentSlug={note.slug} />
             </div>
           )}
-
-          {/* Native In-House Discussion / Comments Section */}
-          <div className="mt-8">
-            <CommentsSection noteSlug={note.slug} />
-          </div>
       </>
 
       {/* Stats footer */}
