@@ -15,32 +15,18 @@ This note explains **exactly** how posting works in **Vault** (`xnocode/vault`).
 
 There are **two stages**: LOCAL (preview on your computer) and LIVE (deploy to `https://xnocode.vercel.app`).
 
-```text
-LOCAL (your computer):
-┌─────────────┐     ┌──────────────┐     ┌─────────────────────────┐
-│  You write  │ ──> │   content/   │ ──> │ src/data/ +             │
-│  in Obsidian│     │  (markdown)  │     │ public/notes/<slug>.json│
-└─────────────┘     └──────────────┘     └─────────────────────────┘
-                      ↑                      ↑
-                      │                      │
-                 You save files        bun run publish
-                                        ↓
-                     ┌──────────────┐
-                     │  localhost:  │  ← bun run dev
-                     │  3000        │
-                     └──────────────┘
+```mermaid
+flowchart LR
+  subgraph Local["Local (Your Computer)"]
+    A["Write in Obsidian\n(content/)"] -->|"bun run publish"| B["Static JSON\n(src/data/ + public/notes/)"]
+    B -->|"bun run dev"| C["localhost:3000"]
+  end
 
-LIVE (the internet):
-┌───────────────┐     ┌──────────────┐     ┌──────────────┐
-│ bun run deploy│ ──> │   GitHub     │ ──> │   Vercel     │
-│  (git push)   │     │ xnocode/vault│     │  (auto-build │
-│               │     │              │     │   + deploy)  │
-└───────────────┘     └──────────────┘     └──────────────┘
-                                                  ↓
-                                            ┌───────────────────┐
-                                            │ xnocode.vercel.app│
-                                            │     (HTTPS)       │
-                                            └───────────────────┘
+  subgraph Live["Live (Internet)"]
+    B -->|"bun run deploy (git push)"| D["GitHub\n(xnocode/vault)"]
+    D -->|"Auto-build"| E["Vercel"]
+    E --> F["https://xnocode.vercel.app"]
+  end
 ```
 
 **Local** is for you — write, preview, iterate. **Live** is for readers — push to GitHub, Vercel builds and deploys automatically.
