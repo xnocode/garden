@@ -1,50 +1,50 @@
 {
-  "generatedAt": "2026-12-14T16:13:43.842Z",
-  "summary": [
-    {
-      "project": "cpp",
-      "remaining": 49,
-      "avgAge": "9w",
-      "completePct": 12
-    }
-  ],
+  "generatedAt": "2026-12-14T17:08:59.644Z",
+  "summary": [],
   "ghistoryMonthly": [
     {
       "year": "2026",
       "month": "July",
-      "added": 34,
+      "added": 31,
       "completed": 0,
-      "deleted": 23
+      "deleted": 21
     },
     {
       "year": "2026",
       "month": "August",
-      "added": 18,
+      "added": 16,
       "completed": 0,
-      "deleted": 23
+      "deleted": 20
     },
     {
       "year": "2026",
       "month": "September",
-      "added": 41,
-      "completed": 3,
-      "deleted": 11
+      "added": 36,
+      "completed": 0,
+      "deleted": 13
     },
     {
       "year": "2026",
       "month": "October",
       "added": 3,
-      "completed": 1,
-      "deleted": 2
+      "completed": 0,
+      "deleted": 3
+    },
+    {
+      "year": "2026",
+      "month": "December",
+      "added": 0,
+      "completed": 0,
+      "deleted": 28
     }
   ],
   "ghistoryAnnual": [
     {
       "year": "2026",
       "month": "",
-      "added": 44,
-      "completed": 2,
-      "deleted": 27
+      "added": 37,
+      "completed": 0,
+      "deleted": 37
     }
   ],
   "historyMonthly": [
@@ -68,25 +68,33 @@
       "year": "2026",
       "month": "September",
       "added": 64,
-      "completed": 6,
-      "deleted": 18,
+      "completed": 0,
+      "deleted": 24,
       "net": 40
     },
     {
       "year": "2026",
       "month": "October",
       "added": 6,
-      "completed": 2,
-      "deleted": 4,
+      "completed": 0,
+      "deleted": 6,
       "net": 0
+    },
+    {
+      "year": "2026",
+      "month": "December",
+      "added": 0,
+      "completed": 0,
+      "deleted": 49,
+      "net": -49
     },
     {
       "year": "",
       "month": "Average",
-      "added": 38,
-      "completed": 2,
-      "deleted": 23,
-      "net": 12,
+      "added": 30,
+      "completed": 0,
+      "deleted": 30,
+      "net": 0,
       "isAverage": true
     }
   ],
@@ -95,289 +103,46 @@
       "year": "2026",
       "month": "",
       "added": 152,
-      "completed": 8,
-      "deleted": 95,
-      "net": 49
+      "completed": 0,
+      "deleted": 152,
+      "net": 0
     },
     {
       "year": "",
       "month": "Average",
       "added": 152,
-      "completed": 8,
-      "deleted": 95,
-      "net": 49,
+      "completed": 0,
+      "deleted": 152,
+      "net": 0,
       "isAverage": true
     }
   ],
   "burndownDaily": {
     "title": "Daily Burndown",
-    "netFixRate": "0.1/d",
-    "estimatedCompletion": "2027-11-15 (11mo)",
-    "dataPoints": [
-      {
-        "label": "24",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "25",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "26",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "27",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "28",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "29",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "30",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "01",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "02",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "03",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "04",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "05",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "06",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "07",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "08",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "09",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "10",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "11",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "12",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "13",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      },
-      {
-        "label": "14",
-        "pending": 8,
-        "started": 0,
-        "done": 3
-      }
-    ]
+    "netFixRate": "-",
+    "estimatedCompletion": "",
+    "dataPoints": []
   },
   "burndownMonthly": {
     "title": "Monthly Burndown",
-    "netFixRate": "0.1/d",
-    "estimatedCompletion": "2027-11-15 (11mo)",
-    "dataPoints": [
-      {
-        "label": "09",
-        "pending": 11,
-        "started": 0,
-        "done": 1
-      },
-      {
-        "label": "10",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "11",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "12",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      }
-    ]
+    "netFixRate": "-",
+    "estimatedCompletion": "",
+    "dataPoints": []
   },
   "burndownWeekly": {
     "title": "Weekly Burndown",
-    "netFixRate": "0.1/d",
-    "estimatedCompletion": "2027-11-15 (11mo)",
-    "dataPoints": [
-      {
-        "label": "W36",
-        "pending": 11,
-        "started": 0,
-        "done": 1
-      },
-      {
-        "label": "W37",
-        "pending": 11,
-        "started": 0,
-        "done": 1
-      },
-      {
-        "label": "W38",
-        "pending": 11,
-        "started": 0,
-        "done": 1
-      },
-      {
-        "label": "W39",
-        "pending": 11,
-        "started": 0,
-        "done": 1
-      },
-      {
-        "label": "W40",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W41",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W42",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W43",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W44",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W45",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W46",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W47",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W48",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W49",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      },
-      {
-        "label": "W50",
-        "pending": 11,
-        "started": 0,
-        "done": 2
-      }
-    ]
+    "netFixRate": "-",
+    "estimatedCompletion": "",
+    "dataPoints": []
   },
   "raw": {
-    "summary": "\nProject Remaining Avg age Complete 0%                        100%\n------- --------- ------- -------- ------------------------------\ncpp            49      9w      12% ===\n\n1 projects\n",
-    "ghistoryMonthly": "\nYear Month     Number Added/Completed/Deleted\n---- --------- ----------------------------------------------------------------\n2026 July             ++++++++++++++++++++++++++++++++++-----------------------\n     August                           ++++++++++++++++++-----------------------\n     September +++++++++++++++++++++++++++++++++++++++++XXX-----------\n     October                                         +++X--\n\nLegend: + Added, X Completed, - Deleted\n",
-    "ghistoryAnnual": "\nYear Number Added/Completed/Deleted\n---- -------------------------------------------------------------------------\n2026 ++++++++++++++++++++++++++++++++++++++++++++XX---------------------------\n\nLegend: + Added, X Completed, - Deleted\n",
-    "historyMonthly": "\nYear Month     Added Completed Deleted Net\n---- --------- ----- --------- ------- ---\n2026 July         54         0      37  17\n     August       28         0      36  -8\n     September    64         6      18  40\n     October       6         2       4   0\n\n     Average      38         2      23  12\n\n",
-    "historyAnnual": "\nYear    Added Completed Deleted Net\n------- ----- --------- ------- ---\n2026      152         8      95  49\n\nAverage   152         8      95  49\n\n",
-    "burndownDaily": "                                 Daily Burndown\n80 |\n   |\n   |\n   |  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .\n   |  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .\n   |  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    . Done\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X    + Started\n40 |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X    X Pending\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n 0 +----------------------------------------------------------------\n     24 25 26 27 28 29 30 01 02 03 04 05 06 07 08 09 10 11 12 13 14\n     Nov                  Dec\n\n   Net Fix Rate:         0.1/d\n   Estimated completion: 2027-11-15 (11mo)\n",
-    "burndownMonthly": "                                Monthly Burndown\n60 |\n   |                                                        .  .  .\n   |                                                     .  .  .  .\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X    . Done\n   |                                                     X  X  X  X    + Started\n30 |                                                     X  X  X  X    X Pending\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n   |                                                     X  X  X  X\n 0 +----------------------------------------------------------------\n     04 05 06 07 08 09 10 11 12 01 02 03 04 05 06 07 08 09 10 11 12\n     2025                       2026\n\n   Net Fix Rate:         0.1/d\n   Estimated completion: 2027-11-15 (11mo)\n",
-    "burndownWeekly": "                                Weekly Burndown\n60 |\n   |                                .  .  .  .  .  .  .  .  .  .  .\n   |                    .  .  .  .  .  .  .  .  .  .  .  .  .  .  .\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X    . Done\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X    + Started\n30 |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X    X Pending\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n   |                    X  X  X  X  X  X  X  X  X  X  X  X  X  X  X\n 0 +----------------------------------------------------------------\n     30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50\n     2026\n\n    Net Fix Rate:         0.1/d\n    Estimated completion: 2027-11-15 (11mo)\n"
+    "summary": "No projects.\n",
+    "ghistoryMonthly": "\nYear Month     Number Added/Completed/Deleted\n---- --------- ----------------------------------------------------------------\n2026 July           +++++++++++++++++++++++++++++++---------------------\n     August                        ++++++++++++++++--------------------\n     September ++++++++++++++++++++++++++++++++++++-------------\n     October                                    +++---\n     December                                      ----------------------------\n\nLegend: + Added, X Completed, - Deleted\n",
+    "ghistoryAnnual": "\nYear Number Added/Completed/Deleted\n---- --------------------------------------------------------------------------\n2026 +++++++++++++++++++++++++++++++++++++-------------------------------------\n\nLegend: + Added, X Completed, - Deleted\n",
+    "historyMonthly": "\nYear Month     Added Completed Deleted Net\n---- --------- ----- --------- ------- ---\n2026 July         54         0      37  17\n     August       28         0      36  -8\n     September    64         0      24  40\n     October       6         0       6   0\n     December      0         0      49 -49\n\n     Average      30         0      30   0\n\n",
+    "historyAnnual": "\nYear    Added Completed Deleted Net\n------- ----- --------- ------- ---\n2026      152         0     152   0\n\nAverage   152         0     152   0\n\n",
+    "burndownDaily": "                                 Daily Burndown\n2 |\n  |\n  |\n  |\n  |\n  |                                                                    . Done\n  |                                                                    + Started\n1 |                                                                    X Pending\n  |\n  |\n  |\n  |\n  |\n  |\n  |\n0 +-----------------------------------------------------------------\n    24 25 26 27 28 29 30 01 02 03 04 05 06 07 08 09 10 11 12 13 14\n    Nov                  Dec\n\n  Net Fix Rate:         -\n\n",
+    "burndownMonthly": "                                Monthly Burndown\n2 |\n  |\n  |\n  |\n  |\n  |                                                                    . Done\n  |                                                                    + Started\n1 |                                                                    X Pending\n  |\n  |\n  |\n  |\n  |\n  |\n  |\n0 +-----------------------------------------------------------------\n    04 05 06 07 08 09 10 11 12 01 02 03 04 05 06 07 08 09 10 11 12\n    2025                       2026\n\n  Net Fix Rate:         -\n\n",
+    "burndownWeekly": "                                Weekly Burndown\n2 |\n  |\n  |\n  |\n  |\n  |                                                                    . Done\n  |                                                                    + Started\n1 |                                                                    X Pending\n  |\n  |\n  |\n  |\n  |\n  |\n  |\n0 +-----------------------------------------------------------------\n    30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50\n    2026\n\n   Net Fix Rate:         -\n\n"
   }
 }
