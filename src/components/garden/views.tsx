@@ -231,7 +231,11 @@ export function SeriesListView({ series }: { series: SeriesEntry[] }) {
           {series.map((s) => (
             <GardenLink
               key={s.name}
-              href={`/?view=series&name=${encodeURIComponent(s.name)}`}
+              href={
+                s.notes[0]
+                  ? `/?p=${encodeURIComponent(s.notes[0].slug)}`
+                  : `/?view=series&name=${encodeURIComponent(s.name)}`
+              }
               className="group flex items-center justify-between gap-4 rounded-lg border border-border bg-surface/30 p-4 transition-colors hover:border-garden/40"
             >
               <span className="min-w-0">
@@ -279,35 +283,17 @@ export function SeriesView({
           A {notes.length}-part reading path — in order, start to finish.
         </p>
       </header>
-      <ol className="space-y-2">
-        {notes.map((n, i) => (
-          <li key={n.slug}>
-            <GardenLink
-              href={`/?p=${encodeURIComponent(n.slug)}`}
-              className="group flex items-baseline gap-4 rounded-lg border border-border bg-surface/30 px-4 py-3 transition-colors hover:border-garden/40"
-            >
-              <span className="w-8 flex-shrink-0 text-right font-mono text-sm text-garden/70 group-hover:text-garden">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium text-foreground group-hover:text-garden">
-                  {n.title}
-                </span>
-                {n.description && (
-                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                    {n.description}
-                  </span>
-                )}
-              </span>
-              {n.publishDate && (
-                <span className="hidden flex-shrink-0 font-mono text-xs text-muted-foreground sm:inline">
-                  {formatDate(n.publishDate)}
-                </span>
-              )}
-            </GardenLink>
-          </li>
-        ))}
-      </ol>
+      {notes[0] && (
+        <div className="mb-8">
+          <GardenLink
+            href={`/?p=${encodeURIComponent(notes[0].slug)}`}
+            className="inline-flex items-center gap-2 rounded-lg bg-garden px-4 py-2 text-sm font-medium text-garden-foreground transition-colors hover:bg-garden-hover"
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>Start reading: {notes[0].title}</span>
+          </GardenLink>
+        </div>
+      )}
       {series.length > 1 && (
         <div className="mt-8 border-t border-border pt-4 text-sm text-muted-foreground">
           More collections:{" "}
@@ -316,7 +302,11 @@ export function SeriesView({
             .map((s, i, arr) => (
               <span key={s.name}>
                 <GardenLink
-                  href={`/?view=series&name=${encodeURIComponent(s.name)}`}
+                  href={
+                    s.notes[0]
+                      ? `/?p=${encodeURIComponent(s.notes[0].slug)}`
+                      : `/?view=series&name=${encodeURIComponent(s.name)}`
+                  }
                   className="hover:text-garden"
                 >
                   {s.name}

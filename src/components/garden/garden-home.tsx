@@ -201,7 +201,11 @@ export function GardenHome({ data }: { data: HomeData }) {
               {data.series.slice(0, 3).map((s) => (
                 <GardenLink
                   key={s.name}
-                  href={`/?view=series&name=${encodeURIComponent(s.name)}`}
+                  href={
+                    s.notes[0]
+                      ? `/?p=${encodeURIComponent(s.notes[0].slug)}`
+                      : `/?view=series&name=${encodeURIComponent(s.name)}`
+                  }
                   className="group rounded-lg border border-border bg-surface/30 p-4 transition-colors hover:border-garden/40 hover:bg-surface/60"
                 >
                   <div className="flex items-center justify-between gap-2">

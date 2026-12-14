@@ -24,7 +24,11 @@ export function SeriesBox({ series, prev, next }: Props) {
         <div className="flex min-w-0 items-center gap-2 text-sm">
           <BookOpen className="h-4 w-4 flex-shrink-0 text-garden" />
           <GardenLink
-            href={`/?view=series&name=${encodeURIComponent(series.name)}`}
+            href={
+              series.name
+                ? `/?view=series`
+                : "/"
+            }
             className="truncate font-medium text-foreground hover:text-garden"
           >
             {series.name}
@@ -34,11 +38,11 @@ export function SeriesBox({ series, prev, next }: Props) {
           </span>
         </div>
         <GardenLink
-          href={`/?view=series&name=${encodeURIComponent(series.name)}`}
+          href="/?view=series"
           className="inline-flex flex-shrink-0 items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-garden"
         >
           <ListOrdered className="h-3.5 w-3.5" />
-          All {series.total} parts
+          All collections
         </GardenLink>
       </div>
       {(prev || next) && (

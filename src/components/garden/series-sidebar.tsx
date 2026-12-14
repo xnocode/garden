@@ -36,11 +36,11 @@ export function SeriesSidebar({
             : "Reading order"}
         </span>
         <GardenLink
-          href={`/?view=series&name=${encodeURIComponent(series.name)}`}
+          href="/?view=series"
           className="inline-flex items-center gap-1 hover:text-garden transition-colors"
         >
           <ListOrdered className="h-3 w-3" />
-          <span>Overview</span>
+          <span>Collections</span>
         </GardenLink>
       </div>
 
