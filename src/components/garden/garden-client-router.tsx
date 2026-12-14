@@ -25,6 +25,7 @@ import { TaskwarriorView } from "@/components/garden/taskwarrior-view";
 import { ChangelogView } from "@/components/garden/changelog-view";
 import { WritingRhythmView } from "@/components/garden/writing-rhythm-view";
 import { Sidebar } from "@/components/garden/sidebar";
+import { RightSidebar } from "@/components/garden/right-sidebar";
 import { MobileSidebar } from "@/components/garden/mobile-sidebar";
 import { useUIStore } from "@/lib/ui-store";
 
@@ -171,8 +172,10 @@ export function GardenClientRouter({ data }: Props) {
         }}
       />
     );
-    mainWidthClass = "max-w-[1600px]";
+    mainWidthClass = "max-w-[820px]";
   }
+
+  const showRightGraphSidebar = !readerMode && !p && view !== "graph";
 
   return (
     <>
@@ -183,7 +186,7 @@ export function GardenClientRouter({ data }: Props) {
       />
       <div className="flex flex-1">
         {showExplorer && (
-          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 flex-shrink-0 border-r border-sidebar-border bg-sidebar/40 lg:block">
+          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[270px] flex-shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
             <Sidebar
               tree={data.explorer}
               recentNotes={recentNotes}
@@ -191,10 +194,16 @@ export function GardenClientRouter({ data }: Props) {
           </aside>
         )}
         <main className="min-w-0 flex-1">
-          <div className={`mx-auto ${mainWidthClass} px-4 py-8 sm:px-6 lg:py-10`}>
+          <div className={`mx-auto ${mainWidthClass} px-5 py-8 sm:px-8 lg:py-10`}>
             {content}
           </div>
         </main>
+        {showRightGraphSidebar && (
+          <RightSidebar
+            graph={data.graph}
+            isHome={!p && !view && !tag && !q}
+          />
+        )}
       </div>
     </>
   );

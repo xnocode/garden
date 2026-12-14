@@ -77,10 +77,10 @@ function TreeNode({
     return (
       <GardenLink
         href={`/?p=${encodeURIComponent(node.slug!)}`}
-        className={`group flex items-center gap-1.5 rounded-md py-1 pr-2 text-sm transition-colors ${
+        className={`group flex items-center gap-1.5 rounded py-1 pr-2 text-[13px] transition-colors ${
           isActive
-            ? "bg-garden/10 text-garden font-medium"
-            : "text-muted-foreground hover:text-foreground hover:bg-surface"
+            ? "bg-accent text-garden font-medium"
+            : "text-muted-foreground hover:text-foreground hover:bg-surface-2"
         }`}
         style={{ paddingLeft: depth * 12 + 8 }}
       >

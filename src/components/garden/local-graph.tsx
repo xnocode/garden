@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { Network, Maximize2 } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import type { GraphData } from "@/lib/notes";
 import { GraphViewWrapper } from "./graph-view-wrapper";
 import { GardenLink } from "./garden-link";
@@ -31,26 +31,24 @@ export function LocalGraph({
 
   return (
     <div className="mb-6">
-      <div className="mb-2 flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-          <Network className="h-3.5 w-3.5 text-garden" />
-          Graph View
+      <div className="mb-2.5 flex items-center justify-between">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          Interactive graph
         </span>
         <GardenLink
           href="/?view=graph"
           title="Open global graph"
-          className="inline-flex items-center gap-1 text-[10px] font-mono text-muted-foreground hover:text-garden transition-colors"
+          className="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-surface-2 hover:text-garden"
         >
-          <span>Full</span>
-          <Maximize2 className="h-2.5 w-2.5" />
+          <Maximize2 className="h-3.5 w-3.5" />
         </GardenLink>
       </div>
-      <div className="overflow-hidden rounded-lg border border-border/70 bg-surface/30">
+      <div className="overflow-hidden rounded-lg border border-border bg-surface">
         <GraphViewWrapper
           nodes={local.nodes}
           edges={local.edges}
           currentSlug={currentSlug}
-          height={185}
+          height={230}
         />
       </div>
     </div>

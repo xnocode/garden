@@ -47,15 +47,15 @@ interface SimNode {
  * string map so palette values can be freely reassigned to fill variables.
  */
 const PALETTE: Record<string, string> = {
-  node: "#84a59d", // sage green — default node
-  nodeDim: "#5a6b66", // dimmer for orphan (zero-degree) nodes
-  current: "#e8b86d", // warm amber — the current note
-  edge: "rgba(132,165,157,0.18)",
-  edgeBright: "rgba(132,165,157,0.5)",
-  label: "#d8d8db",
-  hoverRing: "rgba(232,184,109,0.75)",
-  currentRing: "rgba(232,184,109,0.45)",
-  labelBg: "rgba(10,10,12,0.78)",
+  node: "#999999", // Obsidian neutral node
+  nodeDim: "#555555", // dimmer for orphan (zero-degree) nodes
+  current: "#a882ff", // Obsidian signature purple — active/current note
+  edge: "rgba(168,130,255,0.20)",
+  edgeBright: "rgba(168,130,255,0.65)",
+  label: "#dadada",
+  hoverRing: "rgba(168,130,255,0.85)",
+  currentRing: "rgba(168,130,255,0.5)",
+  labelBg: "rgba(21,21,21,0.86)",
 };
 
 // ---- Simulation tuning ----

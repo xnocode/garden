@@ -4,11 +4,10 @@
  */
 
 import { GardenLink } from "./garden-link";
-import { Sprout, Search, Network, ArrowRight, BookOpen } from "lucide-react";
+import { Search, ArrowRight, BookOpen, Sprout } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import { NoteCard } from "./note-card";
 import { TagCloud } from "./tag-cloud";
-import { GraphViewWrapper } from "./graph-view-wrapper";
 import { SearchTrigger } from "./search-trigger";
 import { OnThisDay } from "./on-this-day";
 import { WanderButton } from "./wander-button";
@@ -34,21 +33,8 @@ interface HomeData {
   };
 }
 
-function Stat({ value, label }: { value: string | number; label: string }) {
-  return (
-    <div className="text-center">
-      <div className="font-serif text-2xl font-semibold text-heading sm:text-3xl">
-        {value}
-      </div>
-      <div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
-        {label}
-      </div>
-    </div>
-  );
-}
-
 export function GardenHome({ data }: { data: HomeData }) {
-  const { recent, featured, tags, graph, onThisDay, writingStats, maintenanceEnabled, stats } = data;
+  const { recent, featured, tags, onThisDay, writingStats, maintenanceEnabled, stats } = data;
   const lastUpdated = stats.lastUpdated
     ? new Date(stats.lastUpdated).toLocaleDateString("en-US", {
         month: "short",
@@ -59,121 +45,85 @@ export function GardenHome({ data }: { data: HomeData }) {
 
   return (
     <div className="garden-fade-in">
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-garden/10 blur-3xl" />
-          <div className="absolute -top-16 right-1/4 h-64 w-64 rounded-full bg-chart-3/8 blur-3xl" />
-          {/* Animated constellation dots */}
-          <svg
-            className="absolute inset-0 h-full w-full opacity-[0.18]"
-            aria-hidden="true"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <radialGradient id="dotGrad">
-                <stop offset="0%" stopColor="#84a59d" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#84a59d" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            {[
-              [8, 18], [15, 65], [22, 32], [30, 78], [38, 15], [45, 50],
-              [52, 85], [60, 28], [68, 70], [75, 12], [82, 55], [90, 38],
-              [12, 88], [28, 48], [48, 22], [65, 90], [80, 72], [93, 18],
-            ].map(([x, y], i) => (
-              <circle
-                key={i}
-                cx={`${x}%`}
-                cy={`${y}%`}
-                r={i % 3 === 0 ? 2.5 : 1.5}
-                fill="url(#dotGrad)"
-                className="garden-pulse"
-                style={{ animationDelay: `${(i * 0.3) % 2.4}s` }}
-              />
-            ))}
-          </svg>
+      {/* Obsidian Docs-style Page Header */}
+      <section className="border-b border-border pb-8">
+        <h1 className="font-serif text-4xl font-bold tracking-tight text-heading sm:text-[2.6rem] leading-tight">
+          garden
+        </h1>
+        <p className="mt-4 max-w-2xl text-base text-foreground/90 leading-relaxed sm:text-[17px]">
+          Not a blog. Not a wiki. Just a digital garden where ideas are planted, revisited, and connected over time. Wander the paths between thoughts, or explore the interactive graph in the sidebar.
+        </p>
+
+        {/* Maintenance & Update Notice */}
+        <MaintenanceNotice initialEnabled={maintenanceEnabled ?? false} />
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <WanderButton featuredSlug={featured[0]?.slug} />
+          <SearchTrigger className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-garden/50 hover:bg-surface-2">
+            <Search className="h-4 w-4 text-muted-foreground" />
+            Search notes
+          </SearchTrigger>
         </div>
-        <div className="relative mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24 text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-garden/30 bg-garden/5 px-3.5 py-1.5 text-xs font-mono text-garden backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-garden opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-garden" />
-            </span>
-            a digital garden, growing
-          </div>
-          <h1 className="font-serif text-6xl font-bold tracking-tight text-heading sm:text-8xl">
-            garden
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed sm:text-xl">
-            Not a blog. Not a wiki. Just a garden where ideas are planted, revisited, and connected over time. Wander the paths between thoughts.
-          </p>
 
-          {/* Maintenance & Update Notice */}
-          <MaintenanceNotice initialEnabled={maintenanceEnabled ?? false} />
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <WanderButton featuredSlug={featured[0]?.slug} />
-            <SearchTrigger className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-garden/40 hover:bg-surface">
-              <Search className="h-4 w-4" />
-              Search notes
-            </SearchTrigger>
-            <GardenLink
-              href="/?view=graph"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-garden/40 hover:bg-surface"
-            >
-              <Network className="h-4 w-4" />
-              View graph
-            </GardenLink>
-          </div>
-
-          {/* Stats */}
-          <div className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-5">
-            <Stat value={stats.totalNotes} label="notes" />
-            <Stat
-              value={stats.totalWords.toLocaleString()}
-              label="words"
-            />
-            <Stat value={stats.totalLinks} label="links" />
-            <Stat value={stats.totalTags} label="tags" />
-            <Stat
-              value={stats.totalVisitors.toLocaleString()}
-              label="views"
-            />
-          </div>
+        {/* Compact Obsidian-style metadata strip */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-muted-foreground">
+          <span>
+            <strong className="font-semibold text-foreground">{stats.totalNotes}</strong> notes
+          </span>
+          <span className="text-border">·</span>
+          <span>
+            <strong className="font-semibold text-foreground">{stats.totalWords.toLocaleString()}</strong> words
+          </span>
+          <span className="text-border">·</span>
+          <span>
+            <strong className="font-semibold text-foreground">{stats.totalLinks}</strong> links
+          </span>
+          <span className="text-border">·</span>
+          <span>
+            <strong className="font-semibold text-foreground">{stats.totalTags}</strong> tags
+          </span>
+          <span className="text-border">·</span>
+          <span>
+            <strong className="font-semibold text-foreground">{stats.totalVisitors.toLocaleString()}</strong> views
+          </span>
           {lastUpdated && (
-            <p className="mt-6 text-xs font-mono text-muted-foreground/60">
-              last tended {lastUpdated}
-            </p>
+            <>
+              <span className="text-border">·</span>
+              <span>last tended {lastUpdated}</span>
+            </>
           )}
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="pt-8 space-y-12">
         {/* On this day (or recently tended fallback) */}
-        <OnThisDay notes={onThisDay} fallback={recent} />
+        <section id="recently-tended" className="scroll-mt-20">
+          <OnThisDay notes={onThisDay} fallback={recent} />
+        </section>
 
         {/* Writing Rhythm & Streak Widget */}
         {writingStats && (
-          <section className="mb-14">
+          <section id="writing-rhythm" className="scroll-mt-20">
             <WritingRhythmWidget stats={writingStats} />
           </section>
         )}
 
         {/* Featured */}
         {featured.length > 0 && (
-          <section className="mb-14">
-            <div className="mb-5 flex items-center justify-between">
+          <section id="featured" className="scroll-mt-20">
+            <div className="mb-4 flex items-center justify-between border-b border-border pb-2">
               <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-heading">
-                <BookOpen className="h-5 w-5 text-garden" />
+                <BookOpen className="h-4 w-4 text-garden" />
                 Featured
               </h2>
               <GardenLink
-                href="/?view=index"
-                className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-garden"
+                href="/?view=index&page=1"
+                className="inline-flex items-center gap-1 text-sm text-garden hover:underline"
               >
                 all notes <ArrowRight className="h-3.5 w-3.5" />
               </GardenLink>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {featured.map((n) => (
                 <NoteCard key={n.slug} note={n} />
               ))}
@@ -181,32 +131,11 @@ export function GardenHome({ data }: { data: HomeData }) {
           </section>
         )}
 
-        {/* Graph preview */}
-        <section className="mb-14">
-          <h2 className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-heading">
-            <Network className="h-5 w-5 text-garden" />
-            The graph
-          </h2>
-          <div className="overflow-hidden rounded-lg border border-border bg-surface/30">
-            <GraphViewWrapper
-              nodes={graph.nodes}
-              edges={graph.edges}
-              height={360}
-            />
-          </div>
-          <GardenLink
-            href="/?view=graph"
-            className="mt-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-garden"
-          >
-            explore the full graph <ArrowRight className="h-3.5 w-3.5" />
-          </GardenLink>
-        </section>
-
         {/* Tags */}
         {tags.length > 0 && (
-          <section className="mt-14">
-            <h2 className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-heading">
-              <Sprout className="h-5 w-5 text-garden" />
+          <section id="tags" className="scroll-mt-20">
+            <h2 className="mb-4 flex items-center gap-2 border-b border-border pb-2 font-serif text-xl font-semibold text-heading">
+              <Sprout className="h-4 w-4 text-garden" />
               Tags
             </h2>
             <TagCloud tags={tags} />

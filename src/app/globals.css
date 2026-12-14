@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   Digital Garden — Darkest theme design system
-   Inspired by Quartz / Obsidian. Dark is the default theme.
+   Digital Garden — Official Obsidian Publish (docs.obsidian.md) theme
+   Dark is the default theme; Light matches Obsidian Publish light.
    ============================================================ */
 
 @theme inline {
@@ -60,158 +60,158 @@
 }
 
 /* ----------------------------------------
-   DARK THEME (default) — the "darkest" palette
+   DARK THEME (default) — Obsidian Publish (docs.obsidian.md)
    ---------------------------------------- */
 :root,
 .dark {
   --radius: 0.5rem;
 
-  /* Surfaces — near-black, layered for depth */
-  --background: #0a0a0c;
-  --surface: #101013;
-  --surface-2: #161619;
-  --foreground: #dcdce0;
-  --heading: #f3f3f5;
+  /* Surfaces — Obsidian Publish dark (#151515 / #1e1e1e / #222222) */
+  --background: #151515;
+  --surface: #1e1e1e;
+  --surface-2: #242424;
+  --foreground: #dadada;
+  --heading: #ffffff;
 
-  --card: #101013;
-  --card-foreground: #dcdce0;
-  --popover: #131316;
-  --popover-foreground: #dcdce0;
+  --card: #1c1c1c;
+  --card-foreground: #dadada;
+  --popover: #212121;
+  --popover-foreground: #dadada;
 
-  /* Sage-teal as the signature garden accent */
-  --primary: #84a59d;
-  --primary-foreground: #0a0a0c;
-  --secondary: #1a1a1e;
-  --secondary-foreground: #e8e8ea;
-  --muted: #161619;
-  --muted-foreground: #909098;
-  --accent: #1d2a24;
-  --accent-foreground: #a8cdb6;
-  --garden: #84a59d;
-  --garden-foreground: #0a0a0c;
-  --garden-hover: #a8cdb6;
+  /* Obsidian signature purple accent (--accent-h: 258, s: 88%, l: 66%) */
+  --primary: #a882ff;
+  --primary-foreground: #151515;
+  --secondary: #262626;
+  --secondary-foreground: #dadada;
+  --muted: #222222;
+  --muted-foreground: #999999;
+  --accent: rgba(168, 130, 255, 0.14);
+  --accent-foreground: #c4adff;
+  --garden: #a882ff;
+  --garden-foreground: #151515;
+  --garden-hover: #bca2ff;
 
-  --destructive: #e06c75;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.10);
-  --ring: rgba(132, 165, 157, 0.45);
-  --highlight: rgba(132, 165, 157, 0.14);
+  --destructive: #fb464c;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(168, 130, 255, 0.45);
+  --highlight: rgba(168, 130, 255, 0.18);
 
-  --chart-1: #84a59d;
-  --chart-2: #e8b86d;
-  --chart-3: #6a8cc7;
-  --chart-4: #c98a9b;
-  --chart-5: #9d8ec7;
+  --chart-1: #a882ff;
+  --chart-2: #e9973f;
+  --chart-3: #53dfdd;
+  --chart-4: #fa99cd;
+  --chart-5: #44cf6e;
 
-  --sidebar: #0c0c0e;
-  --sidebar-foreground: #dcdce0;
-  --sidebar-primary: #84a59d;
-  --sidebar-primary-foreground: #0a0a0c;
-  --sidebar-accent: #161619;
-  --sidebar-accent-foreground: #e8e8ea;
-  --sidebar-border: rgba(255, 255, 255, 0.06);
-  --sidebar-ring: rgba(132, 165, 157, 0.45);
+  --sidebar: #1c1c1c;
+  --sidebar-foreground: #dadada;
+  --sidebar-primary: #a882ff;
+  --sidebar-primary-foreground: #151515;
+  --sidebar-accent: #262626;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: rgba(168, 130, 255, 0.45);
 
-  /* Soft elevation shadows for depth on the darkest theme */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.02);
-  --shadow-glow: 0 0 24px -4px rgba(132, 165, 157, 0.35);
+  /* Soft elevation shadows matching Obsidian Publish */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-glow: 0 0 20px -4px rgba(168, 130, 255, 0.35);
 
-  /* Callout color variables (Quartz-aligned) */
-  --callout-note: #448aff;
-  --callout-abstract: #00b0ff;
-  --callout-info: #00b8d4;
-  --callout-tip: #00bfa5;
-  --callout-success: #09ad7a;
-  --callout-question: #dba642;
-  --callout-warning: #db8942;
-  --callout-failure: #db4242;
-  --callout-danger: #db4242;
-  --callout-bug: #db4242;
-  --callout-example: #7a43b5;
-  --callout-quote: #84a59d;
+  /* Callout color variables (Obsidian Publish aligned) */
+  --callout-note: #027aff;
+  --callout-abstract: #53dfdd;
+  --callout-info: #027aff;
+  --callout-tip: #53dfdd;
+  --callout-success: #44cf6e;
+  --callout-question: #e9973f;
+  --callout-warning: #e9973f;
+  --callout-failure: #fb464c;
+  --callout-danger: #fb464c;
+  --callout-bug: #fb464c;
+  --callout-example: #a882ff;
+  --callout-quote: #9e9e9e;
 
   color-scheme: dark;
 }
 
 /* ----------------------------------------
-   LIGHT THEME
+   LIGHT THEME — Obsidian Publish light
    ---------------------------------------- */
 .light {
-  --background: #faf8f8;
-  --surface: #ffffff;
-  --surface-2: #f2f0ef;
-  --foreground: #2b2b2b;
-  --heading: #1a1a1a;
+  --background: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f6f6f6;
+  --foreground: #222222;
+  --heading: #111111;
 
   --card: #ffffff;
-  --card-foreground: #2b2b2b;
+  --card-foreground: #222222;
   --popover: #ffffff;
-  --popover-foreground: #2b2b2b;
+  --popover-foreground: #222222;
 
-  --primary: #284b63;
+  --primary: #7852ee;
   --primary-foreground: #ffffff;
-  --secondary: #eeece9;
-  --secondary-foreground: #2b2b2b;
-  --muted: #f2f0ef;
-  --muted-foreground: #6b6b6b;
-  --accent: #e9e6e1;
-  --accent-foreground: #284b63;
-  --garden: #284b63;
+  --secondary: #efefef;
+  --secondary-foreground: #222222;
+  --muted: #f6f6f6;
+  --muted-foreground: #5c5c5c;
+  --accent: rgba(120, 82, 238, 0.1);
+  --accent-foreground: #7852ee;
+  --garden: #7852ee;
   --garden-foreground: #ffffff;
-  --garden-hover: #5a7d94;
+  --garden-hover: #643ee0;
 
-  --destructive: #c0392b;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: rgba(40, 75, 99, 0.35);
-  --highlight: rgba(132, 165, 157, 0.16);
+  --destructive: #e93147;
+  --border: #e4e4e4;
+  --input: #e4e4e4;
+  --ring: rgba(120, 82, 238, 0.35);
+  --highlight: rgba(120, 82, 238, 0.14);
 
-  --chart-1: #284b63;
-  --chart-2: #b8860b;
-  --chart-3: #4a6fa5;
-  --chart-4: #b56576;
-  --chart-5: #6a4c93;
+  --chart-1: #7852ee;
+  --chart-2: #ec7500;
+  --chart-3: #00bfbc;
+  --chart-4: #d53984;
+  --chart-5: #08b94e;
 
-  --sidebar: #f6f4f3;
-  --sidebar-foreground: #2b2b2b;
-  --sidebar-primary: #284b63;
+  --sidebar: #f6f6f6;
+  --sidebar-foreground: #222222;
+  --sidebar-primary: #7852ee;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eeece9;
-  --sidebar-accent-foreground: #2b2b2b;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: rgba(40, 75, 99, 0.35);
+  --sidebar-accent: #efefef;
+  --sidebar-accent-foreground: #222222;
+  --sidebar-border: #e4e4e4;
+  --sidebar-ring: rgba(120, 82, 238, 0.35);
 
-  --callout-note: #448aff;
-  --callout-abstract: #00b0ff;
-  --callout-info: #00b8d4;
-  --callout-tip: #00bfa5;
-  --callout-success: #09ad7a;
-  --callout-question: #dba642;
-  --callout-warning: #db8942;
-  --callout-failure: #db4242;
-  --callout-danger: #db4242;
-  --callout-bug: #db4242;
-  --callout-example: #7a43b5;
-  --callout-quote: #284b63;
+  --callout-note: #086ddd;
+  --callout-abstract: #00bfbc;
+  --callout-info: #086ddd;
+  --callout-tip: #00bfbc;
+  --callout-success: #08b94e;
+  --callout-question: #ec7500;
+  --callout-warning: #ec7500;
+  --callout-failure: #e93147;
+  --callout-danger: #e93147;
+  --callout-bug: #e93147;
+  --callout-example: #7852ee;
+  --callout-quote: #707070;
 
   color-scheme: light;
 }
 
 :root,
 .dark {
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.02);
-  --shadow-glow: 0 0 24px -4px rgba(132, 165, 157, 0.35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-glow: 0 0 20px -4px rgba(168, 130, 255, 0.35);
 }
 
 .light {
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.03);
-  --shadow-glow: 0 0 24px -4px rgba(40, 75, 99, 0.25);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 20px -4px rgba(120, 82, 238, 0.25);
 }
 
 @layer base {
@@ -298,20 +298,9 @@
   font-weight: 700;
 }
 .garden-prose h2 {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--border);
-  position: relative;
-}
-.garden-prose h2::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 2.5rem;
-  height: 2px;
-  background: var(--garden);
-  border-radius: 2px;
 }
 .garden-prose h3 { font-size: 1.3rem; font-weight: 600; }
 .garden-prose h4 { font-size: 1.12rem; color: var(--heading); opacity: 0.92; }
@@ -834,57 +823,31 @@
    MISC COMPONENT STYLES
    ============================================ */
 
-/* Subtle background ambience for the darkest theme */
+/* Clean Obsidian Publish flat surface */
 .garden-ambience::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(900px 600px at 12% -8%, color-mix(in srgb, var(--garden) 9%, transparent), transparent 70%),
-    radial-gradient(700px 500px at 95% 5%, color-mix(in srgb, var(--chart-3) 6%, transparent), transparent 70%),
-    radial-gradient(600px 400px at 50% 110%, color-mix(in srgb, var(--garden) 5%, transparent), transparent 70%);
-  opacity: 1;
+  content: none;
 }
 
-/* Elevated card with depth */
+/* Obsidian-style card */
 .card-elevated {
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s ease;
+  transition: border-color 0.18s ease, background 0.18s ease;
   position: relative;
 }
-.card-elevated::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--garden) 0%, transparent);
-  transition: box-shadow 0.35s ease;
-}
 .card-elevated:hover {
-  border-color: color-mix(in srgb, var(--garden) 45%, transparent);
-  box-shadow: var(--shadow-md), 0 0 24px -8px color-mix(in srgb, var(--garden) 35%, transparent);
-  transform: translateY(-3px);
-  background: color-mix(in srgb, var(--card) 92%, var(--garden) 4%);
-}
-.card-elevated:hover::after {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--garden) 15%, transparent);
+  border-color: color-mix(in srgb, var(--garden) 55%, transparent);
+  background: var(--surface-2);
 }
 
-/* Primary CTA with glow */
+/* Primary CTA */
 .btn-glow {
-  box-shadow: var(--shadow-glow), var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 .btn-glow:hover {
-  transform: translateY(-1px);
   filter: brightness(1.08);
-  box-shadow: 0 0 32px -2px rgba(132, 165, 157, 0.5), var(--shadow-md);
 }
 .btn-glow:active {
   transform: translateY(0);

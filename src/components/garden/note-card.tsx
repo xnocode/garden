@@ -24,11 +24,10 @@ export function NoteCard({ note }: { note: NoteSummary }) {
   return (
     <GardenLink
       href={`/?p=${encodeURIComponent(note.slug)}`}
-      className="card-elevated group relative block overflow-hidden p-5"
+      className="card-elevated group relative block overflow-hidden p-4"
     >
-      <span className="pointer-events-none absolute inset-y-0 left-0 w-[2px] bg-garden opacity-0 transition-opacity group-hover:opacity-100" />
       <div className="flex items-start justify-between gap-3">
-        <h3 className="font-serif text-lg font-semibold text-heading leading-snug transition-colors group-hover:text-garden">
+        <h3 className="font-serif text-base font-semibold text-heading leading-snug transition-colors group-hover:text-garden">
           {note.title}
         </h3>
         <div className="flex items-center gap-1.5 flex-shrink-0">
