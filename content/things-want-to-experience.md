@@ -7,6 +7,7 @@ visibility: public
 title: Things Want to Experience
 description: This is a collection of my goals, dreams, and ideas that I want to accomplish over time. It helps me stay focused, motivated, and organized.
 updatedAt: 2026-07-22
+aliases: ["Things Want to Experience"]
 ---
 - [x] Capture beautiful moments with a camera, even without me in the frame 
 - [ ] Go skydiving and feel like touching the sky

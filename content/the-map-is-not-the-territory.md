@@ -6,6 +6,7 @@ visibility: public
 date: 2024-08-18
 tags: [essay, thinking, epistemology]
 updatedAt: 2026-07-23
+aliases: ["The Map Is Not the Territory"]
 ---
 
 The map is not the territory. The menu is not the meal. The index is not the library. The summary is not the argument. This is an old idea — Korzybski said it in 1933 — and it keeps being true.

@@ -55,5 +55,6 @@ books:
     color: "#7e5265"
     description: "Root-finding algorithms, polynomial interpolation, numerical integration, ODE solving, and error analysis with worked proofs."
     tags: [mathematics, numerical-analysis, algorithms]
+aliases: ["Manuscripts & Notebooks"]
 ---
 

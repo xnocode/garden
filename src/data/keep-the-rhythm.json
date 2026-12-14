@@ -21625,7 +21625,13 @@
         "filePath": "python-operators.md",
         "wordCountStart": 77,
         "charCountStart": 723,
-        "changes": [],
+        "changes": [
+          {
+            "timeKey": "16:00",
+            "w": 5,
+            "c": -6
+          }
+        ],
         "id": 1361
       },
       {
@@ -21839,6 +21845,34 @@
         "charCountStart": 2716,
         "changes": [],
         "id": 1383
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "The Art of Note Taking.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "15:55",
+            "w": 0,
+            "c": 0
+          }
+        ],
+        "id": 1384
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "Digital Gardens.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "15:55",
+            "w": 0,
+            "c": 0
+          }
+        ],
+        "id": 1385
       }
     ]
   }

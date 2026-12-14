@@ -6,6 +6,7 @@ visibility: public
 date: 2024-08-22
 tags: [essay, knowledge, productivity]
 updatedAt: 2026-07-23
+aliases: ["Building a Second Brain"]
 ---
 
 "Building a Second Brain" is Tiago Forte's name for a system that offloads remembering onto a trusted set of external tools, so your biological brain is free to actually *think*. The core idea is ancient — write things down so you don't forget them — but Forte wraps it in a four-step loop called **CODE**: Capture, Organize, Distill, Express.

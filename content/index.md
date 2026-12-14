@@ -6,6 +6,7 @@ visibility: public
 date: 2024-08-15
 tags: [garden, meta]
 updatedAt: 2026-07-23
+aliases: ["The Garden"]
 ---
 
 # The Garden

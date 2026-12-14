@@ -6,6 +6,7 @@ visibility: public
 date: 2024-09-05
 tags: [reference, setup, guide, environment]
 updatedAt: 2026-07-23
+aliases: ["How Posting Actually Works"]
 ---
 
 This note explains **exactly** how posting works in this garden. No jargon — just the actual flow.

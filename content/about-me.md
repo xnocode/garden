@@ -7,6 +7,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-23
+aliases: ["About me"]
 ---
 
 ![|577x376](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474263/obsidian/i4mjxrsalwamndyylw4y.png)
