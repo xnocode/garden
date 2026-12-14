@@ -49,12 +49,12 @@ interface SimNode {
 const PALETTE: Record<string, string> = {
   node: "#999999", // Obsidian neutral node
   nodeDim: "#555555", // dimmer for orphan (zero-degree) nodes
-  current: "#a882ff", // Obsidian signature purple — active/current note
-  edge: "rgba(168,130,255,0.20)",
-  edgeBright: "rgba(168,130,255,0.65)",
+  current: "#b3b3b3", // neutral light grey — same style as docs.obsidian.md
+  edge: "rgba(255,255,255,0.14)",
+  edgeBright: "rgba(255,255,255,0.35)",
   label: "#dadada",
-  hoverRing: "rgba(168,130,255,0.85)",
-  currentRing: "rgba(168,130,255,0.5)",
+  hoverRing: "rgba(168,130,255,0.75)",
+  currentRing: "transparent",
   labelBg: "rgba(21,21,21,0.86)",
 };
 
@@ -414,17 +414,10 @@ export function GraphView({
         ctx.fillStyle = fill;
         ctx.fill();
 
-        if (isHovered && !isCurrent) {
+        if (isHovered) {
           ctx.beginPath();
           ctx.arc(node.x, node.y, r + 3, 0, Math.PI * 2);
           ctx.strokeStyle = PALETTE.hoverRing;
-          ctx.lineWidth = 1.5 / st.scale;
-          ctx.stroke();
-        }
-        if (isCurrent) {
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, r + 4, 0, Math.PI * 2);
-          ctx.strokeStyle = PALETTE.currentRing;
           ctx.lineWidth = 1.5 / st.scale;
           ctx.stroke();
         }
@@ -450,7 +443,7 @@ export function GraphView({
 
         const label = truncate(node.title, MAX_LABEL_CHARS);
         const textY = screenY + r + 5;
-        ctx.fillStyle = i === curIdx ? PALETTE.current : PALETTE.label;
+        ctx.fillStyle = PALETTE.label;
         ctx.fillText(label, screenX, textY);
       }
     };
