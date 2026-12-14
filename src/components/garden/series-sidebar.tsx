@@ -1,17 +1,15 @@
 "use client";
 
 import { GardenLink } from "./garden-link";
-import { BookOpen, FolderTree, ListOrdered } from "lucide-react";
+import { BookOpen, ListOrdered } from "lucide-react";
 import type { SeriesEntry } from "@/lib/notes";
 
 export function SeriesSidebar({
   series,
   currentSlug,
-  onSwitchToExplorer,
 }: {
   series: SeriesEntry;
   currentSlug: string | null;
-  onSwitchToExplorer: () => void;
 }) {
   const activeIdx = series.notes.findIndex((n) => n.slug === currentSlug);
 
@@ -24,22 +22,18 @@ export function SeriesSidebar({
             {series.name}
           </h2>
         </div>
-        <button
-          type="button"
-          onClick={onSwitchToExplorer}
-          title="Switch to Explorer"
-          className="inline-flex flex-shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-        >
-          <FolderTree className="h-3 w-3" />
-          <span>Explorer</span>
-        </button>
+        <span className="flex-shrink-0 font-mono text-[10px] text-muted-foreground/60">
+          {activeIdx >= 0
+            ? `${activeIdx + 1}/${series.notes.length}`
+            : `${series.notes.length} parts`}
+        </span>
       </div>
 
       <div className="flex items-center justify-between border-b border-sidebar-border/60 px-4 py-1.5 text-[10px] font-mono text-muted-foreground/75">
         <span>
           {activeIdx >= 0
             ? `Part ${activeIdx + 1} of ${series.notes.length}`
-            : `${series.notes.length} parts`}
+            : "Reading order"}
         </span>
         <GardenLink
           href={`/?view=series&name=${encodeURIComponent(series.name)}`}

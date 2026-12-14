@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-14T10:31:49.828Z",
+  "exportedAt": "2026-12-14T10:41:07.989Z",
   "stats": {
     "total": 57,
     "pending": 49,
@@ -472,7 +472,7 @@
       "priority": "H",
       "due": "20261207T180000Z",
       "entry": "20260910T163253Z",
-      "urgency": 19.3728,
+      "urgency": 19.3757,
       "overdue": true
     },
     {
@@ -484,7 +484,7 @@
       "priority": "H",
       "due": "20261209T180000Z",
       "entry": "20260910T163253Z",
-      "urgency": 18.4585,
+      "urgency": 18.4615,
       "overdue": true
     },
     {
@@ -496,7 +496,7 @@
       "priority": "H",
       "due": "20261211T180000Z",
       "entry": "20260910T163253Z",
-      "urgency": 17.5442,
+      "urgency": 17.5472,
       "overdue": true
     },
     {
@@ -508,7 +508,7 @@
       "priority": "H",
       "due": "20261213T180000Z",
       "entry": "20260910T163254Z",
-      "urgency": 16.6299,
+      "urgency": 16.6329,
       "overdue": false
     },
     {
@@ -520,7 +520,7 @@
       "priority": "H",
       "due": "20261215T180000Z",
       "entry": "20260910T163254Z",
-      "urgency": 15.7156,
+      "urgency": 15.7186,
       "overdue": false
     },
     {
@@ -532,7 +532,7 @@
       "priority": "H",
       "due": "20261217T180000Z",
       "entry": "20260910T163254Z",
-      "urgency": 14.8014,
+      "urgency": 14.8043,
       "overdue": false
     },
     {
@@ -544,7 +544,7 @@
       "priority": "H",
       "due": "20261219T180000Z",
       "entry": "20260910T163254Z",
-      "urgency": 13.8871,
+      "urgency": 13.89,
       "overdue": false
     },
     {
@@ -556,7 +556,7 @@
       "priority": "H",
       "due": "20261221T180000Z",
       "entry": "20260910T163255Z",
-      "urgency": 12.9728,
+      "urgency": 12.9757,
       "overdue": false
     },
     {
@@ -568,7 +568,7 @@
       "priority": "H",
       "due": "20261223T180000Z",
       "entry": "20260910T163255Z",
-      "urgency": 12.0585,
+      "urgency": 12.0615,
       "overdue": false
     },
     {
@@ -580,7 +580,7 @@
       "priority": "H",
       "due": "20261225T180000Z",
       "entry": "20260910T163255Z",
-      "urgency": 11.1442,
+      "urgency": 11.1472,
       "overdue": false
     },
     {
@@ -592,7 +592,7 @@
       "priority": "H",
       "due": "20261227T180000Z",
       "entry": "20260910T163256Z",
-      "urgency": 10.2299,
+      "urgency": 10.2329,
       "overdue": false
     }
   ],
