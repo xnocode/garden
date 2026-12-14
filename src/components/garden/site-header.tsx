@@ -58,7 +58,7 @@ export function SiteHeader() {
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-garden/10 text-garden ring-1 ring-garden/30 transition-transform group-hover:scale-105">
               <Sprout className="h-4 w-4" />
             </span>
-            <span className="hidden sm:inline">garden</span>
+            <span className="hidden sm:inline">xnocode</span>
           </GardenLink>
 
           {/* Desktop nav */}

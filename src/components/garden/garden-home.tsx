@@ -32,9 +32,9 @@ export function GardenHome({ data }: { data: HomeData }) {
 
   return (
     <div className="garden-fade-in garden-prose max-w-[72ch]">
-      <h1>garden</h1>
+      <h1>xnocode</h1>
       <p>
-        Welcome to my digital garden — a living collection of notes, essays, and ideas grown in Obsidian. Wander through the{" "}
+        Welcome to xnocode — a living collection of notes, essays, and ideas grown in Obsidian. Wander through the{" "}
         <GardenLink href="/?view=index&page=1" className="text-garden hover:underline">
           full index
         </GardenLink>{" "}

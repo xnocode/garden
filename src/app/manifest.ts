@@ -2,16 +2,16 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Garden — a digital garden",
-    short_name: "Garden",
+    name: "xnocode — digital notes",
+    short_name: "xnocode",
     description:
       "Notes, essays, and ideas grown in Obsidian and published with a single command.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait-primary",
-    background_color: "#0a0a0c",
-    theme_color: "#0a0a0c",
+    background_color: "#151515",
+    theme_color: "#151515",
     categories: ["education", "productivity", "reading"],
     icons: [
       {

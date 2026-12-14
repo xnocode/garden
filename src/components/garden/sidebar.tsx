@@ -55,7 +55,7 @@ export function Sidebar({
             >
               <path d="M12 2L4.5 6.5 3 14.5 10.5 22l7-3.5L21 10l-9-8zm0 2.6l6.1 5.4-2.3 6.5-5.3 2.7-5-5 1.1-6.1L12 4.6z" />
             </svg>
-            <span>garden</span>
+            <span>xnocode</span>
           </GardenLink>
         </div>
 

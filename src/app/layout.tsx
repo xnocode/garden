@@ -29,9 +29,9 @@ const monoFont = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://xnocode.vercel.app"),
-  title: "Garden — a digital garden",
+  title: "xnocode — digital notes",
   description:
-    "A personal digital garden. Notes, essays, and ideas grown in Obsidian and published with a single command.",
+    "Personal knowledge vault. Notes, essays, and ideas grown in Obsidian and published with a single command.",
   keywords: [
     "digital garden",
     "obsidian",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "zettelkasten",
     "knowledge graph",
   ],
-  authors: [{ name: "Garden" }],
+  authors: [{ name: "xnocode" }],
   icons: {
     icon: "/favicon.svg",
     apple: "/apple-touch-icon.png",
@@ -48,18 +48,18 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Garden",
+    title: "xnocode",
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: "Garden — a digital garden",
+    title: "xnocode — digital notes",
     description: "Notes grown in Obsidian, published with a single command.",
-    siteName: "Garden",
+    siteName: "xnocode",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Garden — a digital garden",
+    title: "xnocode — digital notes",
     description: "Notes grown in Obsidian, published with a single command.",
   },
   verification: {

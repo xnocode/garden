@@ -56,7 +56,7 @@ export function MobileSidebar({
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-garden/10 text-garden ring-1 ring-garden/30">
             <Sprout className="h-4 w-4" />
           </span>
-          <SheetTitle className="font-serif text-lg font-semibold tracking-tight text-heading">garden</SheetTitle>
+          <SheetTitle className="font-serif text-lg font-semibold tracking-tight text-heading">xnocode</SheetTitle>
         </SheetHeader>
         
         {/* Navigation items for mobile */}
