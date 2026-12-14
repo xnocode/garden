@@ -18,14 +18,34 @@ interface IndexEntry {
   visibility?: "public" | "members" | "private";
 }
 
-interface SearchResult {
+export interface SearchResult {
   slug: string;
   title: string;
   description: string | null;
   tags: string[];
   snippet: string;
   path: string;
-  visibility?: "public" | "members" | "private";
+}
+
+/** Bold matching query substrings (Obsidian Publish `.suggestion-highlight` style). */
+export function HighlightMatch({ text, query }: { text: string; query: string }) {
+  const q = query.trim();
+  if (!q) return <>{text}</>;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = text.split(new RegExp(`(${escaped})`, "gi"));
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.toLowerCase() === q.toLowerCase() ? (
+          <strong key={i} className="font-bold text-foreground">
+            {part}
+          </strong>
+        ) : (
+          <span key={i}>{part}</span>
+        )
+      )}
+    </>
+  );
 }
 
 // Module-level cache: the Flexsearch index is built once per session.
@@ -134,20 +154,14 @@ function buildSnippet(
   return desc;
 }
 
-export function CommandPalette() {
-  const { searchOpen, setSearchOpen } = useUIStore();
-  const [query, setQuery] = useState("");
+export function useNoteSearch(query: string, enabled = true) {
   const deferredQuery = useDeferredValue(query);
-  const [active, setActive] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
   const searchIndex = useSearchIndex();
   const indexReady = !!searchIndex;
-  const loading = searchOpen && !indexReady;
+  const loading = enabled && !indexReady;
 
-  // Instant search via Flexsearch — computed with useMemo (synchronous, no
-  // effect needed). The index lookup is fast enough to run on every render.
   const results = useMemo<SearchResult[]>(() => {
-    if (!searchOpen || !searchIndex) return [];
+    if (!enabled || !searchIndex) return [];
     const q = deferredQuery.trim();
     if (!q) return [];
     const { index, entries } = searchIndex;
@@ -157,10 +171,6 @@ export function CommandPalette() {
     const pathRes = index.search(q, { index: "path", limit: 1000 }) as Array<{ result: string[] }>;
     const flatten = (res: Array<{ result: string[] }>): string[] =>
       res.flatMap((r) => r.result || []);
-    const titleIds = flatten(titleRes);
-    const descIds = flatten(descRes);
-    const tagIds = flatten(tagRes);
-    const pathIds = flatten(pathRes);
     const scores = new Map<string, number>();
     const addResults = (ids: string[], weight: number) => {
       for (let i = 0; i < ids.length; i++) {
@@ -168,10 +178,10 @@ export function CommandPalette() {
         scores.set(ids[i], (scores.get(ids[i]) ?? 0) + s);
       }
     };
-    addResults(titleIds, 10);
-    addResults(tagIds, 6);
-    addResults(descIds, 4);
-    addResults(pathIds, 2);
+    addResults(flatten(titleRes), 10);
+    addResults(flatten(tagRes), 6);
+    addResults(flatten(descRes), 4);
+    addResults(flatten(pathRes), 2);
     const ranked = Array.from(scores.entries())
       .sort((a, b) => b[1] - a[1]);
     const out: SearchResult[] = [];
@@ -185,11 +195,20 @@ export function CommandPalette() {
         tags: entry.tags,
         snippet: buildSnippet(q, entry),
         path: entry.path,
-        visibility: entry.visibility,
       });
     }
     return out;
-  }, [query, searchOpen, searchIndex]);
+  }, [enabled, searchIndex, deferredQuery]);
+
+  return { results, loading, indexReady };
+}
+
+export function CommandPalette() {
+  const { searchOpen, setSearchOpen } = useUIStore();
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { results, loading, indexReady } = useNoteSearch(query, searchOpen);
 
   // Clamp active index when results shrink (e.g. user backspaces)
   const activeIdx = Math.min(active, Math.max(0, results.length - 1));
@@ -351,51 +370,37 @@ export function CommandPalette() {
                 ref={(el) => { itemRefs.current[i] = el; }}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => go(r.slug)}
-                style={{ transition: "background-color 150ms ease, color 150ms ease" }}
-                className={`w-full rounded-md px-3 py-2.5 text-left ${
+                className={`flex w-full items-start justify-between gap-3 rounded-md px-3 py-2 text-left transition-colors ${
                   i === activeIdx
-                    ? "bg-garden/10 ring-1 ring-garden/20"
-                    : "hover:bg-surface"
+                    ? "bg-accent text-foreground"
+                    : "text-foreground/90 hover:bg-accent/60"
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <FileText
-                    className={`h-3.5 w-3.5 flex-shrink-0 transition-colors duration-150 ${
-                      i === activeIdx
-                        ? "text-garden"
-                        : "text-muted-foreground/60"
-                    }`}
-                  />
-                  <span
-                    className={`font-medium text-sm truncate transition-colors duration-150 ${
-                      i === activeIdx ? "text-garden" : "text-foreground"
-                    }`}
-                  >
-                    {r.title}
-                  </span>
-                  {r.path && (
-                    <span className="ml-auto text-[10px] font-mono text-muted-foreground/50 truncate">
-                      {r.path}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <FileText
+                      className={`h-3.5 w-3.5 flex-shrink-0 ${
+                        i === activeIdx ? "text-garden" : "text-muted-foreground/60"
+                      }`}
+                    />
+                    <span className="truncate text-[13.5px] font-medium">
+                      <HighlightMatch text={r.title} query={query} />
                     </span>
+                  </div>
+                  {(r.snippet || r.path) && (
+                    <p className="mt-0.5 truncate pl-5 text-[11.5px] text-muted-foreground">
+                      {r.snippet ? (
+                        <HighlightMatch text={r.snippet} query={query} />
+                      ) : (
+                        r.path
+                      )}
+                    </p>
                   )}
                 </div>
-                {r.snippet && (
-                  <p className="mt-1 pl-5 text-xs text-muted-foreground line-clamp-2">
-                    {r.snippet}
-                  </p>
-                )}
-                {r.tags.length > 0 && (
-                  <div className="mt-1.5 flex flex-wrap gap-1 pl-5">
-                    {r.tags.slice(0, 3).map((t) => (
-                      <span
-                        key={t}
-                        className="inline-flex items-center gap-0.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-mono text-garden/80"
-                      >
-                        <Hash className="h-2.5 w-2.5" />
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                {r.path && (
+                  <span className="mt-0.5 shrink-0 font-mono text-[10px] text-muted-foreground/60">
+                    {r.path.replace(/\.md$/, "")}
+                  </span>
                 )}
               </button>
             ))

@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Sparkles, ArrowRight } from "lucide-react";
+import { Search, Sparkles, ArrowRight, X } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
-import { GardenLink } from "./garden-link";
+import { GardenLink, navigate } from "./garden-link";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
-import { useUIStore } from "@/lib/ui-store";
+import { HighlightMatch, useNoteSearch } from "./command-palette";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
 const QUICK_LINKS = [
@@ -31,8 +31,33 @@ export function Sidebar({
 }) {
   const sp = useSearchParams();
   const currentSlug = sp.get("p");
-  const { setSearchOpen } = useUIStore();
   const [aiModalOpen, setAiModalOpen] = useState(false);
+
+  // Obsidian Publish-style inline search state
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+  const { results, loading } = useNoteSearch(searchQuery, searchFocused || !!searchQuery.trim());
+  const showDropdown = searchFocused && searchQuery.trim().length > 0;
+  const hasNoResults = showDropdown && !loading && results.length === 0;
+  const clampedIdx = Math.min(activeIdx, Math.max(0, results.length - 1));
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, []);
+
+  const openSearchResult = (slug: string) => {
+    setSearchFocused(false);
+    setSearchQuery("");
+    navigate(`/?p=${encodeURIComponent(slug)}`);
+  };
 
   useRecordVisit(currentSlug, currentSlug);
 
@@ -62,16 +87,91 @@ export function Sidebar({
           <ThemeToggle />
         </div>
 
-        {/* Obsidian-style search bar */}
-        <div className="px-4 pb-2">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="flex h-8 w-full items-center gap-2 rounded-md bg-surface-2 px-2.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Search className="h-3.5 w-3.5 flex-shrink-0 opacity-70" />
-            <span className="truncate">Search page or heading...</span>
-          </button>
+        {/* Obsidian Publish-style inline search bar + floating dropdown */}
+        <div ref={searchBoxRef} className="relative px-4 pb-2">
+          <div className="relative flex items-center">
+            <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground/70" />
+            <input
+              type="text"
+              value={searchQuery}
+              onFocus={() => setSearchFocused(true)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setActiveIdx(0);
+                setSearchFocused(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setActiveIdx((i) => Math.min(i + 1, results.length - 1));
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setActiveIdx((i) => Math.max(i - 1, 0));
+                } else if (e.key === "Enter" && results[clampedIdx]) {
+                  e.preventDefault();
+                  openSearchResult(results[clampedIdx].slug);
+                } else if (e.key === "Escape") {
+                  setSearchFocused(false);
+                  setSearchQuery("");
+                }
+              }}
+              placeholder="Search..."
+              aria-label="Search notes"
+              className={`h-8 w-full rounded-md border pl-8 pr-7 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 ${
+                hasNoResults
+                  ? "border-destructive/40 bg-destructive/10"
+                  : "border-transparent bg-surface-2 focus:border-border"
+              }`}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveIdx(0);
+                }}
+                aria-label="Clear search"
+                className="absolute right-2 rounded p-0.5 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3 w-3" />
+              </button>
+            )}
+          </div>
+
+          {showDropdown && (
+            <div className="absolute left-4 right-4 top-full z-50 mt-1 max-h-[60vh] overflow-y-auto rounded-lg border border-border bg-background p-1.5 shadow-lg">
+              {loading ? (
+                <div className="px-3 py-3 text-center text-xs text-muted-foreground">
+                  Searching…
+                </div>
+              ) : results.length === 0 ? (
+                <div className="px-3 py-3 text-center text-xs text-muted-foreground">
+                  No results found.
+                </div>
+              ) : (
+                results.map((r, i) => (
+                  <button
+                    key={r.slug}
+                    type="button"
+                    onMouseEnter={() => setActiveIdx(i)}
+                    onClick={() => openSearchResult(r.slug)}
+                    className={`flex w-full flex-col rounded-md px-3 py-1.5 text-left transition-colors ${
+                      i === clampedIdx
+                        ? "bg-accent text-foreground"
+                        : "text-foreground/90 hover:bg-accent/60"
+                    }`}
+                  >
+                    <span className="truncate text-[13px] font-medium">
+                      <HighlightMatch text={r.title} query={searchQuery} />
+                    </span>
+                    <span className="truncate text-[11px] text-muted-foreground">
+                      {r.path.replace(/\.md$/, "")}
+                    </span>
+                  </button>
+                ))
+              )}
+            </div>
+          )}
         </div>
 
         {/* Navigation tree */}
