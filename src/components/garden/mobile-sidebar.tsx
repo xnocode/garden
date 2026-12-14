@@ -6,7 +6,7 @@ import { GardenLink } from "./garden-link";
 import { useUIStore } from "@/lib/ui-store";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Sidebar } from "./sidebar";
-import type { ExplorerNode, NoteSummary, SeriesEntry } from "@/lib/notes";
+import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 import { Sprout } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -15,7 +15,6 @@ const NAV_ITEMS = [
   { label: "Index", href: "/?view=index", key: "index" },
   { label: "Graph", href: "/?view=graph", key: "graph" },
   { label: "Tags", href: "/?view=tags", key: "tags" },
-  { label: "Collections", href: "/?view=series", key: "series" },
   { label: "Rhythm", href: "/?view=rhythm", key: "rhythm" },
   { label: "Taskwarrior", href: "/?view=tasks", key: "tasks" },
   { label: "About", href: "/?p=about", key: "about" },
@@ -35,12 +34,10 @@ function useActiveKey(): string {
 export function MobileSidebar({
   tree,
   recentNotes,
-  series = [],
   showExplorer = true,
 }: {
   tree: ExplorerNode[];
   recentNotes: NoteSummary[];
-  series?: SeriesEntry[];
   showExplorer?: boolean;
 }) {
   const { mobileNavOpen, setMobileNavOpen } = useUIStore();
@@ -94,7 +91,7 @@ export function MobileSidebar({
         {/* Explorer Sidebar content */}
         {showExplorer && (
           <div className="flex-1 min-h-0 flex flex-col py-2">
-            <Sidebar tree={tree} recentNotes={recentNotes} series={series} />
+            <Sidebar tree={tree} recentNotes={recentNotes} />
           </div>
         )}
       </SheetContent>

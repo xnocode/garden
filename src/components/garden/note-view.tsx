@@ -523,16 +523,6 @@ export function NoteView({ note }: { note: NoteDetail }) {
               {note.author}
             </span>
           )}
-          {note.series && (
-            <GardenLink
-              href={`/?view=series&name=${encodeURIComponent(note.series.name)}`}
-              className="inline-flex items-center gap-1.5 hover:text-garden transition-colors"
-              title={`Series: ${note.series.name} (Part ${note.series.part} of ${note.series.total})`}
-            >
-              <BookOpen className="h-3.5 w-3.5 text-garden" />
-              {note.series.name}
-            </GardenLink>
-          )}
           {noteVisibility === "private" && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-500 border border-amber-500/20">
               <Lock className="h-3 w-3" />

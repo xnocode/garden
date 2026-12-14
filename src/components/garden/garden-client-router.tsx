@@ -20,8 +20,6 @@ import {
   GraphPage,
   SearchView,
   ColophonView,
-  SeriesListView,
-  SeriesView,
 } from "@/components/garden/views";
 import { TaskwarriorView } from "@/components/garden/taskwarrior-view";
 import { ChangelogView } from "@/components/garden/changelog-view";
@@ -61,7 +59,6 @@ export function GardenClientRouter({ data }: Props) {
   const tag = searchParams.get("tag") ?? undefined;
   const view = searchParams.get("view") ?? undefined;
   const q = searchParams.get("q") ?? undefined;
-  const seriesName = searchParams.get("name") ?? undefined;
 
   // The #garden-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.
@@ -136,20 +133,6 @@ export function GardenClientRouter({ data }: Props) {
   } else if (view === "tags") {
     content = <TagsView tags={data.tags} />;
     mainWidthClass = "max-w-4xl";
-  } else if (view === "series") {
-    if (seriesName) {
-      const entry = data.series.find((s) => s.name === seriesName);
-      content = (
-        <SeriesView
-          name={seriesName}
-          notes={entry?.notes ?? []}
-          series={data.series}
-        />
-      );
-    } else {
-      content = <SeriesListView series={data.series} />;
-    }
-    mainWidthClass = "max-w-4xl";
   } else if (view === "colophon") {
     content = <ColophonView noteCount={data.stats.totalNotes} stats={data.stats} />;
     mainWidthClass = "max-w-3xl";
@@ -179,7 +162,6 @@ export function GardenClientRouter({ data }: Props) {
           recent,
           featured,
           tags: data.tags,
-          series: data.series,
           graph: data.graph,
           onThisDay: data.onThisDay,
           writingStats: data.writingStats,
@@ -196,7 +178,6 @@ export function GardenClientRouter({ data }: Props) {
       <MobileSidebar
         tree={data.explorer}
         recentNotes={recentNotes}
-        series={data.series}
         showExplorer={showExplorer}
       />
       <div className="flex flex-1">
@@ -205,7 +186,6 @@ export function GardenClientRouter({ data }: Props) {
             <Sidebar
               tree={data.explorer}
               recentNotes={recentNotes}
-              series={data.series}
             />
           </aside>
         )}

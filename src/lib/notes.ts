@@ -131,6 +131,8 @@ export interface ExplorerNode {
   type: "folder" | "file";
   slug?: string;
   visibility?: "public" | "members" | "private";
+  series?: string | null;
+  seriesOrder?: number | null;
   children?: ExplorerNode[];
 }
 
@@ -412,6 +414,8 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
           type: "file",
           slug: n.slug,
           visibility: n.visibility || "public",
+          series: n.series ?? null,
+          seriesOrder: n.seriesOrder ?? null,
         });
       } else {
         let child = cursor.children!.find(
@@ -433,6 +437,11 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
   const sortTree = (node: ExplorerNode) => {
     node.children!.sort((a, b) => {
       if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+      if (a.series && b.series && a.series === b.series) {
+        const oa = a.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+        const ob = b.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+        if (oa !== ob) return oa - ob;
+      }
       return a.name.localeCompare(b.name);
     });
     for (const c of node.children!) if (c.type === "folder") sortTree(c);
