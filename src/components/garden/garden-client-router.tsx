@@ -17,7 +17,6 @@ import {
   IndexView,
   TagsView,
   TagView,
-  GraphPage,
   SearchView,
   ColophonView,
 } from "@/components/garden/views";
@@ -129,10 +128,6 @@ export function GardenClientRouter({ data }: Props) {
   } else if (view === "index") {
     content = <IndexView notes={data.notes} />;
     mainWidthClass = "max-w-5xl";
-  } else if (view === "graph") {
-    content = <GraphPage graph={data.graph} />;
-    showExplorer = false;
-    mainWidthClass = "max-w-[1600px]";
   } else if (view === "tags") {
     content = <TagsView tags={data.tags} />;
     mainWidthClass = "max-w-4xl";
@@ -176,7 +171,7 @@ export function GardenClientRouter({ data }: Props) {
     mainWidthClass = "max-w-[800px]";
   }
 
-  const showRightGraphSidebar = !readerMode && view !== "graph";
+  const showRightGraphSidebar = !readerMode;
   const activeNoteToc = useMemo(
     () => (p && data.noteDetails?.[p] ? extractToc(data.noteDetails[p].html) : []),
     [p, data.noteDetails]

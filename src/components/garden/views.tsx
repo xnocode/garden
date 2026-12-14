@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData, SeriesEntry } from "@/lib/notes";
 import { NoteCard } from "./note-card";
-import { GraphPageClient } from "./graph-page-client";
 import { formatDate } from "./note-card";
 
 const INDEX_PAGE_SIZE = 30;
@@ -499,19 +498,6 @@ export function SeriesView({
       )}
     </div>
   );
-}
-
-// ----------------------------------------------------------------------------
-// Graph page — full-width interactive graph
-// ----------------------------------------------------------------------------
-export function GraphPage({
-  graph,
-  currentSlug,
-}: {
-  graph: GraphData;
-  currentSlug?: string | null;
-}) {
-  return <GraphPageClient graph={graph} currentSlug={currentSlug} />;
 }
 
 // ----------------------------------------------------------------------------

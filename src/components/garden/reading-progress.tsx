@@ -108,9 +108,6 @@ export function ReadingProgress() {
         if (e.key === "i") {
           e.preventDefault();
           navigate("/?view=index");
-        } else if (e.key === "g") {
-          e.preventDefault();
-          navigate("/?view=graph");
         } else if (e.key === "t") {
           e.preventDefault();
           navigate("/?view=tags");

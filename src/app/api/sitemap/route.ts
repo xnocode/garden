@@ -21,9 +21,6 @@ export async function GET() {
     `    <url><loc>${SITE_URL}/?view=index</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`
   );
   urls.push(
-    `    <url><loc>${SITE_URL}/?view=graph</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>`
-  );
-  urls.push(
     `    <url><loc>${SITE_URL}/?view=tags</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>`
   );
 
