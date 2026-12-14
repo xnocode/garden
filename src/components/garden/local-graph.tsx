@@ -30,26 +30,24 @@ export function LocalGraph({
   if (local.nodes.length <= 1) return null;
 
   return (
-    <div className="mb-6">
-      <div className="mb-2.5 flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-          Interactive graph
-        </span>
-        <GardenLink
-          href="/?view=graph"
-          title="Open global graph"
-          className="inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-surface-2 hover:text-garden"
-        >
-          <Maximize2 className="h-3.5 w-3.5" />
-        </GardenLink>
+    <div className="mb-7">
+      <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-foreground/85">
+        Interactive graph
       </div>
-      <div className="overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="relative overflow-hidden rounded-lg border border-border bg-background">
         <GraphViewWrapper
           nodes={local.nodes}
           edges={local.edges}
           currentSlug={currentSlug}
           height={230}
         />
+        <GardenLink
+          href="/?view=graph"
+          title="Open global graph"
+          className="absolute right-2 top-2 z-10 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+        >
+          <Maximize2 className="h-3.5 w-3.5" />
+        </GardenLink>
       </div>
     </div>
   );

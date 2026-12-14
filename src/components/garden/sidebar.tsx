@@ -1,37 +1,125 @@
 "use client";
 
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ReadingHistory, useRecordVisit } from "./reading-history";
-import { RecentNotes } from "./recent-notes";
+import { Search, Sparkles, BookOpen } from "lucide-react";
+import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
+import { GardenLink } from "./garden-link";
+import { ThemeToggle } from "./theme-toggle";
+import { AISearchModal } from "./ai-search-modal";
+import { UserMenu } from "@/components/auth/user-menu";
+import { useUIStore } from "@/lib/ui-store";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
+const QUICK_LINKS = [
+  { label: "Index", href: "/?view=index&page=1" },
+  { label: "Tags", href: "/?view=tags" },
+  { label: "Manuscripts", href: "/?p=books" },
+  { label: "Rhythm", href: "/?view=rhythm" },
+  { label: "Tasks", href: "/?view=tasks" },
+  { label: "About", href: "/?p=about" },
+];
+
 /**
- * Client-side sidebar that composes the Explorer, Recent notes, and Reading
- * history widgets.
+ * Obsidian Publish-style full-height left sidebar:
+ * Logo -> Theme toggle + utilities -> Search bar -> File Explorer -> Quick nav.
  */
 export function Sidebar({
   tree,
-  recentNotes,
 }: {
   tree: ExplorerNode[];
-  recentNotes: NoteSummary[];
+  recentNotes?: NoteSummary[];
 }) {
   const sp = useSearchParams();
   const currentSlug = sp.get("p");
+  const { setSearchOpen, readerMode, toggleReaderMode } = useUIStore();
+  const [aiModalOpen, setAiModalOpen] = useState(false);
 
-  // Record the visit whenever the current note changes.
   useRecordVisit(currentSlug, currentSlug);
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="min-h-0 flex-1 overflow-hidden">
-        <Explorer tree={tree} />
+    <>
+      <div className="flex h-full flex-col bg-sidebar">
+        {/* Site title / Obsidian-style lockup */}
+        <div className="px-4 pt-6 pb-3">
+          <GardenLink
+            href="/"
+            className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight text-heading hover:opacity-85 transition-opacity"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5 text-garden"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 2L4.5 6.5 3 14.5 10.5 22l7-3.5L21 10l-9-8zm0 2.6l6.1 5.4-2.3 6.5-5.3 2.7-5-5 1.1-6.1L12 4.6z" />
+            </svg>
+            <span>garden</span>
+          </GardenLink>
+        </div>
+
+        {/* Theme toggle + Ask AI + Reader + Account */}
+        <div className="flex items-center justify-between px-4 pb-3">
+          <div className="flex items-center gap-1.5">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setAiModalOpen(true)}
+              title="Ask AI"
+              className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-surface px-2 text-xs font-medium text-muted-foreground transition-colors hover:border-garden/50 hover:text-garden"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-garden" />
+              <span>AI</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleReaderMode}
+              title={readerMode ? "Exit reader mode" : "Reader mode"}
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
+                readerMode
+                  ? "border-garden/50 bg-accent text-garden"
+                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <UserMenu />
+        </div>
+
+        {/* Obsidian-style search bar */}
+        <div className="px-4 pb-3">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="flex h-8 w-full items-center gap-2 rounded-md border border-border bg-surface-2/80 px-2.5 text-[13px] text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground"
+          >
+            <Search className="h-3.5 w-3.5 flex-shrink-0 opacity-70" />
+            <span className="truncate">Search page or heading...</span>
+          </button>
+        </div>
+
+        {/* Navigation tree */}
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <Explorer tree={tree} />
+        </div>
+
+        {/* Compact quick links */}
+        <div className="border-t border-sidebar-border px-4 py-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
+          {QUICK_LINKS.map((item) => (
+            <GardenLink
+              key={item.href}
+              href={item.href}
+              className="hover:text-garden transition-colors"
+            >
+              {item.label}
+            </GardenLink>
+          ))}
+        </div>
       </div>
-      <div className="max-h-[35%] overflow-y-auto styled-scroll">
-        <RecentNotes notes={recentNotes} />
-        <ReadingHistory currentSlug={currentSlug} />
-      </div>
-    </div>
+
+      <AISearchModal isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />
+    </>
   );
 }

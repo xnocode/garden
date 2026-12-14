@@ -186,7 +186,7 @@ export function GardenClientRouter({ data }: Props) {
       />
       <div className="flex flex-1">
         {showExplorer && (
-          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-[270px] flex-shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
+          <aside className="sticky top-0 hidden h-screen w-[275px] flex-shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
             <Sidebar
               tree={data.explorer}
               recentNotes={recentNotes}
@@ -194,7 +194,7 @@ export function GardenClientRouter({ data }: Props) {
           </aside>
         )}
         <main className="min-w-0 flex-1">
-          <div className={`mx-auto ${mainWidthClass} px-5 py-8 sm:px-8 lg:py-10`}>
+          <div className={`mx-auto ${mainWidthClass} px-6 py-9 sm:px-12 lg:py-12`}>
             {content}
           </div>
         </main>

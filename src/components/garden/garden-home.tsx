@@ -4,14 +4,8 @@
  */
 
 import { GardenLink } from "./garden-link";
-import { Search, ArrowRight, BookOpen, Sprout } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
-import { NoteCard } from "./note-card";
 import { TagCloud } from "./tag-cloud";
-import { SearchTrigger } from "./search-trigger";
-import { OnThisDay } from "./on-this-day";
-import { WanderButton } from "./wander-button";
-import { WritingRhythmWidget } from "./writing-rhythm-widget";
 import { MaintenanceNotice } from "./maintenance-notice";
 import type { WritingStatsSummary } from "@/lib/writing-stats";
 
@@ -34,114 +28,115 @@ interface HomeData {
 }
 
 export function GardenHome({ data }: { data: HomeData }) {
-  const { recent, featured, tags, onThisDay, writingStats, maintenanceEnabled, stats } = data;
-  const lastUpdated = stats.lastUpdated
-    ? new Date(stats.lastUpdated).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      })
-    : null;
+  const { recent, featured, tags, maintenanceEnabled, stats } = data;
 
   return (
-    <div className="garden-fade-in">
-      {/* Obsidian Docs-style Page Header */}
-      <section className="border-b border-border pb-8">
-        <h1 className="font-serif text-4xl font-bold tracking-tight text-heading sm:text-[2.6rem] leading-tight">
-          garden
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-foreground/90 leading-relaxed sm:text-[17px]">
-          Not a blog. Not a wiki. Just a digital garden where ideas are planted, revisited, and connected over time. Wander the paths between thoughts, or explore the interactive graph in the sidebar.
-        </p>
+    <div className="garden-fade-in garden-prose max-w-[72ch]">
+      <h1>garden</h1>
+      <p>
+        Welcome to my digital garden — a living collection of notes, essays, and ideas grown in Obsidian. Wander through the{" "}
+        <GardenLink href="/?view=index&page=1" className="text-garden hover:underline">
+          full index
+        </GardenLink>{" "}
+        ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words) or explore the interactive graph in the right sidebar.
+      </p>
 
-        {/* Maintenance & Update Notice */}
-        <MaintenanceNotice initialEnabled={maintenanceEnabled ?? false} />
+      {/* Maintenance & Update Notice */}
+      <MaintenanceNotice initialEnabled={maintenanceEnabled ?? false} />
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <WanderButton featuredSlug={featured[0]?.slug} />
-          <SearchTrigger className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-garden/50 hover:bg-surface-2">
-            <Search className="h-4 w-4 text-muted-foreground" />
-            Search notes
-          </SearchTrigger>
-        </div>
+      {/* Featured */}
+      {featured.length > 0 && (
+        <section id="featured" className="scroll-mt-10">
+          <h2>Featured</h2>
+          <p>Selected notes and starting points across the garden.</p>
+          <ul>
+            {featured.map((n) => (
+              <li key={n.slug}>
+                <GardenLink
+                  href={`/?p=${encodeURIComponent(n.slug)}`}
+                  className="text-garden hover:underline font-medium"
+                >
+                  {n.title}
+                </GardenLink>
+                {n.description ? (
+                  <span className="text-muted-foreground"> — {n.description}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-        {/* Compact Obsidian-style metadata strip */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-mono text-muted-foreground">
-          <span>
-            <strong className="font-semibold text-foreground">{stats.totalNotes}</strong> notes
-          </span>
-          <span className="text-border">·</span>
-          <span>
-            <strong className="font-semibold text-foreground">{stats.totalWords.toLocaleString()}</strong> words
-          </span>
-          <span className="text-border">·</span>
-          <span>
-            <strong className="font-semibold text-foreground">{stats.totalLinks}</strong> links
-          </span>
-          <span className="text-border">·</span>
-          <span>
-            <strong className="font-semibold text-foreground">{stats.totalTags}</strong> tags
-          </span>
-          <span className="text-border">·</span>
-          <span>
-            <strong className="font-semibold text-foreground">{stats.totalVisitors.toLocaleString()}</strong> views
-          </span>
-          {lastUpdated && (
-            <>
-              <span className="text-border">·</span>
-              <span>last tended {lastUpdated}</span>
-            </>
-          )}
-        </div>
+      {/* Recently tended */}
+      {recent.length > 0 && (
+        <section id="recently-tended" className="scroll-mt-10">
+          <h2>Recently tended</h2>
+          <p>Notes most recently updated or planted.</p>
+          <ul>
+            {recent.map((n) => (
+              <li key={n.slug}>
+                <GardenLink
+                  href={`/?p=${encodeURIComponent(n.slug)}`}
+                  className="text-garden hover:underline font-medium"
+                >
+                  {n.title}
+                </GardenLink>
+                {n.description ? (
+                  <span className="text-muted-foreground"> — {n.description}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Explore */}
+      <section id="explore" className="scroll-mt-10">
+        <h2>Explore</h2>
+        <p>Browse the garden by index, manuscripts, writing activity, or tasks.</p>
+        <ul>
+          <li>
+            <GardenLink href="/?view=index&page=1" className="text-garden hover:underline">
+              All notes
+            </GardenLink>{" "}
+            <span className="text-muted-foreground">— Paginated directory of all {stats.totalNotes} notes</span>
+          </li>
+          <li>
+            <GardenLink href="/?p=books" className="text-garden hover:underline">
+              Manuscripts &amp; Notebooks
+            </GardenLink>{" "}
+            <span className="text-muted-foreground">— Handwritten notebooks and study PDFs</span>
+          </li>
+          <li>
+            <GardenLink href="/?view=rhythm" className="text-garden hover:underline">
+              Writing rhythm
+            </GardenLink>{" "}
+            <span className="text-muted-foreground">— Activity streaks and contribution history</span>
+          </li>
+          <li>
+            <GardenLink href="/?view=tasks" className="text-garden hover:underline">
+              Taskwarrior
+            </GardenLink>{" "}
+            <span className="text-muted-foreground">— Active tasks and study progress</span>
+          </li>
+          <li>
+            <GardenLink href="/?view=graph" className="text-garden hover:underline">
+              Full knowledge graph
+            </GardenLink>{" "}
+            <span className="text-muted-foreground">— Full-screen view of {stats.totalLinks} links</span>
+          </li>
+        </ul>
       </section>
 
-      <div className="pt-8 space-y-12">
-        {/* On this day (or recently tended fallback) */}
-        <section id="recently-tended" className="scroll-mt-20">
-          <OnThisDay notes={onThisDay} fallback={recent} />
-        </section>
-
-        {/* Writing Rhythm & Streak Widget */}
-        {writingStats && (
-          <section id="writing-rhythm" className="scroll-mt-20">
-            <WritingRhythmWidget stats={writingStats} />
-          </section>
-        )}
-
-        {/* Featured */}
-        {featured.length > 0 && (
-          <section id="featured" className="scroll-mt-20">
-            <div className="mb-4 flex items-center justify-between border-b border-border pb-2">
-              <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-heading">
-                <BookOpen className="h-4 w-4 text-garden" />
-                Featured
-              </h2>
-              <GardenLink
-                href="/?view=index&page=1"
-                className="inline-flex items-center gap-1 text-sm text-garden hover:underline"
-              >
-                all notes <ArrowRight className="h-3.5 w-3.5" />
-              </GardenLink>
-            </div>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-              {featured.map((n) => (
-                <NoteCard key={n.slug} note={n} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Tags */}
-        {tags.length > 0 && (
-          <section id="tags" className="scroll-mt-20">
-            <h2 className="mb-4 flex items-center gap-2 border-b border-border pb-2 font-serif text-xl font-semibold text-heading">
-              <Sprout className="h-4 w-4 text-garden" />
-              Tags
-            </h2>
+      {/* Tags */}
+      {tags.length > 0 && (
+        <section id="tags" className="scroll-mt-10">
+          <h2>Tags</h2>
+          <div className="not-prose mt-4">
             <TagCloud tags={tags} />
-          </section>
-        )}
-      </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

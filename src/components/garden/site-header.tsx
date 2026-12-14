@@ -39,7 +39,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex h-14 max-w-full items-center gap-3 px-4 sm:px-6">
           {/* Mobile menu button */}
           <button

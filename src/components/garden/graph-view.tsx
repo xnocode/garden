@@ -77,7 +77,7 @@ const CLICK_THRESHOLD_PX = 4; // movement below this counts as a click
 // ---- Rendering tuning ----
 const MAX_LABEL_CHARS = 18;
 const LABEL_FONT =
-  "11px ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+  "11px -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif";
 
 function truncate(s: string, n: number): string {
   return s.length <= n ? s : s.slice(0, n - 1) + "…";
@@ -449,15 +449,9 @@ export function GraphView({
         if (screenX < -120 || screenX > w + 120 || screenY < -30 || screenY > h + 30) continue;
 
         const label = truncate(node.title, MAX_LABEL_CHARS);
-        const tw = ctx.measureText(label).width;
-        const th = 11;
-        const padX = 4;
-        const padY = 2;
-        const bgY = screenY + r + 3;
-        ctx.fillStyle = PALETTE.labelBg;
-        ctx.fillRect(screenX - tw / 2 - padX, bgY, tw + padX * 2, th + padY * 2);
+        const textY = screenY + r + 5;
         ctx.fillStyle = i === curIdx ? PALETTE.current : PALETTE.label;
-        ctx.fillText(label, screenX, bgY + padY);
+        ctx.fillText(label, screenX, textY);
       }
     };
 
@@ -625,7 +619,7 @@ export function GraphView({
     <div
       ref={containerRef}
       className={cn(
-        "relative w-full overflow-hidden rounded-lg border border-border bg-surface",
+        "relative w-full overflow-hidden rounded-lg bg-background",
         className,
       )}
       style={{ height }}
@@ -636,44 +630,6 @@ export function GraphView({
         aria-label={`Knowledge graph with ${nodeCount} notes and ${edgeCount} links. Drag to pan, scroll to zoom, click a node to open it.`}
         className="block h-full w-full touch-none select-none"
       />
-
-      {/* Legend (bottom-left) */}
-      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-3 rounded-md border border-white/10 bg-black/40 px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block h-2 w-2 rounded-full"
-            style={{ backgroundColor: PALETTE.node }}
-            aria-hidden="true"
-          />
-          note
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block h-2 w-2 rounded-full"
-            style={{ backgroundColor: PALETTE.current }}
-            aria-hidden="true"
-          />
-          current
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span
-            className="inline-block h-0 w-3"
-            style={{ borderTop: `1px solid ${PALETTE.node}` }}
-            aria-hidden="true"
-          />
-          link
-        </span>
-      </div>
-
-      {/* Interaction hint (top-right) — fades after a few seconds or on first interaction */}
-      <div
-        className={cn(
-          "pointer-events-none absolute right-3 top-3 font-mono text-[10px] text-muted-foreground/80 transition-opacity duration-500",
-          hintVisible ? "opacity-100" : "opacity-0",
-        )}
-      >
-        drag to pan · scroll to zoom · click a node
-      </div>
 
       {/* Screen-reader keyboard hint */}
       <span className="sr-only">

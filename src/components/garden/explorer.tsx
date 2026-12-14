@@ -77,20 +77,18 @@ function TreeNode({
     return (
       <GardenLink
         href={`/?p=${encodeURIComponent(node.slug!)}`}
-        className={`group flex items-center gap-1.5 rounded py-1 pr-2 text-[13px] transition-colors ${
+        className={`group flex items-center gap-1.5 py-1 pr-2 text-[13.5px] transition-colors ${
+          depth > 0 ? "border-l border-border/70" : ""
+        } ${
           isActive
-            ? "bg-accent text-garden font-medium"
-            : "text-muted-foreground hover:text-foreground hover:bg-surface-2"
+            ? "border-l-garden text-garden font-medium"
+            : "text-muted-foreground hover:text-foreground"
         }`}
-        style={{ paddingLeft: depth * 12 + 8 }}
+        style={{
+          paddingLeft: depth > 0 ? 12 : 8,
+          marginLeft: depth > 0 ? depth * 12 : 0,
+        }}
       >
-        <FileText
-          className={`h-3.5 w-3.5 flex-shrink-0 ${
-            isActive
-              ? "text-garden"
-              : "text-muted-foreground/60 group-hover:text-foreground"
-          }`}
-        />
         <span className="truncate">{node.name}</span>
         {node.visibility === "private" && (
           <span title="Private note" className="ml-auto flex items-center">
@@ -111,23 +109,15 @@ function TreeNode({
       <button
         type="button"
         onClick={() => toggleFolder(node.path)}
-        className="group flex w-full items-center gap-1.5 rounded-md py-1 pr-2 text-sm text-muted-foreground transition-colors hover:text-foreground hover:bg-surface"
+        className="group flex w-full items-center gap-1.5 py-1 pr-2 text-[13.5px] text-foreground/90 transition-colors hover:text-heading"
         style={{ paddingLeft: depth * 12 + 4 }}
       >
         <ChevronRight
-          className={`h-3.5 w-3.5 flex-shrink-0 transition-transform ${
+          className={`h-3.5 w-3.5 flex-shrink-0 text-muted-foreground/70 transition-transform ${
             isCollapsed ? "" : "rotate-90"
           }`}
         />
-        {isCollapsed ? (
-          <Folder className="h-3.5 w-3.5 text-muted-foreground/70" />
-        ) : (
-          <FolderOpen className="h-3.5 w-3.5 text-garden/70" />
-        )}
         <span className="truncate font-medium">{node.name}</span>
-        <span className="ml-auto text-[10px] font-mono text-muted-foreground/50">
-          {node.children?.length ?? 0}
-        </span>
       </button>
       {!isCollapsed && (
         <div>
