@@ -40,6 +40,7 @@ if (seriesName && seriesName.trim()) {
 -%>
 ---
 title: "<% cleanTitle %>"
+aliases: <% cleanTitle ? `["${cleanTitle}"]` : "[]" %>
 description: ""
 author: Ridoy
 visibility: public
