@@ -121,7 +121,7 @@ export function GardenClientRouter({ data }: Props) {
       <PrivateNoteLoader slug={p} graph={data.graph} />
     );
     if (readerMode) showExplorer = false;
-    mainWidthClass = readerMode ? "max-w-3xl" : "max-w-5xl";
+    mainWidthClass = readerMode ? "max-w-3xl" : "max-w-[1150px]";
   } else if (tag) {
     content = <TagView tag={tag} notes={tagNotes} />;
     mainWidthClass = "max-w-[1600px]";

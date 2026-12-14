@@ -642,133 +642,27 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
 
   return (
     <article className="garden-fade-in">
-      {/* Breadcrumb */}
-      {note.folder && (
-        <nav className="mb-4 flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
-          <GardenLink href="/" className="hover:text-garden">garden</GardenLink>
-          <span className="text-muted-foreground/40">/</span>
-          <span className="text-muted-foreground/70">{note.folder}</span>
-          <span className="text-muted-foreground/40">/</span>
-          <span className="text-foreground/70">{note.slug}</span>
-        </nav>
-      )}
-
-      {/* Title + meta */}
-      <header className="mb-8 border-b border-border pb-6">
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-heading leading-tight">
+      {/* Clean Obsidian Docs-style Title */}
+      <header className="mb-7">
+        <h1 className="font-serif text-3xl sm:text-[2.25rem] font-bold tracking-tight text-heading leading-tight">
           {note.title}
         </h1>
-        {note.description && (
-          <p className="mt-3 text-lg text-muted-foreground leading-relaxed">
-            {note.description}
-          </p>
-        )}
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-          {dateStr && (
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5" />
-              {dateStr}
-            </span>
-          )}
-          {showUpdated && (
-            <span className="inline-flex items-center gap-1.5" title={`Last tended: ${updatedStr}`}>
-              <RotateCcw className="h-3 w-3" />
-              {updatedStr}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5" />
-            {readingTime} min read
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <FileText className="h-3.5 w-3.5" />
-            {note.wordCount} words
-          </span>
-          {note.author && (
-            <span className="inline-flex items-center gap-1.5">
-              <User className="h-3.5 w-3.5" />
-              {note.author}
-            </span>
-          )}
-          {noteVisibility === "private" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-500 border border-amber-500/20">
-              <Lock className="h-3 w-3" />
-              Private Note (Author Only)
-            </span>
-          )}
-          {noteVisibility === "members" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-500 border border-emerald-500/20">
-              <Lock className="h-3 w-3" />
-              Members Only
-            </span>
-          )}
-        </div>
-        {note.tags.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {note.tags.map((t) => (
-              <GardenLink
-                key={t}
-                href={`/?tag=${encodeURIComponent(t)}`}
-                className="tag-pill"
-              >
-                <Hash className="h-2.5 w-2.5" />
-                {t}
-              </GardenLink>
-            ))}
+        {(noteVisibility === "private" || noteVisibility === "members") && (
+          <div className="mt-2.5 flex items-center gap-2">
+            {noteVisibility === "private" && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-500 border border-amber-500/20">
+                <Lock className="h-3 w-3" />
+                Private Note (Author Only)
+              </span>
+            )}
+            {noteVisibility === "members" && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-500 border border-emerald-500/20">
+                <Lock className="h-3 w-3" />
+                Members Only
+              </span>
+            )}
           </div>
         )}
-        {/* Action bar */}
-        <div className="mt-5 flex items-center gap-1.5 border-t border-border/50 pt-4">
-          <button
-            onClick={copyLink}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-garden/40 hover:text-foreground"
-            title="Copy link"
-            aria-label="Copy link to this note"
-          >
-            {copied === "link" ? (
-              <Check className="h-3.5 w-3.5 text-garden" />
-            ) : (
-              <Link2 className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">
-              {copied === "link" ? "Copied!" : "Copy link"}
-            </span>
-          </button>
-          <button
-            onClick={shareNote}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-garden/40 hover:text-foreground"
-            title="Share note"
-            aria-label="Share this note"
-          >
-            {copied === "share" ? (
-              <Check className="h-3.5 w-3.5 text-garden" />
-            ) : (
-              <Share2 className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">
-              {copied === "share" ? "Copied!" : "Share"}
-            </span>
-          </button>
-          <button
-            onClick={randomNote}
-            disabled={loadingRandom}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-garden/40 hover:text-foreground disabled:opacity-50"
-            title="Open a random note"
-            aria-label="Open a random note"
-          >
-            <Shuffle className={`h-3.5 w-3.5 ${loadingRandom ? "animate-spin" : ""}`} />
-            <span className="hidden sm:inline">Surprise me</span>
-          </button>
-          <button
-            onClick={printNote}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:border-garden/40 hover:text-foreground"
-            title="Print / Save as PDF"
-            aria-label="Print this note"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Print</span>
-          </button>
-        </div>
       </header>
 
       {/* Content */}
@@ -789,7 +683,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             className={
               readerMode
                 ? "mx-auto max-w-[72ch]"
-                : "grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-8"
+                : "grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_260px] gap-10"
             }
           >
             <div className="min-w-0">
@@ -809,7 +703,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             {/* Right rail: Local Graph + TOC */}
             {!readerMode && (
               <aside className="hidden xl:block">
-                <div className="sticky top-20">
+                <div className="sticky top-8">
                   {graph && <LocalGraph graph={graph} currentSlug={note.slug} />}
                   <TableOfContents items={tocItems} />
                 </div>

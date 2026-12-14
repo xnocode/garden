@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { label: "Garden", href: "/", key: "home" },
   { label: "Manuscripts", href: "/?p=books", key: "books" },
   { label: "Index", href: "/?view=index", key: "index" },
-  { label: "Graph", href: "/?view=graph", key: "graph" },
   { label: "Tags", href: "/?view=tags", key: "tags" },
   { label: "Rhythm", href: "/?view=rhythm", key: "rhythm" },
   { label: "Taskwarrior", href: "/?view=tasks", key: "tasks" },

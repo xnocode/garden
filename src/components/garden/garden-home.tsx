@@ -119,12 +119,6 @@ export function GardenHome({ data }: { data: HomeData }) {
             </GardenLink>{" "}
             <span className="text-muted-foreground">— Active tasks and study progress</span>
           </li>
-          <li>
-            <GardenLink href="/?view=graph" className="text-garden hover:underline">
-              Full knowledge graph
-            </GardenLink>{" "}
-            <span className="text-muted-foreground">— Full-screen view of {stats.totalLinks} links</span>
-          </li>
         </ul>
       </section>
 
