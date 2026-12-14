@@ -373,12 +373,11 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
   }, [validPage, totalPages]);
 
   return (
-    <div className="garden-fade-in mx-auto max-w-4xl space-y-8">
-      {/* ── Page Header ── */}
-      <header className="border-b border-border pb-6">
+    <div className="garden-fade-in space-y-8">
+      {/* ── Page Header (Obsidian Docs style) ── */}
+      <header>
         <div className="flex items-start justify-between gap-4">
-          <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-            <ListChecks className="h-7 w-7 text-garden" />
+          <h1 className="font-serif text-3xl sm:text-[2.5rem] font-bold tracking-tight text-heading leading-tight">
             Taskwarrior
           </h1>
 
@@ -426,7 +425,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
       {/* ── Metric Summary Grid ── */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-4">
         {/* Metric 1: Level & XP Progress */}
-        <div className="rounded-xl border border-border bg-surface/30 p-3 sm:p-4 transition-all hover:border-garden/30 hover:bg-surface/50 flex flex-col justify-between">
+        <div className="rounded-lg border border-border bg-surface/60 p-3 sm:p-4 transition-colors hover:border-garden/50 hover:bg-surface flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-muted-foreground">
               <span>Lvl {profile.level}</span>
@@ -443,7 +442,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-garden to-emerald-400 transition-all duration-700"
+                className="h-full rounded-full bg-garden transition-all duration-700"
                 style={{ width: `${profile.levelProgressPct}%` }}
               />
             </div>
@@ -454,7 +453,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
         </div>
 
         {/* Metric 2: Task Completion */}
-        <div className="rounded-xl border border-border bg-surface/30 p-3 sm:p-4 transition-all hover:border-garden/30 hover:bg-surface/50 flex flex-col justify-between">
+        <div className="rounded-lg border border-border bg-surface/60 p-3 sm:p-4 transition-colors hover:border-garden/50 hover:bg-surface flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-muted-foreground">
             <span>Completion</span>
             <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-garden" />
@@ -468,7 +467,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
         </div>
 
         {/* Metric 3: Remaining Tasks */}
-        <div className="rounded-xl border border-border bg-surface/30 p-3 sm:p-4 transition-all hover:border-garden/30 hover:bg-surface/50 flex flex-col justify-between">
+        <div className="rounded-lg border border-border bg-surface/60 p-3 sm:p-4 transition-colors hover:border-garden/50 hover:bg-surface flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-muted-foreground">
             <span>Remaining</span>
             <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-400" />
@@ -482,7 +481,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
         </div>
 
         {/* Metric 4: Streak & XP */}
-        <div className="rounded-xl border border-border bg-surface/30 p-3 sm:p-4 transition-all hover:border-garden/30 hover:bg-surface/50 flex flex-col justify-between">
+        <div className="rounded-lg border border-border bg-surface/60 p-3 sm:p-4 transition-colors hover:border-garden/50 hover:bg-surface flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-muted-foreground">
             <span>Rhythm Streak</span>
             <Flame className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-500 animate-pulse" />
@@ -1026,8 +1025,8 @@ function TaskwarriorAnalytics() {
                   onClick={() => setActiveTab(t.key)}
                   className={`rounded-lg border px-3 py-1 font-mono text-xs font-medium transition ${
                     activeTab === t.key
-                      ? "border-garden/50 bg-garden/15 text-garden font-semibold shadow-xs"
-                      : "border-border bg-surface/20 text-muted-foreground hover:border-garden/30 hover:text-foreground"
+                      ? "border-garden/50 bg-accent text-garden font-semibold"
+                      : "border-border bg-surface/40 text-muted-foreground hover:border-garden/30 hover:text-foreground"
                   }`}
                 >
                   {t.label}
@@ -1063,10 +1062,10 @@ function TaskwarriorAnalytics() {
                 No project summary recorded.
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-border bg-surface/10">
+              <div className="overflow-x-auto rounded-lg border border-border bg-background">
                 <table className="w-full border-collapse text-left font-mono text-xs">
                   <thead>
-                    <tr className="border-b border-border bg-surface/30 text-muted-foreground">
+                    <tr className="border-b border-border bg-surface text-muted-foreground">
                       <th className="px-3 sm:px-4 py-2 sm:py-2.5 font-medium">Project</th>
                       <th className="px-3 sm:px-4 py-2 sm:py-2.5 text-right font-medium">Remaining</th>
                       <th className="px-3 sm:px-4 py-2 sm:py-2.5 text-right font-medium">Avg Age</th>
@@ -1111,10 +1110,10 @@ function TaskwarriorAnalytics() {
 
           {/* ── Tab 2: History Table (task history) ── */}
           {activeTab === "history" && (
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface/10">
+            <div className="overflow-x-auto rounded-lg border border-border bg-background">
               <table className="w-full border-collapse text-left font-mono text-xs">
                 <thead>
-                  <tr className="border-b border-border bg-surface/30 text-muted-foreground">
+                  <tr className="border-b border-border bg-surface text-muted-foreground">
                     <th className="px-3 sm:px-4 py-2 sm:py-2.5 font-medium">
                       {historyMode === "annual" ? "Year" : "Period"}
                     </th>
@@ -1208,7 +1207,7 @@ function GHistoryBarList({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface/10 p-3 sm:p-4">
+      <div className="overflow-x-auto rounded-lg border border-border bg-background p-3 sm:p-4">
         <div className="min-w-[560px]">
           {/* Header */}
           <div className="grid grid-cols-[4.5rem_5.5rem_1fr] items-center gap-3 border-b border-border/80 pb-2 font-mono text-xs font-semibold text-muted-foreground">

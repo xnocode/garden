@@ -136,7 +136,7 @@ export function GardenClientRouter({ data }: Props) {
     mainWidthClass = "max-w-3xl";
   } else if (view === "tasks") {
     content = <TaskwarriorView data={data.taskData} writingStats={data.writingStats} />;
-    mainWidthClass = "max-w-4xl";
+    mainWidthClass = "max-w-[800px]";
   } else if (view === "changelog") {
     content = <ChangelogView entries={data.changelogEntries} />;
     mainWidthClass = "max-w-4xl";
