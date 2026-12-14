@@ -21143,7 +21143,13 @@
         "filePath": "ai-and-ml-index.md",
         "wordCountStart": 146,
         "charCountStart": 2230,
-        "changes": [],
+        "changes": [
+          {
+            "timeKey": "17:10",
+            "w": -146,
+            "c": -2230
+          }
+        ],
         "id": 1306
       },
       {
@@ -21151,7 +21157,13 @@
         "filePath": "ai-and-ml-introduction.md",
         "wordCountStart": 115,
         "charCountStart": 829,
-        "changes": [],
+        "changes": [
+          {
+            "timeKey": "17:10",
+            "w": -115,
+            "c": -829
+          }
+        ],
         "id": 1307
       },
       {
@@ -21449,7 +21461,13 @@
         "filePath": "prerequisites-tools-for-ai-ml.md",
         "wordCountStart": 80,
         "charCountStart": 562,
-        "changes": [],
+        "changes": [
+          {
+            "timeKey": "17:10",
+            "w": -80,
+            "c": -562
+          }
+        ],
         "id": 1339
       },
       {
