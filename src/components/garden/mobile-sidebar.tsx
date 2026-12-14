@@ -6,7 +6,7 @@ import { GardenLink } from "./garden-link";
 import { useUIStore } from "@/lib/ui-store";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Sidebar } from "./sidebar";
-import type { ExplorerNode, NoteSummary } from "@/lib/notes";
+import type { ExplorerNode, NoteSummary, SeriesEntry } from "@/lib/notes";
 import { Sprout } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -35,10 +35,12 @@ function useActiveKey(): string {
 export function MobileSidebar({
   tree,
   recentNotes,
+  series = [],
   showExplorer = true,
 }: {
   tree: ExplorerNode[];
   recentNotes: NoteSummary[];
+  series?: SeriesEntry[];
   showExplorer?: boolean;
 }) {
   const { mobileNavOpen, setMobileNavOpen } = useUIStore();
@@ -92,7 +94,7 @@ export function MobileSidebar({
         {/* Explorer Sidebar content */}
         {showExplorer && (
           <div className="flex-1 min-h-0 flex flex-col py-2">
-            <Sidebar tree={tree} recentNotes={recentNotes} />
+            <Sidebar tree={tree} recentNotes={recentNotes} series={series} />
           </div>
         )}
       </SheetContent>

@@ -196,12 +196,17 @@ export function GardenClientRouter({ data }: Props) {
       <MobileSidebar
         tree={data.explorer}
         recentNotes={recentNotes}
+        series={data.series}
         showExplorer={showExplorer}
       />
       <div className="flex flex-1">
         {showExplorer && (
           <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 flex-shrink-0 border-r border-sidebar-border bg-sidebar/40 lg:block">
-            <Sidebar tree={data.explorer} recentNotes={recentNotes} />
+            <Sidebar
+              tree={data.explorer}
+              recentNotes={recentNotes}
+              series={data.series}
+            />
           </aside>
         )}
         <main className="min-w-0 flex-1">
