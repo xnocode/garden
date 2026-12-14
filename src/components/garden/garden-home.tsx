@@ -2,7 +2,9 @@
  * Copyright (c) 2026 xnocode. All rights reserved.
  * Source-Available License applies. See LICENSE file in repository root.
  */
+"use client";
 
+import { useEffect, useState } from "react";
 import { GardenLink } from "./garden-link";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import { TagCloud } from "./tag-cloud";
@@ -27,6 +29,22 @@ interface HomeData {
 
 export function GardenHome({ data }: { data: HomeData }) {
   const { recent, featured, tags, stats } = data;
+  const [views, setViews] = useState<number>(stats.totalVisitors);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/analytics")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((d) => {
+        if (active && typeof d?.totalVisitors === "number" && d.totalVisitors > 0) {
+          setViews(d.totalVisitors);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="garden-fade-in garden-prose max-w-[72ch]">
@@ -36,7 +54,8 @@ export function GardenHome({ data }: { data: HomeData }) {
         <GardenLink href="/?view=index&page=1" className="text-garden hover:underline">
           full index
         </GardenLink>{" "}
-        ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words) or explore the interactive graph in the right sidebar.
+        ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words
+        {views > 0 ? `, ${views.toLocaleString()} views` : ""}) or explore the interactive graph in the right sidebar.
       </p>
 
       {/* Featured */}
