@@ -21113,6 +21113,732 @@
         "charCountStart": 27341,
         "changes": [],
         "id": 1302
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "Attachments/Templates/Template.md",
+        "wordCountStart": 224,
+        "charCountStart": 1841,
+        "changes": [],
+        "id": 1303
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "about.md",
+        "wordCountStart": 292,
+        "charCountStart": 1666,
+        "changes": [],
+        "id": 1304
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "about-me.md",
+        "wordCountStart": 192,
+        "charCountStart": 1122,
+        "changes": [],
+        "id": 1305
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "ai-and-ml-index.md",
+        "wordCountStart": 146,
+        "charCountStart": 2230,
+        "changes": [],
+        "id": 1306
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "ai-and-ml-introduction.md",
+        "wordCountStart": 115,
+        "charCountStart": 829,
+        "changes": [],
+        "id": 1307
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "apna-time.md",
+        "wordCountStart": 7737,
+        "charCountStart": 42356,
+        "changes": [],
+        "id": 1308
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "bikeshedding-and-the-garden.md",
+        "wordCountStart": 389,
+        "charCountStart": 2200,
+        "changes": [],
+        "id": 1309
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "books.md",
+        "wordCountStart": 351,
+        "charCountStart": 3125,
+        "changes": [],
+        "id": 1310
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "building-a-second-brain.md",
+        "wordCountStart": 457,
+        "charCountStart": 2880,
+        "changes": [],
+        "id": 1311
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "callouts-reference.md",
+        "wordCountStart": 401,
+        "charCountStart": 2416,
+        "changes": [],
+        "id": 1312
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "code-execution-playground.md",
+        "wordCountStart": 564,
+        "charCountStart": 3865,
+        "changes": [],
+        "id": 1313
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "composing-with-transclusions.md",
+        "wordCountStart": 355,
+        "charCountStart": 2290,
+        "changes": [],
+        "id": 1314
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "contribution-graph.md",
+        "wordCountStart": 403,
+        "charCountStart": 2794,
+        "changes": [],
+        "id": 1315
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "data-structures-and-algorithms-ii.md",
+        "wordCountStart": 668,
+        "charCountStart": 4186,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -668,
+            "c": -4186
+          }
+        ],
+        "id": 1316
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "data-communication-cse0612223.md",
+        "wordCountStart": 1289,
+        "charCountStart": 11279,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -1289,
+            "c": -11279
+          }
+        ],
+        "id": 1317
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "data-structures-and-algorithms-ii-lab.md",
+        "wordCountStart": 27,
+        "charCountStart": 191,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -27,
+            "c": -191
+          }
+        ],
+        "id": 1318
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "death.md",
+        "wordCountStart": 286,
+        "charCountStart": 1582,
+        "changes": [],
+        "id": 1319
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "embeds-and-transclusions.md",
+        "wordCountStart": 343,
+        "charCountStart": 2098,
+        "changes": [],
+        "id": 1320
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "digital-gardens.md",
+        "wordCountStart": 426,
+        "charCountStart": 2563,
+        "changes": [],
+        "id": 1321
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "how-posting-works.md",
+        "wordCountStart": 1339,
+        "charCountStart": 9428,
+        "changes": [],
+        "id": 1322
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "Human.md",
+        "wordCountStart": 99,
+        "charCountStart": 589,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -99,
+            "c": -589
+          }
+        ],
+        "id": 1323
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "index.md",
+        "wordCountStart": 281,
+        "charCountStart": 1671,
+        "changes": [],
+        "id": 1324
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "internet-programming-lab-cse0613208.md",
+        "wordCountStart": 469,
+        "charCountStart": 4056,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -469,
+            "c": -4056
+          }
+        ],
+        "id": 1325
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "javascript.md",
+        "wordCountStart": 853,
+        "charCountStart": 4887,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -853,
+            "c": -4887
+          }
+        ],
+        "id": 1326
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "links-are-thoughts.md",
+        "wordCountStart": 365,
+        "charCountStart": 2116,
+        "changes": [],
+        "id": 1327
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "manuscripts-and-notebooks.md",
+        "wordCountStart": 309,
+        "charCountStart": 2120,
+        "changes": [],
+        "id": 1328
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "math-and-latex.md",
+        "wordCountStart": 313,
+        "charCountStart": 1844,
+        "changes": [],
+        "id": 1329
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "media-embeds-reference.md",
+        "wordCountStart": 418,
+        "charCountStart": 2934,
+        "changes": [],
+        "id": 1330
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "mermaid-diagrams.md",
+        "wordCountStart": 286,
+        "charCountStart": 2054,
+        "changes": [],
+        "id": 1331
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "moving-to-new-laptop.md",
+        "wordCountStart": 298,
+        "charCountStart": 1979,
+        "changes": [],
+        "id": 1332
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "numerical-methods-and-analysis-cse0541227.md",
+        "wordCountStart": 1981,
+        "charCountStart": 12898,
+        "changes": [
+          {
+            "timeKey": "14:10",
+            "w": -1981,
+            "c": -12898
+          }
+        ],
+        "id": 1333
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "on-forgetting.md",
+        "wordCountStart": 368,
+        "charCountStart": 2101,
+        "changes": [],
+        "id": 1334
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "on-reading-slowly.md",
+        "wordCountStart": 350,
+        "charCountStart": 1999,
+        "changes": [],
+        "id": 1335
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "on-thinking.md",
+        "wordCountStart": 427,
+        "charCountStart": 2503,
+        "changes": [],
+        "id": 1336
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "on-wandering.md",
+        "wordCountStart": 375,
+        "charCountStart": 2112,
+        "changes": [],
+        "id": 1337
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "on-writing.md",
+        "wordCountStart": 477,
+        "charCountStart": 2586,
+        "changes": [],
+        "id": 1338
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "prerequisites-tools-for-ai-ml.md",
+        "wordCountStart": 80,
+        "charCountStart": 562,
+        "changes": [],
+        "id": 1339
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "private-draft.md",
+        "wordCountStart": 149,
+        "charCountStart": 862,
+        "changes": [],
+        "id": 1340
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-arithmetic-operators.md",
+        "wordCountStart": 132,
+        "charCountStart": 782,
+        "changes": [],
+        "id": 1341
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-assignment-operators.md",
+        "wordCountStart": 117,
+        "charCountStart": 789,
+        "changes": [],
+        "id": 1342
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-break.md",
+        "wordCountStart": 63,
+        "charCountStart": 414,
+        "changes": [],
+        "id": 1343
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-case-sensitive.md",
+        "wordCountStart": 68,
+        "charCountStart": 509,
+        "changes": [],
+        "id": 1344
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-character-set.md",
+        "wordCountStart": 81,
+        "charCountStart": 579,
+        "changes": [],
+        "id": 1345
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-comments.md",
+        "wordCountStart": 112,
+        "charCountStart": 788,
+        "changes": [],
+        "id": 1346
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-conditional-statements.md",
+        "wordCountStart": 109,
+        "charCountStart": 863,
+        "changes": [],
+        "id": 1347
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-continue.md",
+        "wordCountStart": 145,
+        "charCountStart": 944,
+        "changes": [],
+        "id": 1348
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-data-types.md",
+        "wordCountStart": 110,
+        "charCountStart": 779,
+        "changes": [],
+        "id": 1349
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-elif-statements.md",
+        "wordCountStart": 258,
+        "charCountStart": 1790,
+        "changes": [],
+        "id": 1350
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-first-program.md",
+        "wordCountStart": 150,
+        "charCountStart": 1016,
+        "changes": [],
+        "id": 1351
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-if-else-statements.md",
+        "wordCountStart": 67,
+        "charCountStart": 499,
+        "changes": [],
+        "id": 1352
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-if-statements.md",
+        "wordCountStart": 72,
+        "charCountStart": 505,
+        "changes": [],
+        "id": 1353
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-indentation.md",
+        "wordCountStart": 105,
+        "charCountStart": 745,
+        "changes": [],
+        "id": 1354
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-keywords.md",
+        "wordCountStart": 96,
+        "charCountStart": 930,
+        "changes": [],
+        "id": 1355
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-logical-operators.md",
+        "wordCountStart": 110,
+        "charCountStart": 842,
+        "changes": [],
+        "id": 1356
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-loops.md",
+        "wordCountStart": 103,
+        "charCountStart": 643,
+        "changes": [],
+        "id": 1357
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-match-case.md",
+        "wordCountStart": 95,
+        "charCountStart": 784,
+        "changes": [],
+        "id": 1358
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-nesting.md",
+        "wordCountStart": 89,
+        "charCountStart": 680,
+        "changes": [],
+        "id": 1359
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-operator-precedence.md",
+        "wordCountStart": 142,
+        "charCountStart": 897,
+        "changes": [],
+        "id": 1360
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-operators.md",
+        "wordCountStart": 77,
+        "charCountStart": 723,
+        "changes": [],
+        "id": 1361
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-relational-or-comparison.md",
+        "wordCountStart": 91,
+        "charCountStart": 624,
+        "changes": [],
+        "id": 1362
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-style-guide.md",
+        "wordCountStart": 112,
+        "charCountStart": 848,
+        "changes": [],
+        "id": 1363
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-type-conversion.md",
+        "wordCountStart": 132,
+        "charCountStart": 1005,
+        "changes": [],
+        "id": 1364
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-type-function.md",
+        "wordCountStart": 92,
+        "charCountStart": 594,
+        "changes": [],
+        "id": 1365
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-user-input.md",
+        "wordCountStart": 196,
+        "charCountStart": 1231,
+        "changes": [],
+        "id": 1366
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "python-variables.md",
+        "wordCountStart": 108,
+        "charCountStart": 767,
+        "changes": [],
+        "id": 1367
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "setup-guide.md",
+        "wordCountStart": 1182,
+        "charCountStart": 7873,
+        "changes": [],
+        "id": 1368
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "software-engineering-and-system-analysis-cse0613225.md",
+        "wordCountStart": 449,
+        "charCountStart": 3538,
+        "changes": [
+          {
+            "timeKey": "14:15",
+            "w": -449,
+            "c": -3538
+          }
+        ],
+        "id": 1369
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "software-engineering-and-system-analysis-lab-cse0613226.md",
+        "wordCountStart": 597,
+        "charCountStart": 4308,
+        "changes": [
+          {
+            "timeKey": "14:15",
+            "w": -597,
+            "c": -4308
+          }
+        ],
+        "id": 1370
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "tags-and-organization.md",
+        "wordCountStart": 406,
+        "charCountStart": 2480,
+        "changes": [],
+        "id": 1371
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "taskworrior.md",
+        "wordCountStart": 17,
+        "charCountStart": 142,
+        "changes": [],
+        "id": 1372
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "the-art-of-note-taking.md",
+        "wordCountStart": 480,
+        "charCountStart": 2801,
+        "changes": [],
+        "id": 1373
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "the-map-is-not-the-territory.md",
+        "wordCountStart": 398,
+        "charCountStart": 2319,
+        "changes": [],
+        "id": 1374
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "the-vault-and-the-garden.md",
+        "wordCountStart": 359,
+        "charCountStart": 2253,
+        "changes": [],
+        "id": 1375
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "things-want-to-experience.md",
+        "wordCountStart": 182,
+        "charCountStart": 1007,
+        "changes": [],
+        "id": 1376
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "university-track-4th-semester.md",
+        "wordCountStart": 275,
+        "charCountStart": 5417,
+        "changes": [
+          {
+            "timeKey": "14:15",
+            "w": -275,
+            "c": -5417
+          }
+        ],
+        "id": 1377
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "Untitled.md",
+        "wordCountStart": 1559,
+        "charCountStart": 15268,
+        "changes": [
+          {
+            "timeKey": "14:15",
+            "w": -1559,
+            "c": -15268
+          }
+        ],
+        "id": 1378
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "Untitled 1.md",
+        "wordCountStart": 79,
+        "charCountStart": 5499,
+        "changes": [
+          {
+            "timeKey": "14:15",
+            "w": -79,
+            "c": -5499
+          }
+        ],
+        "id": 1379
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "Untitled 2.md",
+        "wordCountStart": 512,
+        "charCountStart": 27341,
+        "changes": [
+          {
+            "timeKey": "14:15",
+            "w": -512,
+            "c": -27341
+          }
+        ],
+        "id": 1380
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "welcome-to-the-garden.md",
+        "wordCountStart": 309,
+        "charCountStart": 1848,
+        "changes": [],
+        "id": 1381
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "wikilinks-and-backlinks.md",
+        "wordCountStart": 392,
+        "charCountStart": 2339,
+        "changes": [],
+        "id": 1382
+      },
+      {
+        "date": "2026-12-14",
+        "filePath": "zettelkasten-method.md",
+        "wordCountStart": 468,
+        "charCountStart": 2716,
+        "changes": [],
+        "id": 1383
       }
     ]
   }
