@@ -1,108 +1,293 @@
-import { GardenLink } from "./garden-link";
-import { Network, Hash, FileX, Search as SearchIcon, Sprout, Terminal, Code2, BookMarked, BookOpen, Lock } from "lucide-react";
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { GardenLink, navigate } from "./garden-link";
+import {
+  Network,
+  Hash,
+  FileX,
+  Search as SearchIcon,
+  Sprout,
+  Terminal,
+  Code2,
+  BookMarked,
+  BookOpen,
+  Lock,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData, SeriesEntry } from "@/lib/notes";
 import { NoteCard } from "./note-card";
 import { GraphPageClient } from "./graph-page-client";
 import { formatDate } from "./note-card";
+
+const INDEX_PAGE_SIZE = 30;
+
+function getPageNumbers(current: number, total: number): Array<number | "…"> {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages: Array<number | "…"> = [1];
+  if (current > 3) pages.push("…");
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  for (let i = start; i <= end; i++) pages.push(i);
+  if (current < total - 2) pages.push("…");
+  pages.push(total);
+  return pages;
+}
+
 // ----------------------------------------------------------------------------
-// Index view — alphabetical listing of all notes
+// Index view — paginated listing of all notes
 // ----------------------------------------------------------------------------
 export function IndexView({ notes }: { notes: NoteSummary[] }) {
-  const sorted = [...notes].sort((a, b) =>
-    a.title.localeCompare(b.title)
-  );
-  // Group by first letter
-  const groups = new Map<string, NoteSummary[]>();
-  for (const n of sorted) {
-    const letter = (n.title[0] || "#").toUpperCase();
-    const key = /[A-Z]/.test(letter) ? letter : "#";
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key)!.push(n);
-  }
-  const letters = Array.from(groups.keys()).sort();
+  const sp = useSearchParams();
+  const { data: session } = useSession();
+  const isAdmin = (session?.user as any)?.role === "admin";
+  const [privateNotes, setPrivateNotes] = useState<NoteSummary[]>([]);
+  const [filterQuery, setFilterQuery] = useState("");
+
+  useEffect(() => {
+    if (!isAdmin) {
+      setPrivateNotes([]);
+      return;
+    }
+    let active = true;
+    fetch("/api/admin/private-notes", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !Array.isArray(data?.notes)) return;
+        const mapped: NoteSummary[] = data.notes.map((n: any) => {
+          let tags: string[] = [];
+          try {
+            tags = typeof n.tags === "string" ? JSON.parse(n.tags) : Array.isArray(n.tags) ? n.tags : [];
+          } catch {
+            tags = [];
+          }
+          return {
+            slug: n.slug,
+            title: n.title,
+            description: n.description ?? null,
+            author: null,
+            tags,
+            aliases: [],
+            wordCount: n.wordCount ?? 0,
+            visibility: "private",
+            publishDate: n.publishDate ?? null,
+            createdAt: n.updatedAt ?? new Date().toISOString(),
+            updatedAt: n.updatedAt ?? new Date().toISOString(),
+            path: n.path ?? `${n.slug}.md`,
+            folder: n.folder ?? null,
+          };
+        });
+        setPrivateNotes(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isAdmin]);
+
+  const allNotes = useMemo(() => {
+    const map = new Map<string, NoteSummary>();
+    for (const n of notes) map.set(n.slug, n);
+    if (isAdmin) {
+      for (const n of privateNotes) {
+        if (!map.has(n.slug)) map.set(n.slug, n);
+      }
+    }
+    return Array.from(map.values()).sort((a, b) =>
+      a.title.localeCompare(b.title)
+    );
+  }, [notes, isAdmin, privateNotes]);
+
+  const filtered = useMemo(() => {
+    const q = filterQuery.trim().toLowerCase();
+    if (!q) return allNotes;
+    return allNotes.filter(
+      (n) =>
+        n.title.toLowerCase().includes(q) ||
+        (n.description ?? "").toLowerCase().includes(q) ||
+        n.tags.some((t) => t.toLowerCase().includes(q))
+    );
+  }, [allNotes, filterQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / INDEX_PAGE_SIZE));
+  const rawPage = Number(sp.get("page") || "1");
+  const currentPage = Number.isFinite(rawPage)
+    ? Math.min(totalPages, Math.max(1, Math.floor(rawPage)))
+    : 1;
+
+  const pageNotes = useMemo(() => {
+    const start = (currentPage - 1) * INDEX_PAGE_SIZE;
+    return filtered.slice(start, start + INDEX_PAGE_SIZE);
+  }, [filtered, currentPage]);
+
+  const goToPage = (page: number) => {
+    const clamped = Math.min(totalPages, Math.max(1, page));
+    navigate(`/?view=index&page=${clamped}`);
+  };
+
+  const pageNumbers = getPageNumbers(currentPage, totalPages);
 
   return (
     <div className="garden-fade-in mx-auto max-w-4xl">
-      <header className="mb-8 border-b border-border pb-6">
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-          <BookMarked className="h-7 w-7 text-garden" />
-          Index
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Every note in the garden, alphabetical.{" "}
-          <span className="font-mono text-sm text-foreground">{notes.length} notes</span>
-        </p>
+      <header className="mb-6 border-b border-border pb-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
+              <BookMarked className="h-7 w-7 text-garden" />
+              All Notes
+            </h1>
+            <p className="mt-2 text-muted-foreground">
+              Every note in the garden, alphabetical.{" "}
+              <span className="font-mono text-sm text-foreground">
+                {filtered.length} notes
+              </span>
+              {totalPages > 1 && (
+                <span className="ml-2 font-mono text-xs text-muted-foreground">
+                  · Page {currentPage} of {totalPages}
+                </span>
+              )}
+            </p>
+          </div>
+
+          <div className="relative w-full sm:w-64">
+            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="text"
+              value={filterQuery}
+              onChange={(e) => {
+                setFilterQuery(e.target.value);
+                if (currentPage !== 1) goToPage(1);
+              }}
+              placeholder="Filter notes…"
+              aria-label="Filter all notes"
+              className="w-full rounded-lg border border-border bg-surface/50 py-1.5 pl-8 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-garden/50 focus:bg-surface focus:outline-none"
+            />
+            {filterQuery && (
+              <button
+                type="button"
+                onClick={() => setFilterQuery("")}
+                aria-label="Clear filter"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
       </header>
-      {/* Letter quick-nav */}
-      <div className="mb-10 flex flex-wrap gap-1">
-        {letters.map((l) => (
-          <a
-            key={l}
-            href={`#letter-${l}`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border font-mono text-xs text-muted-foreground transition-all hover:border-garden/50 hover:bg-garden/10 hover:text-garden"
-          >
-            {l}
-          </a>
-        ))}
-      </div>
-      <div className="space-y-12">
-        {letters.map((l) => (
-          <section key={l} id={`letter-${l}`} className="scroll-mt-20">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-garden/30 bg-garden/10 font-serif text-lg font-bold text-garden">
-                {l}
-              </span>
-              <span className="h-px flex-1 bg-border" />
-              <span className="font-mono text-[10px] text-muted-foreground/60">
-                {groups.get(l)!.length} {groups.get(l)!.length === 1 ? "note" : "notes"}
-              </span>
-            </div>
-            <ul className="space-y-1">
-              {groups.get(l)!.map((n) => (
-                <li key={n.slug}>
-                  <GardenLink
-                    href={`/?p=${encodeURIComponent(n.slug)}`}
-                    className="group flex items-baseline justify-between gap-4 rounded-lg border border-transparent px-3 py-2.5 transition-all hover:border-border hover:bg-surface/60"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="font-medium text-foreground transition-colors group-hover:text-garden">
-                        {n.title}
-                      </span>
-                      {n.description && (
-                        <span className="ml-3 text-sm text-muted-foreground truncate">
-                          {n.description}
-                        </span>
-                      )}
+
+      {pageNotes.length === 0 ? (
+        <p className="py-10 text-center text-sm text-muted-foreground">
+          No notes match your filter.
+        </p>
+      ) : (
+        <ul className="space-y-1">
+          {pageNotes.map((n, idx) => (
+            <li key={n.slug}>
+              <GardenLink
+                href={`/?p=${encodeURIComponent(n.slug)}`}
+                className="group flex items-baseline justify-between gap-4 rounded-lg border border-transparent px-3 py-2.5 transition-all hover:border-border hover:bg-surface/60"
+              >
+                <span className="flex min-w-0 flex-1 items-baseline gap-3">
+                  <span className="w-7 flex-shrink-0 font-mono text-[11px] text-muted-foreground/50">
+                    {(currentPage - 1) * INDEX_PAGE_SIZE + idx + 1}.
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="font-medium text-foreground transition-colors group-hover:text-garden">
+                      {n.title}
                     </span>
-                    <div className="flex flex-shrink-0 items-center gap-2">
-                      {n.visibility === "private" && (
-                        <span className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-500 border border-amber-500/20">
-                          <Lock className="h-2.5 w-2.5" />
-                          Private
-                        </span>
-                      )}
-                      {n.visibility === "members" && (
-                        <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-500 border border-emerald-500/20">
-                          <Lock className="h-2.5 w-2.5" />
-                          Members
-                        </span>
-                      )}
-                      {n.tags.slice(0, 2).map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono text-[10px] text-garden/50"
-                        >
-                          #{t}
-                        </span>
-                      ))}
-                    </div>
-                  </GardenLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+                    {n.description && (
+                      <span className="ml-3 hidden text-sm text-muted-foreground sm:inline">
+                        {n.description.length > 90
+                          ? n.description.slice(0, 87) + "…"
+                          : n.description}
+                      </span>
+                    )}
+                  </span>
+                </span>
+                <div className="flex flex-shrink-0 items-center gap-2">
+                  {n.visibility === "private" && (
+                    <span className="inline-flex items-center gap-1 rounded border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-500">
+                      <Lock className="h-2.5 w-2.5" />
+                      Private
+                    </span>
+                  )}
+                  {n.visibility === "members" && (
+                    <span className="inline-flex items-center gap-1 rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-500">
+                      <Lock className="h-2.5 w-2.5" />
+                      Members
+                    </span>
+                  )}
+                  {n.tags.slice(0, 2).map((t) => (
+                    <span
+                      key={t}
+                      className="hidden font-mono text-[10px] text-garden/50 sm:inline"
+                    >
+                      #{t}
+                    </span>
+                  ))}
+                </div>
+              </GardenLink>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {totalPages > 1 && (
+        <nav
+          aria-label="Notes pagination"
+          className="mt-8 flex flex-wrap items-center justify-center gap-1.5 border-t border-border pt-6"
+        >
+          <button
+            type="button"
+            disabled={currentPage <= 1}
+            onClick={() => goToPage(currentPage - 1)}
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-surface/50 px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+            <span>Prev</span>
+          </button>
+
+          {pageNumbers.map((item, i) =>
+            item === "…" ? (
+              <span
+                key={`ellipsis-${i}`}
+                className="inline-flex h-8 w-8 items-center justify-center font-mono text-xs text-muted-foreground"
+              >
+                …
+              </span>
+            ) : (
+              <button
+                key={item}
+                type="button"
+                onClick={() => goToPage(item)}
+                aria-current={item === currentPage ? "page" : undefined}
+                className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md border px-2 font-mono text-xs transition-colors ${
+                  item === currentPage
+                    ? "border-garden/50 bg-garden/15 font-semibold text-garden"
+                    : "border-border bg-surface/50 text-muted-foreground hover:border-garden/40 hover:text-foreground"
+                }`}
+              >
+                {item}
+              </button>
+            )
+          )}
+
+          <button
+            type="button"
+            disabled={currentPage >= totalPages}
+            onClick={() => goToPage(currentPage + 1)}
+            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-surface/50 px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
+          >
+            <span>Next</span>
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        </nav>
+      )}
     </div>
   );
 }

@@ -265,7 +265,6 @@ export function Explorer({ tree }: { tree: ExplorerNode[] }) {
   const isAdmin = (session?.user as any)?.role === "admin";
   const [privateNotes, setPrivateNotes] = useState<PrivateExplorerNote[]>([]);
   const [filterQuery, setFilterQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
     if (!isAdmin) {
@@ -298,8 +297,8 @@ export function Explorer({ tree }: { tree: ExplorerNode[] }) {
 
   const isFiltering = filterQuery.trim().length > 0;
   const displayedTree = useMemo(
-    () => (isFiltering ? filteredTree : filteredTree.slice(0, visibleCount)),
-    [filteredTree, isFiltering, visibleCount]
+    () => (isFiltering ? filteredTree : filteredTree.slice(0, PAGE_SIZE)),
+    [filteredTree, isFiltering]
   );
 
   const remaining = Math.max(0, filteredTree.length - displayedTree.length);
@@ -354,22 +353,13 @@ export function Explorer({ tree }: { tree: ExplorerNode[] }) {
           ))
         )}
         {!isFiltering && remaining > 0 && (
-          <div className="mt-2 flex items-center gap-1.5 px-1 pb-2">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-              className="flex-1 rounded-md border border-border/70 bg-surface/40 px-2 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:bg-surface hover:text-garden"
+          <div className="mt-2 px-1 pb-2">
+            <GardenLink
+              href="/?view=index&page=1"
+              className="flex w-full items-center justify-center gap-1.5 rounded-md border border-border/70 bg-surface/40 px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:bg-surface hover:text-garden"
             >
-              See more ({Math.min(PAGE_SIZE, remaining)} of {remaining})
-            </button>
-            <button
-              type="button"
-              onClick={() => setVisibleCount(filteredTree.length)}
-              className="rounded-md border border-border/70 bg-surface/40 px-2 py-1.5 text-[11px] font-mono text-muted-foreground/80 transition-colors hover:border-garden/40 hover:text-foreground"
-              title="Show all notes"
-            >
-              All
-            </button>
+              <span>See more notes ({remaining} more) →</span>
+            </GardenLink>
           </div>
         )}
       </div>
