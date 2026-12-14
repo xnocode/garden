@@ -199,6 +199,14 @@ export function GraphView({
     st.idToIndex = idToIndex;
     st.frame = 0;
     st.running = true;
+
+    // Fit full graph neatly inside compact sidebar boxes (<= 340px wide)
+    if (st.width > 0 && st.width <= 340 && simNodes.length > 15) {
+      const fitScale = 0.55;
+      st.scale = fitScale;
+      st.offsetX = (st.width / 2) * (1 - fitScale);
+      st.offsetY = (st.height / 2) * (1 - fitScale);
+    }
   }, [nodes, edges, height, sized]);
 
   /** Mount-once effect: sizing, animation loop, all canvas listeners. */
@@ -241,9 +249,9 @@ export function GraphView({
     };
 
     const nodeRadius = (node: SimNode) => {
-      const base = Math.min(14, 4 + node.degree * 1.6);
+      const base = Math.min(6.5, 2.5 + node.degree * 0.55);
       const isCurrent = currentSlugRef.current === node.id;
-      return isCurrent ? base + 2 : base;
+      return isCurrent ? base + 1 : base;
     };
 
     /** Return the index of the topmost node under a world point, or -1. */
@@ -354,6 +362,26 @@ export function GraphView({
       const hovered = st.hoveredIndex;
       const curSlug = currentSlugRef.current;
       const curIdx = curSlug ? st.idToIndex.get(curSlug) ?? -1 : -1;
+      const hoverNeighbors = hovered >= 0 ? st.neighborMap.get(hovered) : undefined;
+      const isLight = document.documentElement.classList.contains("light");
+
+      const colors = isLight
+        ? {
+            node: "#707070",
+            nodeDim: "#ababab",
+            accent: "#7852ee",
+            edge: "rgba(0,0,0,0.12)",
+            edgeBright: "rgba(120,82,238,0.75)",
+            label: "#222222",
+          }
+        : {
+            node: "#999999",
+            nodeDim: "#555555",
+            accent: "#a882ff",
+            edge: "rgba(255,255,255,0.14)",
+            edgeBright: "rgba(168,130,255,0.75)",
+            label: "#dadada",
+          };
 
       // World-space viewport bounds for culling.
       const worldLeft = -st.offsetX / st.scale;
@@ -372,16 +400,15 @@ export function GraphView({
         const a = ns[s];
         const b = ns[t];
         if (!a || !b) continue;
-        // Cull edges fully outside the viewport.
         const minX = Math.min(a.x, b.x);
         const maxX = Math.max(a.x, b.x);
         const minY = Math.min(a.y, b.y);
         const maxY = Math.max(a.y, b.y);
         if (maxX < worldLeft || minX > worldRight || maxY < worldTop || minY > worldBottom) continue;
 
-        const bright =
-          s === hovered || t === hovered || s === curIdx || t === curIdx;
-        ctx.strokeStyle = bright ? PALETTE.edgeBright : PALETTE.edge;
+        const isHoverEdge = hovered >= 0 && (s === hovered || t === hovered);
+        ctx.globalAlpha = hovered >= 0 ? (isHoverEdge ? 1 : 0.18) : 1;
+        ctx.strokeStyle = isHoverEdge ? colors.edgeBright : colors.edge;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -392,7 +419,6 @@ export function GraphView({
       for (let i = 0; i < ns.length; i++) {
         const node = ns[i];
         const r = nodeRadius(node);
-        // Cull off-screen nodes (with radius padding).
         if (
           node.x + r < worldLeft ||
           node.x - r > worldRight ||
@@ -402,27 +428,20 @@ export function GraphView({
           continue;
         }
 
-        const isCurrent = i === curIdx;
         const isHovered = i === hovered;
+        const isNeighbor = hoverNeighbors?.has(i) ?? false;
+        ctx.globalAlpha = hovered >= 0 ? (isHovered || isNeighbor ? 1 : 0.22) : 1;
 
-        let fill = PALETTE.node;
-        if (isCurrent) fill = PALETTE.current;
-        else if (node.degree === 0) fill = PALETTE.nodeDim;
+        let fill = node.degree === 0 ? colors.nodeDim : colors.node;
+        if (isHovered) fill = colors.accent;
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
         ctx.fillStyle = fill;
         ctx.fill();
-
-        if (isHovered) {
-          ctx.beginPath();
-          ctx.arc(node.x, node.y, r + 3, 0, Math.PI * 2);
-          ctx.strokeStyle = PALETTE.hoverRing;
-          ctx.lineWidth = 1.5 / st.scale;
-          ctx.stroke();
-        }
       }
 
+      ctx.globalAlpha = 1;
       ctx.restore();
 
       // --- Labels (screen space, constant 11px for readability) ---
@@ -430,22 +449,25 @@ export function GraphView({
       ctx.font = LABEL_FONT;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      const showAll = st.scale > 0.7;
+      const showAll = st.scale > 0.8;
       for (let i = 0; i < ns.length; i++) {
         const node = ns[i];
-        const show = showAll || i === hovered || i === curIdx;
+        const isHovered = i === hovered;
+        const isNeighbor = hoverNeighbors?.has(i) ?? false;
+        const show = showAll || isHovered || isNeighbor || i === curIdx;
         if (!show) continue;
         const screenX = node.x * st.scale + st.offsetX;
         const screenY = node.y * st.scale + st.offsetY;
         const r = nodeRadius(node) * st.scale;
-        // Cull labels off-screen.
         if (screenX < -120 || screenX > w + 120 || screenY < -30 || screenY > h + 30) continue;
 
+        ctx.globalAlpha = hovered >= 0 ? (isHovered || isNeighbor ? 1 : 0.25) : 0.88;
         const label = truncate(node.title, MAX_LABEL_CHARS);
-        const textY = screenY + r + 5;
-        ctx.fillStyle = PALETTE.label;
+        const textY = screenY + r + 4;
+        ctx.fillStyle = isHovered ? colors.accent : colors.label;
         ctx.fillText(label, screenX, textY);
       }
+      ctx.globalAlpha = 1;
     };
 
     // ---------------- Main loop ----------------
