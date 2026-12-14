@@ -228,5 +228,25 @@
       "image": null,
       "siteName": null
     }
+  ],
+  [
+    "https://xnocode.vercel.app`",
+    {
+      "url": "https://xnocode.vercel.app`",
+      "title": null,
+      "description": null,
+      "image": null,
+      "siteName": null
+    }
+  ],
+  [
+    "https://xnocode.vercel.app",
+    {
+      "url": "https://xnocode.vercel.app",
+      "title": "xnocode — digital notes",
+      "description": "Personal knowledge vault. Notes, essays, and ideas grown in Obsidian and published with a single command.",
+      "image": "https://xnocode.vercel.app/opengraph-image?6407903f6e5d986a",
+      "siteName": "xnocode"
+    }
   ]
 ]

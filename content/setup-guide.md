@@ -1,62 +1,63 @@
 ---
-title: "Setup Guide — Local + GitHub Deployment"
-description: "Step-by-step guide to run the garden locally, publish notes from the terminal, and deploy it live for free on GitHub Pages or Vercel."
+title: "Setup Guide — Local + Vercel Deployment"
+description: "Step-by-step guide to run Vault locally, publish notes from the terminal, and deploy live on Vercel."
 author: Ridoy
 visibility: public
 date: 2024-09-04
 tags: [reference, setup, deployment, guide]
-updatedAt: 2026-07-23
-aliases: ["Setup Guide — Local + GitHub Deployment"]
+updatedAt: 2026-12-14
+aliases: ["Setup Guide — Local + Vercel Deployment", "Setup Guide"]
 ---
 
-This guide shows you how to set up the digital garden on your own machine, publish notes from the terminal, and deploy it live for **free**.
+This guide shows how **Vault** (`xnocode/vault`) is set up locally, how notes are published from `content/`, and how the site deploys to **Vercel** at `https://xnocode.vercel.app`.
 
 ## Prerequisites
 
-Install these on your computer:
+Install these on your machine:
 
-1. **Node.js** (v18+) — from [nodejs.org](https://nodejs.org)
-2. **Bun** — from [bun.sh](https://bun.sh) (faster than npm)
+1. **Node.js** (v20+) — from [nodejs.org](https://nodejs.org)
+2. **Bun** — from [bun.sh](https://bun.sh)
 3. **Git** — from [git-scm.com](https://git-scm.com)
-4. **Obsidian** — from [obsidian.md](https://obsidian.md) (for writing notes)
+4. **Obsidian** — from [obsidian.md](https://obsidian.md) (open `content/` as your vault)
 
 ## Part 1: Local Setup
 
-### Step 1: Clone the project
+### Step 1: Clone and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/your-garden.git
-cd your-garden
+git clone git@github.com:xnocode/vault.git
+cd vault
 bun install
 ```
 
-### Step 2: Set up the database
+### Step 2: Optional PostgreSQL setup
+
+The public site is **static-first** (it reads from generated JSON files in `src/data/` and `public/notes/`). If you also use database-backed features (comments, drafts, or optional DB mirroring), configure `DATABASE_URL` in `.env` and push the Prisma schema:
 
 ```bash
 bun run db:push
 ```
 
-This creates the SQLite database from the Prisma schema.
-
 ### Step 3: Write notes in Obsidian
 
-Open the `content/` folder as an Obsidian vault. Write notes with this frontmatter:
+Open `content/` as an Obsidian vault. Every note uses YAML frontmatter:
 
 ```yaml
 ---
 title: "My Note"
 description: "A short summary."
-draft: false
+visibility: public
 author: Ridoy
-date: 2024-08-15
+date: 2026-12-14
 tags: [essay, thinking]
 ---
 
 The body of the note…
 ```
 
-> [!warning] Important
-> Only notes with `draft: false` are published. Notes with `draft: true` (or no draft field) stay private.
+> [!warning] Visibility rules
+> - `visibility: public` (or omitted) → published to the website.
+> - `visibility: private` → **never published** to the website, skipped by `bun run publish`, and excluded from git.
 
 ### Step 4: Publish your notes
 
@@ -66,7 +67,7 @@ From the terminal:
 bun run publish
 ```
 
-This scans `content/`, renders every `draft: false` note to HTML, copies assets, and syncs to the database.
+This scans `content/`, skips any `visibility: private` notes, renders `public` notes to HTML, exports `src/data/notes.json` and `public/notes/<slug>.json`, copies media assets to `public/content-assets/`, and refreshes the Hermes file index.
 
 ### Step 5: Preview locally
 
@@ -74,7 +75,7 @@ This scans `content/`, renders every `draft: false` note to HTML, copies assets,
 bun run dev
 ```
 
-Open `http://localhost:3000` to see your garden.
+Open `http://localhost:3000` to preview the site.
 
 ### Step 6: Auto-publish while writing
 
@@ -84,168 +85,60 @@ bun run publish:watch
 
 This re-publishes automatically every time you save a note in Obsidian. Keep this running in one terminal and `bun run dev` in another.
 
-## Part 2: Deploy Live (Free)
+## Part 2: Deploy Live (Vercel)
 
-> [!warning] GitHub Pages won't work
-> This garden uses **API routes** (code execution, search, RSS) and a **database** (Prisma/SQLite). GitHub Pages only serves static files — it can't run server-side code. You **must** use a host that supports Next.js server-side rendering.
-
-### Vercel (Recommended — Free, Easiest)
-
-1. **Push your project to GitHub:**
-   ```bash
-   git add .
-   git commit -m "initial garden"
-   git push origin main
-   ```
-
-2. **Go to [vercel.com](https://vercel.com)** and sign in with GitHub (free).
-
-3. **Click "Add New" → "Project"** → import your repository.
-
-4. **Vercel auto-detects Next.js.** The `vercel.json` file in the project tells it to run `bun run publish` before building. You don't need to change anything.
-
-5. **Set environment variables** in Vercel (Settings → Environment Variables):
-   - `DATABASE_URL` = `file:./db/garden.db`
-
-6. **Click Deploy.** Wait ~2 minutes. Your garden is live at:
-   ```
-   https://your-garden.vercel.app
-   ```
-
-7. **Every time you push to GitHub**, Vercel auto-rebuilds and redeploys. No extra commands needed.
-
-### Adding a Custom Domain (Free)
-
-You can use any domain you own — including free domains from [domain.digitalplat.org](https://domain.digitalplat.org). Here's how:
-
-1. **Get your domain** (e.g., `mygarden.digitalplat.org`) — note the domain name.
-
-2. **Go to your Vercel project** → Settings → Domains.
-
-3. **Enter your domain** (e.g., `mygarden.digitalplat.org`) and click **Add**.
-
-4. **Vercel shows you DNS records to add.** It will look something like:
-   ```
-   Type:  A
-   Name:  @  (or leave blank)
-   Value: 76.76.21.21
-   
-   Type:  CNAME
-   Name:  www
-   Value: cname.vercel-dns.com
-   ```
-
-5. **Go to your domain provider's DNS settings** (for digitalplat.org, log in at [dash.domain.digitalplat.org](https://dash.domain.digitalplat.org/domains)).
-
-6. **Add the DNS records** exactly as Vercel showed you. For a subdomain like `mygarden.digitalplat.org`:
-   - Type: `CNAME`
-   - Name/Host: `mygarden` (just the subdomain part)
-   - Value/Target: `cname.vercel-dns.com`
-
-7. **Wait 5–30 minutes** for DNS to propagate. Vercel automatically detects the DNS change and issues a free SSL certificate.
-
-8. **Your garden is now live at your custom domain** with HTTPS:
-   ```
-   https://mygarden.digitalplat.org
-   ```
-
-> [!tip] DNS propagation
-> DNS changes can take up to 48 hours to propagate worldwide, but usually work within 5–30 minutes. You can check propagation at [dnschecker.org](https://dnschecker.org).
-
-> [!info] What if my domain provider doesn't support CNAME?
-> If your provider only supports A records, use:
-> - Type: `A`
-> - Name: `mygarden` (or `@` for root)
-> - Value: `76.76.21.21`
-
-> [!tip] Why Vercel?
-> Vercel is made by the Next.js team. The free tier includes:
-> - Server-side rendering (API routes work)
-> - 100GB bandwidth/month
-> - Automatic HTTPS
-> - Custom domain support (free SSL!)
-> - Preview deployments for every branch
-
-### Alternative: Railway (Free tier)
-
-If Vercel doesn't work for you:
-
-1. Go to [railway.app](https://railway.app)
-2. Connect your GitHub repo
-3. Add a PostgreSQL database (Railway provides one for free)
-4. Set `DATABASE_URL` to the Railway database URL
-5. Deploy
-
-### Why NOT GitHub Pages?
-
-GitHub Pages only serves **static HTML/CSS/JS files**. This garden needs:
-- **API routes** — `/api/run` (code execution), `/api/search`, `/api/rss`, etc.
-- **Server-side database** — Prisma reads from SQLite at request time
-- **Server components** — Next.js renders pages on the server
-
-GitHub Pages can't do any of these. You need a host that runs Node.js.
-
-## Part 3: Daily Workflow
-
-Once set up, your daily workflow is:
-
-### Writing new notes
-
-1. Open Obsidian, write a note with `draft: false`.
-2. From the terminal:
-   ```bash
-   bun run publish
-   ```
-3. Preview locally:
-   ```bash
-   bun run dev
-   ```
-
-### Publishing to live site
+### One-command deploy
 
 ```bash
-git add .
-git commit -m "new notes"
-git push origin main
+bun run deploy
 ```
 
-If you set up Vercel or GitHub Actions, the site auto-deploys on push. No extra command needed.
+`scripts/deploy.ts` runs:
+1. `git pull --rebase`
+2. `bun run publish` (compiles public notes into `src/data/` and `public/notes/`)
+3. `export-tasks` & `sync-drafts` (keeps `visibility: private` notes out of git)
+4. `sync-hermes-index`
+5. `git add -A && git commit && git push`
 
-### Quick reference
+Pushing to `main` on `github.com/xnocode/vault` triggers **Vercel** to build and deploy automatically to:
+
+```text
+https://xnocode.vercel.app
+```
+
+### Environment variables on Vercel
+
+Configure these in **Vercel Dashboard → `vault` → Settings → Environment Variables** as needed:
+- `NEXTAUTH_SECRET` — session signing secret
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` — admin sign-in credentials
+- `DATABASE_URL` — PostgreSQL connection string (if using comments / drafts / Taskwarrior APIs)
+- `GEMINI_API_KEY` — AI search & Telegram OCR (optional)
+- `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` — Telegram bot webhook (optional)
+
+## Part 3: Quick Reference
 
 | Command | What it does |
 |---------|-------------|
 | `bun run dev` | Start local dev server at `localhost:3000` |
-| `bun run publish` | Publish all `draft: false` notes to the database |
+| `bun run publish` | Compile `visibility: public` notes to static JSON (`src/data/` + `public/notes/`) |
 | `bun run publish:watch` | Auto re-publish on file save |
-| `bun run lint` | Check code quality |
-| `bun run db:push` | Create/update the database schema |
-| `git push` | Deploy to live site (if CI/CD is set up) |
+| `bun run deploy` | Publish, sync, commit, and push to `origin/main` |
+| `bun run db:push` | Sync Prisma schema to PostgreSQL |
+| `bun run hermes:sync` | Refresh `~/.hermes/skills/vault-codebase-reference/references/file-index.md` |
 
-## Part 4: Obsidian Plugins Supported
+## Part 4: Obsidian Plugins & Features
 
-This garden renders output from these Obsidian plugins:
+This site renders output from:
 
-| Plugin | Code block | What it renders |
-|--------|-----------|-----------------|
+| Feature / Plugin | Syntax | What it renders |
+|------------------|--------|-----------------|
 | [Obsidian Ink](https://github.com/daledesilva/obsidian_ink) | ` ```handdrawn-ink ` / ` ```handwritten-ink ` | Ink drawings as preview images |
 | [Contribution Graph](https://github.com/vran-dev/obsidian-contribution-graph) | ` ```contributionGraph ` | GitHub-style heatmap |
-| Mermaid (built-in) | ` ```mermaid ` | Flowcharts, sequence diagrams |
-| Math (built-in) | `$...$` / `$$...$$` | KaTeX math |
-
-## Part 5: Features
-
-- **Code execution** — Run Python, JS, C++, Go, Rust, and 40+ languages directly in the browser (via Judge0)
-- **Media embeds** — Images (curved/modern), audio, video, PDF
-- **Wikilinks** — `[[Note]]`, `[[Note|alias]]`, `[[Note#heading]]`, `[[Note#^block]]`
-- **Transclusions** — `![[Note]]`, `![[Note#heading]]`, `![[Note#^blockid]]`
-- **Callouts** — 12 types + collapsible
-- **Graph view** — Interactive force-directed knowledge graph with tag filters
-- **Search** — Instant client-side search (⌘K)
-- **RSS feed** — `/api/rss`
-- **Dark/light theme** — Darkest by default
+| Mermaid | ` ```mermaid ` | Flowcharts, sequence diagrams |
+| KaTeX Math | `$...$` / `$$...$$` | Math equations |
+| Code Execution | ` ```python ` / ` ```js ` / etc. | Interactive Run button |
+| Wikilinks & Transclusions | `[[Note]]`, `![[Note#heading]]` | Links, hover previews, backlinks, and embeds |
+| Callouts | `> [!note]`, `> [!tip]`, etc. | Styled & collapsible callouts |
 
 > [!tip] Need help?
-> Check the [[Colophon]] page for the full feature list, or the [[Welcome to the Garden]] note for navigation tips.
-
-See [[Code Execution Playground]], [[Media Embeds Reference]], [[Contribution Graph]].
+> Check [[How Posting Actually Works]] for the publishing pipeline, or [[Welcome to the Garden]] for navigation tips.
