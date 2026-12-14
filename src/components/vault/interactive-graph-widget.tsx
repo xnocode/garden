@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { GitFork, Maximize2, Minimize2 } from "lucide-react";
 import type { GraphData } from "@/lib/notes";
 import { GraphView } from "./graph-view";
-import { navigate } from "./garden-link";
+import { navigate } from "./vault-link";
 
 interface InteractiveGraphWidgetProps {
   graph: GraphData;

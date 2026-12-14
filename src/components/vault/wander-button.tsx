@@ -1,6 +1,6 @@
 "use client";
 
-import { navigate } from "./garden-link";
+import { navigate } from "./vault-link";
 
 import { useState } from "react";
 import { Sprout } from "lucide-react";

@@ -15,7 +15,7 @@ This note tests all media embed types. Use `![[filename.ext]]` to embed any supp
 
 Images are rendered with rounded corners, subtle borders, and depth shadows. On hover they scale up slightly.
 
-![[garden-illustration.png]]
+![[vault-illustration.png]]
 
 ## Audio embeds
 

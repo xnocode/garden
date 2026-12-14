@@ -1,6 +1,6 @@
 "use client";
 
-import { navigate } from "./garden-link";
+import { navigate } from "./vault-link";
 
 import { useEffect, useRef, useState, useCallback, useMemo, useSyncExternalStore, useDeferredValue } from "react";
 import { Search, FileText, Hash, CornerDownLeft, X, Zap } from "lucide-react";

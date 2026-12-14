@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { RotateCcw, Sprout, AlertCircle, Trash2 } from "lucide-react";
-import { clearGardenCachesAndReload } from "@/components/garden/pwa";
+import { clearGardenCachesAndReload } from "@/components/vault/pwa";
 
 export default function Error({
   error,

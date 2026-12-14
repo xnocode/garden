@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { Flame, Calendar, Target, Activity, ChevronLeft, ChevronRight, CheckCircle2, PenTool, ChevronDown, Clock } from "lucide-react";
 import type { WritingStatsSummary } from "@/lib/writing-stats";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { Flame, ArrowRight } from "lucide-react";
 import type { WritingStatsSummary } from "@/lib/writing-stats";
 

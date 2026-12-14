@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Search, Sparkles, ArrowRight, X } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
-import { GardenLink, navigate } from "./garden-link";
+import { GardenLink, navigate } from "./vault-link";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
 import { HighlightMatch, useNoteSearch } from "./command-palette";

@@ -8,14 +8,14 @@ import {
   listNotes,
   type NoteDetail,
 } from "@/lib/notes";
-import { SiteHeader } from "@/components/garden/site-header";
-import { SiteFooter } from "@/components/garden/site-footer";
-import { CommandPalette } from "@/components/garden/command-palette";
-import { ReadingProgress } from "@/components/garden/reading-progress";
-import { ShortcutsHelp } from "@/components/garden/shortcuts-help";
+import { SiteHeader } from "@/components/vault/site-header";
+import { SiteFooter } from "@/components/vault/site-footer";
+import { CommandPalette } from "@/components/vault/command-palette";
+import { ReadingProgress } from "@/components/vault/reading-progress";
+import { ShortcutsHelp } from "@/components/vault/shortcuts-help";
 import { getTotalVisitors } from "@/lib/analytics";
 import { getWritingStats } from "@/lib/writing-stats";
-import { GardenClientRouter } from "@/components/garden/garden-client-router";
+import { GardenClientRouter } from "@/components/vault/vault-client-router";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 

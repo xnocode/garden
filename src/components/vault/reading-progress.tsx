@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
-import { navigate } from "./garden-link";
+import { navigate } from "./vault-link";
 import { ArrowUp } from "lucide-react";
 
 /**

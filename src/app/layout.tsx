@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
-import { PwaRegister } from "@/components/garden/pwa";
+import { PwaRegister } from "@/components/vault/pwa";
 
 const headingFont = Plus_Jakarta_Sans({
   variable: "--font-serif",

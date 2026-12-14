@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { Search, Menu, Sprout, Sparkles } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useUIStore } from "@/lib/ui-store";

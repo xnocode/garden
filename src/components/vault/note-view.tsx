@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useLayoutEffect, useMemo, useCallback } from "react";
-import { GardenLink, navigate } from "./garden-link";
+import { GardenLink, navigate } from "./vault-link";
 import {
   Calendar,
   Clock,

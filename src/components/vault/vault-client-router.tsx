@@ -10,22 +10,22 @@ import type {
   ExplorerNode,
   SeriesEntry,
 } from "@/lib/notes";
-import { NoteView } from "@/components/garden/note-view";
-import { NoteLoader } from "@/components/garden/note-loader";
-import { GardenHome } from "@/components/garden/garden-home";
+import { NoteView } from "@/components/vault/note-view";
+import { NoteLoader } from "@/components/vault/note-loader";
+import { GardenHome } from "@/components/vault/vault-home";
 import {
   IndexView,
   TagView,
   SearchView,
   ColophonView,
-} from "@/components/garden/views";
-import { TaskwarriorView } from "@/components/garden/taskwarrior-view";
-import { ChangelogView } from "@/components/garden/changelog-view";
-import { WritingRhythmView } from "@/components/garden/writing-rhythm-view";
-import { Sidebar } from "@/components/garden/sidebar";
-import { RightSidebar } from "@/components/garden/right-sidebar";
-import { MobileSidebar } from "@/components/garden/mobile-sidebar";
-import { extractToc } from "@/components/garden/table-of-contents";
+} from "@/components/vault/views";
+import { TaskwarriorView } from "@/components/vault/taskwarrior-view";
+import { ChangelogView } from "@/components/vault/changelog-view";
+import { WritingRhythmView } from "@/components/vault/writing-rhythm-view";
+import { Sidebar } from "@/components/vault/sidebar";
+import { RightSidebar } from "@/components/vault/right-sidebar";
+import { MobileSidebar } from "@/components/vault/mobile-sidebar";
+import { extractToc } from "@/components/vault/table-of-contents";
 import { useUIStore } from "@/lib/ui-store";
 
 export interface GardenAppData {

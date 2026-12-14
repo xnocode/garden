@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { BookOpen, ListOrdered } from "lucide-react";
 import type { SeriesInfo, NoteSummary } from "@/lib/notes";
 

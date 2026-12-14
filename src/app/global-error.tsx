@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { clearGardenCachesAndReload } from "@/components/garden/pwa";
+import { clearGardenCachesAndReload } from "@/components/vault/pwa";
 
 export default function GlobalError({
   error,

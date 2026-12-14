@@ -1,4 +1,4 @@
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { Hash } from "lucide-react";
 import type { TagInfo } from "@/lib/notes";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { useSyncExternalStore, useEffect } from "react";
 import { History, X } from "lucide-react";
 

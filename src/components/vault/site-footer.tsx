@@ -3,7 +3,7 @@
  * Source-Available License applies. See LICENSE file in repository root.
  */
 
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 
 export function SiteFooter({ noteCount }: { noteCount: number }) {
   return (

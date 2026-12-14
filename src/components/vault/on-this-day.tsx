@@ -1,4 +1,4 @@
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { Calendar, ArrowRight, Clock } from "lucide-react";
 import type { NoteSummary } from "@/lib/notes";
 

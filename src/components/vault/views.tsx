@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { GardenLink, navigate } from "./garden-link";
+import { GardenLink, navigate } from "./vault-link";
 import {
   Network,
   Hash,

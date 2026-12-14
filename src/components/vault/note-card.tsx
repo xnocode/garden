@@ -1,4 +1,4 @@
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { FileText, Clock, Hash } from "lucide-react";
 import type { NoteSummary } from "@/lib/notes";
 

@@ -5,7 +5,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import { TagCloud } from "./tag-cloud";
 import type { WritingStatsSummary } from "@/lib/writing-stats";

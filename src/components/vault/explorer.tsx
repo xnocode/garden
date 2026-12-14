@@ -1,6 +1,6 @@
 "use client";
 
-import { GardenLink } from "./garden-link";
+import { GardenLink } from "./vault-link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { ChevronRight, FileText, Folder, FolderOpen, Search, X } from "lucide-react";

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { NoteView } from "@/components/garden/note-view";
-import { NotFoundView } from "@/components/garden/views";
+import { NoteView } from "@/components/vault/note-view";
+import { NotFoundView } from "@/components/vault/views";
 import type { NoteDetail, GraphData } from "@/lib/notes";
 
 // Shared in-memory cache so revisited notes and hovered links render in 0ms.

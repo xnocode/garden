@@ -34,15 +34,15 @@ This is wonderful for things like definitions or canonical explanations you don'
 Images work the same way. Drop a file into the `assets` folder and embed it:
 
 ```
-![[garden-illustration.png]]
+![[vault-illustration.png]]
 ```
 
-![[garden-illustration.png]]
+![[vault-illustration.png]]
 
 You can add alt text and dimensions with a pipe:
 
 ```
-![[garden-illustration.png|The garden at night, 400x400]]
+![[vault-illustration.png|The garden at night, 400x400]]
 ```
 
 ## When to embed vs. link

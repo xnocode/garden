@@ -1,6 +1,6 @@
 "use client";
 
-import { navigate } from "./garden-link";
+import { navigate } from "./vault-link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Sparkles, X, Loader2, ArrowRight, BookOpen, Copy, Check, RotateCcw } from "lucide-react";
