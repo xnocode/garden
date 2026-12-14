@@ -8,7 +8,6 @@ import { Explorer } from "./explorer";
 import { GardenLink } from "./garden-link";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
-import { UserMenu } from "@/components/auth/user-menu";
 import { useUIStore } from "@/lib/ui-store";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
@@ -118,7 +117,6 @@ export function Sidebar({
                 <BookOpen className="h-3 w-3" />
               </button>
             </div>
-            <UserMenu />
           </div>
         </div>
       </div>

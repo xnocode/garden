@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { useSession } from "next-auth/react";
 import {
   ListChecks,
   Clock,
@@ -200,8 +199,7 @@ function calcPendingXp(
 /* ── component ── */
 
 export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; writingStats?: any }) {
-  const { data: session, status: sessionStatus } = useSession();
-  const isAdmin = (session?.user as any)?.role === "admin";
+  const isAdmin = false;
 
   const [taskData, setTaskData] = useState<TaskSnapshot>(data);
   const [currentDhakaDate, setCurrentDhakaDate] = useState<string>(getDhakaTodayStr);
@@ -253,7 +251,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
     return () => {
       window.removeEventListener("taskwarrior-privacy-changed", handlePrivacyChange);
     };
-  }, [refreshTasks, session]);
+  }, [refreshTasks]);
 
   // Inline page-level toggle (admin only)
   const handlePageToggle = useCallback(async () => {
@@ -304,9 +302,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
     };
   }, [tasks, stats.overdue, currentDhakaDate]);
 
-  // Don't apply blur while the session is still resolving — prevents a flash
-  // of blurred rows for admins whose session loads after first paint.
-  const isBlurred = sessionStatus !== "loading" && !isPublic && !isAdmin;
+  const isBlurred = !isPublic && !isAdmin;
 
   const completionRate =
     stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
@@ -512,7 +508,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
           </span>
         </div>
 
-        {sessionStatus === "loading" || !isMounted ? (
+        {!isMounted ? (
           <div className="flex items-center justify-center rounded-lg border border-dashed border-border bg-surface/10 py-12">
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-garden" />
           </div>
@@ -744,7 +740,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
           </span>
         </div>
 
-        {sessionStatus === "loading" || !isMounted ? (
+        {!isMounted ? (
           <div className="flex items-center justify-center rounded-lg border border-dashed border-border bg-surface/10 py-10">
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-garden" />
           </div>

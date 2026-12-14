@@ -1,6 +1,4 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
 import { isTaskwarriorPublic } from "@/lib/settings";
 import { promises as fs } from "node:fs";
 import { resolve } from "node:path";
@@ -9,8 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const session = await getServerSession(authOptions);
-    const isAdmin = (session?.user as any)?.role === "admin";
+    const isAdmin = false;
     const isPublic = await isTaskwarriorPublic();
 
     const tasksFilePath = resolve(process.cwd(), "src/data/tasks.json");

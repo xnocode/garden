@@ -7,7 +7,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useUIStore } from "@/lib/ui-store";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
-import { UserMenu } from "@/components/auth/user-menu";
 
 const NAV_ITEMS = [
   { label: "Garden", href: "/", key: "home" },
@@ -120,7 +119,6 @@ export function SiteHeader() {
               <BookOpen className="h-4 w-4" />
             </button>
             <ThemeToggle />
-            <UserMenu />
           </div>
         </div>
       </header>

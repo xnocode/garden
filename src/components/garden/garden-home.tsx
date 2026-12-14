@@ -6,7 +6,6 @@
 import { GardenLink } from "./garden-link";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import { TagCloud } from "./tag-cloud";
-import { MaintenanceNotice } from "./maintenance-notice";
 import type { WritingStatsSummary } from "@/lib/writing-stats";
 
 interface HomeData {
@@ -16,7 +15,6 @@ interface HomeData {
   graph: GraphData;
   onThisDay: NoteSummary[];
   writingStats?: WritingStatsSummary;
-  maintenanceEnabled?: boolean;
   stats: {
     totalNotes: number;
     totalWords: number;
@@ -28,7 +26,7 @@ interface HomeData {
 }
 
 export function GardenHome({ data }: { data: HomeData }) {
-  const { recent, featured, tags, maintenanceEnabled, stats } = data;
+  const { recent, featured, tags, stats } = data;
 
   return (
     <div className="garden-fade-in garden-prose max-w-[72ch]">
@@ -40,9 +38,6 @@ export function GardenHome({ data }: { data: HomeData }) {
         </GardenLink>{" "}
         ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words) or explore the interactive graph in the right sidebar.
       </p>
-
-      {/* Maintenance & Update Notice */}
-      <MaintenanceNotice initialEnabled={maintenanceEnabled ?? false} />
 
       {/* Featured */}
       {featured.length > 0 && (

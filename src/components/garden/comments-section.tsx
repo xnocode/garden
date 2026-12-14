@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useSession } from "next-auth/react";
 import {
   MessageSquare,
   CornerDownRight,
@@ -11,9 +10,7 @@ import {
   ShieldCheck,
   User,
   Loader2,
-  LogIn,
 } from "lucide-react";
-import { AuthModal } from "@/components/auth/auth-modal";
 
 interface CommentUser {
   id: string;
@@ -53,19 +50,16 @@ function timeAgo(dateString: string): string {
 }
 
 export function CommentsSection({ noteSlug }: CommentsSectionProps) {
-  const { data: session } = useSession();
   const [comments, setComments] = useState<CommentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [content, setContent] = useState("");
   const [replyingToId, setReplyingToId] = useState<string | null>(null);
   const [replyContent, setReplyContent] = useState("");
-  const [authModalOpen, setAuthModalOpen] = useState(false);
 
-  const currentUser = session?.user;
-  const currentUserId = (currentUser as any)?.id;
-  const currentUserRole = (currentUser as any)?.role || "member";
-  const isAdmin = currentUserRole === "admin";
+  const currentUser = null as { image?: string | null; name?: string | null } | null;
+  const currentUserId = undefined;
+  const isAdmin = false;
 
   const fetchComments = useCallback(async () => {
     try {
@@ -88,7 +82,7 @@ export function CommentsSection({ noteSlug }: CommentsSectionProps) {
   const handlePostComment = async (e: React.FormEvent, parentId: string | null = null) => {
     e.preventDefault();
     const text = parentId ? replyContent : content;
-    if (!text.trim() || !session) return;
+    if (!text.trim() || !currentUser) return;
 
     setSubmitting(true);
     try {
@@ -202,21 +196,7 @@ export function CommentsSection({ noteSlug }: CommentsSectionProps) {
             </div>
           </div>
         </form>
-      ) : (
-        <div className="mb-8 flex flex-col items-center justify-center rounded-xl border border-border/70 bg-surface-2/60 p-6 text-center">
-          <p className="text-xs text-muted-foreground">
-            Sign in to join the conversation and leave a reply.
-          </p>
-          <button
-            type="button"
-            onClick={() => setAuthModalOpen(true)}
-            className="mt-3 inline-flex items-center gap-2 rounded-lg bg-garden px-4 py-2 text-xs font-semibold text-garden-foreground transition-transform hover:opacity-90 active:scale-95"
-          >
-            <LogIn className="h-3.5 w-3.5" />
-            <span>Sign In with Email</span>
-          </button>
-        </div>
-      )}
+      ) : null}
 
       {/* Comment List */}
       {loading ? (
@@ -440,7 +420,6 @@ export function CommentsSection({ noteSlug }: CommentsSectionProps) {
         </div>
       )}
 
-      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </section>
   );
 }
