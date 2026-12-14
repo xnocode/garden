@@ -27,17 +27,17 @@ import type { Metadata } from "next";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Garden — a digital garden",
+  title: "xnocode — digital notes",
   description:
-    "A personal digital garden. Notes, essays, and ideas grown in Obsidian and published with a single command.",
+    "Personal knowledge vault. Notes, essays, and ideas grown in Obsidian and published with a single command.",
   alternates: {
     canonical: "https://xnocode.vercel.app",
   },
   openGraph: {
-    title: "Garden — a digital garden",
+    title: "xnocode — digital notes",
     description: "Notes grown in Obsidian, published with a single command.",
     url: "https://xnocode.vercel.app",
-    siteName: "Garden",
+    siteName: "xnocode",
     type: "website",
   },
 };
