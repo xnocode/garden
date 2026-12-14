@@ -2,7 +2,8 @@
 
 import { GardenLink } from "./garden-link";
 import { useSearchParams } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useSession } from "next-auth/react";
 import { ChevronRight, FileText, Folder, FolderOpen, Lock } from "lucide-react";
 import type { ExplorerNode } from "@/lib/notes";
 
@@ -144,9 +145,127 @@ function TreeNode({
   );
 }
 
+interface PrivateExplorerNote {
+  slug: string;
+  title: string;
+  path?: string | null;
+}
+
+function cloneTree(nodes: ExplorerNode[]): ExplorerNode[] {
+  return nodes.map((n) => ({
+    ...n,
+    children: n.children ? cloneTree(n.children) : undefined,
+  }));
+}
+
+function collectSlugs(nodes: ExplorerNode[], out = new Set<string>()): Set<string> {
+  for (const n of nodes) {
+    if (n.type === "file" && n.slug) out.add(n.slug);
+    if (n.children) collectSlugs(n.children, out);
+  }
+  return out;
+}
+
+function countFiles(nodes: ExplorerNode[]): number {
+  let total = 0;
+  for (const n of nodes) {
+    if (n.type === "file") total += 1;
+    else if (n.children) total += countFiles(n.children);
+  }
+  return total;
+}
+
+function sortTree(nodes: ExplorerNode[]): ExplorerNode[] {
+  nodes.sort((a, b) => {
+    if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
+  for (const n of nodes) {
+    if (n.children) sortTree(n.children);
+  }
+  return nodes;
+}
+
+function mergePrivateNotes(
+  baseTree: ExplorerNode[],
+  privateNotes: PrivateExplorerNote[]
+): ExplorerNode[] {
+  if (!privateNotes.length) return baseTree;
+  const merged = cloneTree(baseTree);
+  const existingSlugs = collectSlugs(merged);
+
+  for (const note of privateNotes) {
+    if (existingSlugs.has(note.slug)) continue;
+    existingSlugs.add(note.slug);
+
+    const relPath = (note.path || `${note.slug}.md`).replace(/^\/+/, "");
+    const parts = relPath.split("/").filter(Boolean);
+    const folderParts = parts.slice(0, -1);
+
+    let targetList = merged;
+    let accumPath = "";
+    for (const folderName of folderParts) {
+      accumPath = accumPath ? `${accumPath}/${folderName}` : folderName;
+      let folderNode = targetList.find(
+        (n) => n.type === "folder" && n.name === folderName
+      );
+      if (!folderNode) {
+        folderNode = {
+          name: folderName,
+          path: accumPath,
+          type: "folder",
+          children: [],
+        };
+        targetList.push(folderNode);
+      }
+      if (!folderNode.children) folderNode.children = [];
+      targetList = folderNode.children;
+    }
+
+    targetList.push({
+      name: note.title,
+      path: relPath,
+      type: "file",
+      slug: note.slug,
+      visibility: "private",
+    });
+  }
+
+  return sortTree(merged);
+}
+
 export function Explorer({ tree }: { tree: ExplorerNode[] }) {
   const sp = useSearchParams();
   const currentSlug = sp.get("p");
+  const { data: session } = useSession();
+  const isAdmin = (session?.user as any)?.role === "admin";
+  const [privateNotes, setPrivateNotes] = useState<PrivateExplorerNote[]>([]);
+
+  useEffect(() => {
+    if (!isAdmin) {
+      setPrivateNotes([]);
+      return;
+    }
+    let active = true;
+    fetch("/api/admin/private-notes", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.notes)) {
+          setPrivateNotes(data.notes);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isAdmin]);
+
+  const mergedTree = useMemo(
+    () => (isAdmin ? mergePrivateNotes(tree, privateNotes) : tree),
+    [tree, isAdmin, privateNotes]
+  );
+
+  const totalNotes = useMemo(() => countFiles(mergedTree), [mergedTree]);
 
   return (
     <div className="flex h-full flex-col">
@@ -155,11 +274,11 @@ export function Explorer({ tree }: { tree: ExplorerNode[] }) {
           Explorer
         </h2>
         <span className="text-[10px] font-mono text-muted-foreground/50">
-          {tree.length} notes
+          {totalNotes} notes
         </span>
       </div>
       <div className="styled-scroll flex-1 overflow-y-auto px-2 py-2">
-        {tree.map((node, i) => (
+        {mergedTree.map((node, i) => (
           <TreeNode
             key={`${node.path}-${i}`}
             node={node}
