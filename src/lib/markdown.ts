@@ -1054,6 +1054,18 @@ export function rehypeShiki() {
         .map((c) => (c.type === "text" ? c.value : ""))
         .join("");
 
+      // Poetry → clean verse container
+      if (lang === "poetry") {
+        const preEl: Element = {
+          type: "element",
+          tagName: "pre",
+          properties: { className: ["poetry"] },
+          children: [{ type: "text", value: rawText }],
+        };
+        replacements.push({ index, parent: parent as Element, node: preEl });
+        return;
+      }
+
       // Mermaid → passthrough div (rendered client-side)
       if (lang === "mermaid") {
         const sanitized = rawText

@@ -4,7 +4,7 @@ import { GardenLink } from "./garden-link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useSession } from "next-auth/react";
-import { ChevronRight, FileText, Folder, FolderOpen, Lock } from "lucide-react";
+import { ChevronRight, FileText, Folder, FolderOpen, Lock, Search, X } from "lucide-react";
 import type { ExplorerNode } from "@/lib/notes";
 
 // --- Collapsed-folders store backed by localStorage, hydration-safe ---
@@ -234,12 +234,38 @@ function mergePrivateNotes(
   return sortTree(merged);
 }
 
+const PAGE_SIZE = 40;
+
+function filterTreeNodes(nodes: ExplorerNode[], query: string): ExplorerNode[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return nodes;
+  const out: ExplorerNode[] = [];
+  for (const n of nodes) {
+    if (n.type === "file") {
+      if (
+        n.name.toLowerCase().includes(q) ||
+        (n.slug && n.slug.toLowerCase().includes(q))
+      ) {
+        out.push(n);
+      }
+    } else if (n.children) {
+      const filteredChildren = filterTreeNodes(n.children, q);
+      if (filteredChildren.length > 0 || n.name.toLowerCase().includes(q)) {
+        out.push({ ...n, children: filteredChildren });
+      }
+    }
+  }
+  return out;
+}
+
 export function Explorer({ tree }: { tree: ExplorerNode[] }) {
   const sp = useSearchParams();
   const currentSlug = sp.get("p");
   const { data: session } = useSession();
   const isAdmin = (session?.user as any)?.role === "admin";
   const [privateNotes, setPrivateNotes] = useState<PrivateExplorerNote[]>([]);
+  const [filterQuery, setFilterQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
     if (!isAdmin) {
@@ -265,6 +291,18 @@ export function Explorer({ tree }: { tree: ExplorerNode[] }) {
     [tree, isAdmin, privateNotes]
   );
 
+  const filteredTree = useMemo(
+    () => filterTreeNodes(mergedTree, filterQuery),
+    [mergedTree, filterQuery]
+  );
+
+  const isFiltering = filterQuery.trim().length > 0;
+  const displayedTree = useMemo(
+    () => (isFiltering ? filteredTree : filteredTree.slice(0, visibleCount)),
+    [filteredTree, isFiltering, visibleCount]
+  );
+
+  const remaining = Math.max(0, filteredTree.length - displayedTree.length);
   const totalNotes = useMemo(() => countFiles(mergedTree), [mergedTree]);
 
   return (
@@ -277,15 +315,63 @@ export function Explorer({ tree }: { tree: ExplorerNode[] }) {
           {totalNotes} notes
         </span>
       </div>
-      <div className="styled-scroll flex-1 overflow-y-auto px-2 py-2">
-        {mergedTree.map((node, i) => (
-          <TreeNode
-            key={`${node.path}-${i}`}
-            node={node}
-            depth={0}
-            currentSlug={currentSlug}
+      <div className="border-b border-sidebar-border/60 px-2.5 py-2">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground/60" />
+          <input
+            type="text"
+            value={filterQuery}
+            onChange={(e) => setFilterQuery(e.target.value)}
+            placeholder="Filter notes…"
+            aria-label="Filter explorer notes"
+            className="w-full rounded-md border border-border/70 bg-surface/50 py-1 pl-6 pr-6 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-garden/50 focus:bg-surface focus:outline-none"
           />
-        ))}
+          {filterQuery && (
+            <button
+              type="button"
+              onClick={() => setFilterQuery("")}
+              aria-label="Clear filter"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="styled-scroll flex-1 overflow-y-auto px-2 py-2">
+        {displayedTree.length === 0 ? (
+          <p className="px-2 py-4 text-center text-xs text-muted-foreground">
+            No matching notes
+          </p>
+        ) : (
+          displayedTree.map((node, i) => (
+            <TreeNode
+              key={`${node.path}-${i}`}
+              node={node}
+              depth={0}
+              currentSlug={currentSlug}
+            />
+          ))
+        )}
+        {!isFiltering && remaining > 0 && (
+          <div className="mt-2 flex items-center gap-1.5 px-1 pb-2">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+              className="flex-1 rounded-md border border-border/70 bg-surface/40 px-2 py-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:bg-surface hover:text-garden"
+            >
+              See more ({Math.min(PAGE_SIZE, remaining)} of {remaining})
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisibleCount(filteredTree.length)}
+              className="rounded-md border border-border/70 bg-surface/40 px-2 py-1.5 text-[11px] font-mono text-muted-foreground/80 transition-colors hover:border-garden/40 hover:text-foreground"
+              title="Show all notes"
+            >
+              All
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

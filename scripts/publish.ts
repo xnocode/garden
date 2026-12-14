@@ -26,6 +26,7 @@ import {
 } from "node:fs/promises";
 import { join, relative, dirname, basename, extname } from "node:path";
 import { existsSync } from "node:fs";
+import { execSync } from "node:child_process";
 import {
   renderMarkdown,
   parseFrontmatter,
@@ -663,6 +664,13 @@ async function exportJsonData(rendered: RenderedNote[]) {
     JSON.stringify(notesData, null, 2),
     "utf8"
   );
+
+  // Export per-note static JSON files (public/notes/<slug>.json) for scalable lazy-loading
+  try {
+    execSync("bun run scripts/export-note-pages.ts", { stdio: "inherit" });
+  } catch (e) {
+    console.log(`  (per-note export skipped: ${(e as Error).message})`);
+  }
 
   // Generate Taskwarrior analytics snapshot (admin dashboard)
   try {

@@ -21,8 +21,9 @@ import {
   Lock,
 } from "lucide-react";
 import { AdBanner } from "../../ads/AdBanner";
-import type { NoteDetail } from "@/lib/notes";
+import type { NoteDetail, GraphData } from "@/lib/notes";
 import { TableOfContents, extractToc } from "./table-of-contents";
+import { LocalGraph } from "./local-graph";
 import { Backlinks } from "./backlinks";
 import { RelatedNotes } from "./related-notes";
 import { useRecordVisit } from "./reading-history";
@@ -31,11 +32,15 @@ import { useSession } from "next-auth/react";
 import { NoteGatekeeper } from "./note-gatekeeper";
 import { CommentsSection } from "./comments-section";
 import { BooksGallery } from "./books-gallery";
+import { fetchNoteDetail } from "./private-note-loader";
+import { useUIStore } from "@/lib/ui-store";
 
 
 interface PreviewData {
   title: string;
   description: string | null;
+  html?: string;
+  hash?: string;
   tags: string[];
   wordCount: number;
 }
@@ -91,8 +96,9 @@ function loadMermaidFromCDN(): Promise<any> {
   return mermaidPromise;
 }
 
-export function NoteView({ note }: { note: NoteDetail }) {
+export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData }) {
   const { data: session, status: sessionStatus } = useSession();
+  const readerMode = useUIStore((s) => s.readerMode);
   const [copied, setCopied] = useState<string | null>(null);
   const [preview, setPreview] = useState<{
     x: number;
@@ -345,10 +351,166 @@ export function NoteView({ note }: { note: NoteDetail }) {
     });
     // Make heading-copy-link visible on heading hover (CSS handles via :hover)
 
+    // 5. Interactive persistent checkboxes (localStorage per note)
+    const checkboxes = root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    const checkboxHandlers: Array<() => void> = [];
+    checkboxes.forEach((cb, idx) => {
+      cb.disabled = false;
+      const key = `garden-checkbox-${note.slug}-${idx}`;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved === "true") cb.checked = true;
+        else if (saved === "false") cb.checked = false;
+      } catch {
+        /* ignore */
+      }
+      const handler = () => {
+        try {
+          localStorage.setItem(key, cb.checked ? "true" : "false");
+        } catch {
+          /* ignore */
+        }
+      };
+      cb.addEventListener("change", handler);
+      checkboxHandlers.push(() => cb.removeEventListener("change", handler));
+    });
+
+    // 6. Collapsible headings (H2 / H3)
+    const collapseHandlers: Array<() => void> = [];
+    const collapsibleHeadings = root.querySelectorAll<HTMLElement>("h2, h3");
+    collapsibleHeadings.forEach((h) => {
+      if (h.querySelector(".heading-collapse-btn")) return;
+      const level = Number(h.tagName.slice(1));
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "heading-collapse-btn";
+      btn.setAttribute("aria-label", "Toggle section");
+      btn.setAttribute("aria-expanded", "true");
+      btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+      const handler = (e: Event) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const collapsed = btn.classList.toggle("is-collapsed");
+        btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        let sib = h.nextElementSibling as HTMLElement | null;
+        while (sib) {
+          if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName.slice(1)) <= level) {
+            break;
+          }
+          sib.style.display = collapsed ? "none" : "";
+          sib = sib.nextElementSibling as HTMLElement | null;
+        }
+      };
+      btn.addEventListener("click", handler);
+      collapseHandlers.push(() => btn.removeEventListener("click", handler));
+      h.insertBefore(btn, h.firstChild);
+    });
+
+    // 7. Custom minimal waveform audio player
+    const audioCleanups: Array<() => void> = [];
+    const audios = root.querySelectorAll<HTMLAudioElement>("audio.audio-embed");
+    const SVG_PLAY = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+    const SVG_PAUSE = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>`;
+    const fmtTime = (t: number) => {
+      if (!isFinite(t) || t < 0) return "0:00";
+      const m = Math.floor(t / 60);
+      const s = Math.floor(t % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    };
+    audios.forEach((audio) => {
+      if (audio.dataset.customized === "true") return;
+      audio.dataset.customized = "true";
+      audio.removeAttribute("controls");
+      audio.style.display = "none";
+
+      const wrap = document.createElement("div");
+      wrap.className = "audio-player";
+
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "audio-player-btn";
+      playBtn.setAttribute("aria-label", "Play audio");
+      playBtn.innerHTML = SVG_PLAY;
+
+      const barsWrap = document.createElement("div");
+      barsWrap.className = "audio-player-bars";
+      const BAR_COUNT = 36;
+      const bars: HTMLSpanElement[] = [];
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const bar = document.createElement("span");
+        bar.className = "audio-player-bar";
+        const pct = 28 + Math.round(62 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.55)));
+        bar.style.height = `${pct}%`;
+        barsWrap.appendChild(bar);
+        bars.push(bar);
+      }
+
+      const timeEl = document.createElement("span");
+      timeEl.className = "audio-player-time";
+      timeEl.textContent = "0:00 / 0:00";
+
+      const updateProgress = () => {
+        const dur = audio.duration || 0;
+        const cur = audio.currentTime || 0;
+        timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+        const ratio = dur > 0 ? cur / dur : 0;
+        const playedCount = Math.floor(ratio * BAR_COUNT);
+        bars.forEach((b, idx) => b.classList.toggle("is-played", idx < playedCount));
+      };
+
+      const onToggle = () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      };
+      const onPlay = () => {
+        playBtn.innerHTML = SVG_PAUSE;
+        playBtn.setAttribute("aria-label", "Pause audio");
+      };
+      const onPause = () => {
+        playBtn.innerHTML = SVG_PLAY;
+        playBtn.setAttribute("aria-label", "Play audio");
+      };
+      const onSeek = (e: MouseEvent) => {
+        if (!audio.duration) return;
+        const rect = barsWrap.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        audio.currentTime = ratio * audio.duration;
+      };
+
+      playBtn.addEventListener("click", onToggle);
+      barsWrap.addEventListener("click", onSeek);
+      audio.addEventListener("play", onPlay);
+      audio.addEventListener("pause", onPause);
+      audio.addEventListener("ended", onPause);
+      audio.addEventListener("timeupdate", updateProgress);
+      audio.addEventListener("loadedmetadata", updateProgress);
+
+      wrap.appendChild(playBtn);
+      wrap.appendChild(barsWrap);
+      wrap.appendChild(timeEl);
+      audio.parentNode?.insertBefore(wrap, audio.nextSibling);
+
+      audioCleanups.push(() => {
+        playBtn.removeEventListener("click", onToggle);
+        barsWrap.removeEventListener("click", onSeek);
+        audio.removeEventListener("play", onPlay);
+        audio.removeEventListener("pause", onPause);
+        audio.removeEventListener("ended", onPause);
+        audio.removeEventListener("timeupdate", updateProgress);
+        audio.removeEventListener("loadedmetadata", updateProgress);
+        wrap.remove();
+        delete audio.dataset.customized;
+      });
+    });
+
     return () => {
       calloutHandlers.forEach((fn) => fn());
       copyHandlers.forEach((fn) => fn());
       headingHandlers.forEach((fn) => fn());
+      checkboxHandlers.forEach((fn) => fn());
+      collapseHandlers.forEach((fn) => fn());
+      audioCleanups.forEach((fn) => fn());
     };
   }, [html, note.slug]);
 
@@ -358,17 +520,20 @@ export function NoteView({ note }: { note: NoteDetail }) {
     if (!root) return;
 
     const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const target = (e.target as HTMLElement).closest("a");
       if (!target) return;
       const href = target.getAttribute("href") ?? "";
       // Internal note links → SPA navigation
       if (href.startsWith("/?p=")) {
         e.preventDefault();
+        setPreview(null);
+        hoverSlug.current = null;
         const url = new URL(href, window.location.origin);
         const slug = url.searchParams.get("p");
         if (slug) {
           window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-          navigate(`/?p=${encodeURIComponent(slug)}`);
+          navigate(`/?p=${encodeURIComponent(slug)}${url.hash}`);
         }
         return;
       }
@@ -411,18 +576,20 @@ export function NoteView({ note }: { note: NoteDetail }) {
       if (previewTimer.current) clearTimeout(previewTimer.current);
       previewTimer.current = setTimeout(async () => {
         try {
-          const res = await fetch(`/api/notes/${encodeURIComponent(slug)}`);
-          if (!res.ok) return;
-          const data = await res.json();
-          const note = data.note;
-          if (!note || hoverSlug.current !== slug) return;
+          const linkedNote = await fetchNoteDetail(slug);
+          if (!linkedNote || hoverSlug.current !== slug) return;
+          const href = target.getAttribute("href") ?? "";
+          const hashIdx = href.indexOf("#");
+          const hash = hashIdx !== -1 ? decodeURIComponent(href.slice(hashIdx + 1)) : undefined;
           const rect = target.getBoundingClientRect();
           setPreview({
             data: {
-              title: note.title,
-              description: note.description,
-              tags: note.tags,
-              wordCount: note.wordCount,
+              title: linkedNote.title,
+              description: linkedNote.description,
+              html: stripLeadingH1(linkedNote.html, linkedNote.title),
+              hash,
+              tags: linkedNote.tags,
+              wordCount: linkedNote.wordCount,
             },
             x: rect.left,
             y: rect.bottom + 8,
@@ -430,7 +597,7 @@ export function NoteView({ note }: { note: NoteDetail }) {
         } catch {
           /* ignore */
         }
-      }, 380);
+      }, 320);
     };
 
     const onMouseOut = (e: MouseEvent) => {
@@ -451,7 +618,7 @@ export function NoteView({ note }: { note: NoteDetail }) {
       root.removeEventListener("mouseover", onMouseOver);
       root.removeEventListener("mouseout", onMouseOut);
     };
-  }, [html]);
+  }, [html, isLocked]);
 
   const readingTime = Math.max(1, Math.round(note.wordCount / 220));
   const dateStr = note.publishDate
@@ -618,7 +785,13 @@ export function NoteView({ note }: { note: NoteDetail }) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-8">
+          <div
+            className={
+              readerMode
+                ? "mx-auto max-w-[72ch]"
+                : "grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_220px] gap-8"
+            }
+          >
             <div className="min-w-0">
               <div
                 ref={contentRef}
@@ -633,12 +806,15 @@ export function NoteView({ note }: { note: NoteDetail }) {
               </div>
             </div>
 
-            {/* Right rail: TOC */}
-            <aside className="hidden xl:block">
-              <div className="sticky top-20">
-                <TableOfContents items={tocItems} />
-              </div>
-            </aside>
+            {/* Right rail: Local Graph + TOC */}
+            {!readerMode && (
+              <aside className="hidden xl:block">
+                <div className="sticky top-20">
+                  {graph && <LocalGraph graph={graph} currentSlug={note.slug} />}
+                  <TableOfContents items={tocItems} />
+                </div>
+              </aside>
+            )}
           </div>
 
           {/* Prev / Next */}
@@ -732,41 +908,58 @@ export function NoteView({ note }: { note: NoteDetail }) {
         </span>
       </footer>
 
-      {/* Hover popover */}
+      {/* Rich HTML Hover popover */}
       {preview && preview.data && (
         <div
-          className="popover-card fixed z-50 w-72 p-4"
+          className="popover-card fixed z-50 w-80 sm:w-96 p-4 shadow-2xl"
           style={{
-            left: Math.min(preview.x, window.innerWidth - 300),
-            top: preview.y,
+            left: Math.max(12, Math.min(preview.x, window.innerWidth - 400)),
+            top: Math.min(preview.y, window.innerHeight - 280),
           }}
           onMouseEnter={() => {
             if (previewTimer.current) clearTimeout(previewTimer.current);
           }}
           onMouseLeave={() => setPreview(null)}
         >
-          <h4 className="font-serif font-semibold text-heading leading-snug">
-            {preview.data.title}
-          </h4>
-          {preview.data.description && (
-            <p className="mt-1.5 text-xs text-muted-foreground line-clamp-3">
-              {preview.data.description}
-            </p>
+          <div className="flex items-start justify-between gap-2 border-b border-border/60 pb-2">
+            <h4 className="font-serif text-sm font-semibold text-heading leading-snug">
+              {preview.data.title}
+            </h4>
+            <span className="flex-shrink-0 font-mono text-[10px] text-muted-foreground/60">
+              {preview.data.wordCount}w
+            </span>
+          </div>
+          {preview.data.html ? (
+            <div
+              ref={(el) => {
+                if (el && preview.data?.hash) {
+                  const target = el.querySelector(`[id="${CSS.escape(preview.data.hash)}"]`) as HTMLElement | null;
+                  if (target) el.scrollTop = Math.max(0, target.offsetTop - 8);
+                }
+              }}
+              className="garden-prose styled-scroll mt-2 max-h-52 overflow-y-auto pr-1 text-xs leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: preview.data.html }}
+            />
+          ) : (
+            preview.data.description && (
+              <p className="mt-2 text-xs text-muted-foreground line-clamp-3">
+                {preview.data.description}
+              </p>
+            )
           )}
-          <div className="mt-2.5 flex flex-wrap gap-1">
-            {preview.data.tags.slice(0, 4).map((t) => (
-              <span
-                key={t}
-                className="inline-flex items-center gap-0.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-mono text-garden/80"
-              >
-                <Hash className="h-2 w-2" />
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="mt-2 text-[10px] font-mono text-muted-foreground/60">
-            {preview.data.wordCount} words
-          </div>
+          {preview.data.tags.length > 0 && (
+            <div className="mt-2.5 flex flex-wrap gap-1 border-t border-border/50 pt-2">
+              {preview.data.tags.slice(0, 4).map((t) => (
+                <span
+                  key={t}
+                  className="inline-flex items-center gap-0.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-mono text-garden/80"
+                >
+                  <Hash className="h-2 w-2" />
+                  {t}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </article>

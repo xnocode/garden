@@ -6,7 +6,6 @@ import {
   getStats,
   getOnThisDay,
   listNotes,
-  getNote,
   type NoteDetail,
 } from "@/lib/notes";
 import { SiteHeader } from "@/components/garden/site-header";
@@ -58,19 +57,10 @@ export default async function Page() {
       getTotalVisitors(),
     ]);
 
-  // Pre-build slug→detail map for instant O(1) client-side note lookups.
-  // `content` (raw markdown) is stripped — the client renders from `html`,
-  // and dropping the duplicate roughly halves the page payload size.
+  // Per-note HTML details are lazy-loaded on demand from /notes/<slug>.json
+  // (or /api/notes/<slug> for private notes) so the initial bundle stays small
+  // even with 1,000+ notes.
   const noteDetails: Record<string, NoteDetail> = {};
-  await Promise.all(
-    notes.map(async (n) => {
-      const detail = await getNote(n.slug);
-      if (detail) {
-        const { content: _content, ...rest } = detail;
-        noteDetails[n.slug] = rest;
-      }
-    })
-  );
 
   // Load static JSON data files
   let taskData: any = { exportedAt: new Date().toISOString(), stats: { total: 0, pending: 0, completed: 0 }, tasks: [] };

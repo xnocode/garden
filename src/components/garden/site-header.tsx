@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { GardenLink } from "./garden-link";
-import { Search, Menu, Sprout, Sparkles } from "lucide-react";
+import { Search, Menu, Sprout, Sparkles, BookOpen } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useUIStore } from "@/lib/ui-store";
 import { ThemeToggle } from "./theme-toggle";
@@ -33,7 +33,7 @@ function useActiveKey(): string {
 
 export function SiteHeader() {
   const active = useActiveKey();
-  const { setSearchOpen, mobileNavOpen, setMobileNavOpen } = useUIStore();
+  const { setSearchOpen, mobileNavOpen, setMobileNavOpen, readerMode, toggleReaderMode } = useUIStore();
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const navItems = NAV_ITEMS;
 
@@ -105,6 +105,20 @@ export function SiteHeader() {
               <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                 ⌘K
               </kbd>
+            </button>
+            <button
+              type="button"
+              onClick={toggleReaderMode}
+              title={readerMode ? "Exit reader mode" : "Reader mode (hide sidebars)"}
+              aria-label="Toggle reader mode"
+              aria-pressed={readerMode}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-md border transition-colors ${
+                readerMode
+                  ? "border-garden/40 bg-garden/15 text-garden"
+                  : "border-border bg-surface/60 text-muted-foreground hover:border-garden/40 hover:text-foreground"
+              }`}
+            >
+              <BookOpen className="h-4 w-4" />
             </button>
             <ThemeToggle />
             <UserMenu />

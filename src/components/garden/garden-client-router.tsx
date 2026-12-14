@@ -26,6 +26,7 @@ import { ChangelogView } from "@/components/garden/changelog-view";
 import { WritingRhythmView } from "@/components/garden/writing-rhythm-view";
 import { Sidebar } from "@/components/garden/sidebar";
 import { MobileSidebar } from "@/components/garden/mobile-sidebar";
+import { useUIStore } from "@/lib/ui-store";
 
 export interface GardenAppData {
   notes: NoteSummary[];
@@ -59,6 +60,7 @@ export function GardenClientRouter({ data }: Props) {
   const tag = searchParams.get("tag") ?? undefined;
   const view = searchParams.get("view") ?? undefined;
   const q = searchParams.get("q") ?? undefined;
+  const readerMode = useUIStore((s) => s.readerMode);
 
   // The #garden-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.
@@ -111,15 +113,14 @@ export function GardenClientRouter({ data }: Props) {
   let content: React.ReactNode;
 
   if (p) {
-    const note = data.noteDetails[p];
-    // Missing from the static bundle → private note; the loader asks the
-    // API, which only serves it to a signed-in admin.
+    const note = data.noteDetails?.[p];
     content = note ? (
-      <NoteView note={note} />
+      <NoteView note={note} graph={data.graph} />
     ) : (
-      <PrivateNoteLoader slug={p} />
+      <PrivateNoteLoader slug={p} graph={data.graph} />
     );
-    mainWidthClass = "max-w-5xl";
+    if (readerMode) showExplorer = false;
+    mainWidthClass = readerMode ? "max-w-3xl" : "max-w-5xl";
   } else if (tag) {
     content = <TagView tag={tag} notes={tagNotes} />;
     mainWidthClass = "max-w-[1600px]";
