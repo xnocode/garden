@@ -679,36 +679,18 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             </div>
           )}
 
-          <div
-            className={
-              readerMode
-                ? "mx-auto max-w-[72ch]"
-                : "grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_260px] gap-10"
-            }
-          >
-            <div className="min-w-0">
-              <div
-                ref={contentRef}
-                id="note-content"
-                className="garden-prose max-w-[72ch]"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
-              <CodeBlockRunner key={note.slug} />
-              {/* In-article ad: fluid format Google renders natively inside content */}
-              <div className="mt-8">
-                <AdBanner slotId="2493782452" format="in-article" />
-              </div>
+          <div className="min-w-0">
+            <div
+              ref={contentRef}
+              id="note-content"
+              className="garden-prose max-w-[72ch]"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+            <CodeBlockRunner key={note.slug} />
+            {/* In-article ad: fluid format Google renders natively inside content */}
+            <div className="mt-8">
+              <AdBanner slotId="2493782452" format="in-article" />
             </div>
-
-            {/* Right rail: Local Graph + TOC */}
-            {!readerMode && (
-              <aside className="hidden xl:block">
-                <div className="sticky top-8">
-                  {graph && <LocalGraph graph={graph} currentSlug={note.slug} />}
-                  <TableOfContents items={tocItems} />
-                </div>
-              </aside>
-            )}
           </div>
 
           {/* Prev / Next */}

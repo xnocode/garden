@@ -27,6 +27,7 @@ import { WritingRhythmView } from "@/components/garden/writing-rhythm-view";
 import { Sidebar } from "@/components/garden/sidebar";
 import { RightSidebar } from "@/components/garden/right-sidebar";
 import { MobileSidebar } from "@/components/garden/mobile-sidebar";
+import { extractToc } from "@/components/garden/table-of-contents";
 import { useUIStore } from "@/lib/ui-store";
 
 export interface GardenAppData {
@@ -121,7 +122,7 @@ export function GardenClientRouter({ data }: Props) {
       <PrivateNoteLoader slug={p} graph={data.graph} />
     );
     if (readerMode) showExplorer = false;
-    mainWidthClass = readerMode ? "max-w-3xl" : "max-w-[1150px]";
+    mainWidthClass = readerMode ? "max-w-3xl" : "max-w-[800px]";
   } else if (tag) {
     content = <TagView tag={tag} notes={tagNotes} />;
     mainWidthClass = "max-w-[1600px]";
@@ -172,10 +173,14 @@ export function GardenClientRouter({ data }: Props) {
         }}
       />
     );
-    mainWidthClass = "max-w-[820px]";
+    mainWidthClass = "max-w-[800px]";
   }
 
-  const showRightGraphSidebar = !readerMode && !p && view !== "graph";
+  const showRightGraphSidebar = !readerMode && view !== "graph";
+  const activeNoteToc = useMemo(
+    () => (p && data.noteDetails?.[p] ? extractToc(data.noteDetails[p].html) : []),
+    [p, data.noteDetails]
+  );
 
   return (
     <>
@@ -186,7 +191,7 @@ export function GardenClientRouter({ data }: Props) {
       />
       <div className="flex flex-1">
         {showExplorer && (
-          <aside className="sticky top-0 hidden h-screen w-[275px] flex-shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
+          <aside className="sticky top-0 hidden h-screen w-[280px] flex-shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
             <Sidebar
               tree={data.explorer}
               recentNotes={recentNotes}
@@ -201,6 +206,8 @@ export function GardenClientRouter({ data }: Props) {
         {showRightGraphSidebar && (
           <RightSidebar
             graph={data.graph}
+            currentSlug={p}
+            tocItems={activeNoteToc}
             isHome={!p && !view && !tag && !q}
           />
         )}
