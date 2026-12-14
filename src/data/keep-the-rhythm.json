@@ -85,7 +85,8 @@
       "2026-09-20",
       "2026-10-19",
       "2026-11-07",
-      "2026-11-12"
+      "2026-11-12",
+      "2026-11-29"
     ],
     "dailyActivity": [
       {
@@ -20945,6 +20946,173 @@
         "charCountStart": 2353,
         "changes": [],
         "id": 1293
+      },
+      {
+        "date": "2026-11-29",
+        "filePath": "Untitled.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "09:35",
+            "w": 1559,
+            "c": 15268
+          }
+        ],
+        "id": 1294
+      },
+      {
+        "date": "2026-11-30",
+        "filePath": "Untitled.md",
+        "wordCountStart": 1559,
+        "charCountStart": 15268,
+        "changes": [],
+        "id": 1295
+      },
+      {
+        "date": "2026-11-30",
+        "filePath": "file:/home/ridoy/Downloads/ইলেভেনল্যাবস স্ক্রিপ্ট প্যাক ৩টি ইমোশনাল বায়াস স্টোরি (1).md",
+        "wordCountStart": 355,
+        "charCountStart": 19622,
+        "changes": [
+          {
+            "timeKey": "10:15",
+            "w": 0,
+            "c": 0
+          },
+          {
+            "timeKey": "16:00",
+            "w": 0,
+            "c": 0
+          }
+        ],
+        "id": 1296
+      },
+      {
+        "date": "2026-12-02",
+        "filePath": "file:/home/ridoy/Downloads/ইলেভেনল্যাবস স্ক্রিপ্ট প্যাক ৩টি ইমোশনাল বায়াস স্টোরি (1).md",
+        "wordCountStart": 355,
+        "charCountStart": 19622,
+        "changes": [],
+        "id": 1297
+      },
+      {
+        "date": "2026-12-02",
+        "filePath": "file:/home/ridoy/Downloads/oeaktra — নতুন ৫টি স্ক্রিপ্ট (স্বভাব ৪–৮).md",
+        "wordCountStart": 216,
+        "charCountStart": 11578,
+        "changes": [
+          {
+            "timeKey": "12:20",
+            "w": 0,
+            "c": 1667
+          },
+          {
+            "timeKey": "12:40",
+            "w": -4,
+            "c": -238
+          },
+          {
+            "timeKey": "13:10",
+            "w": 0,
+            "c": 0
+          },
+          {
+            "timeKey": "14:00",
+            "w": 0,
+            "c": 2291
+          },
+          {
+            "timeKey": "14:05",
+            "w": 0,
+            "c": 0
+          },
+          {
+            "timeKey": "14:10",
+            "w": 0,
+            "c": 0
+          },
+          {
+            "timeKey": "14:15",
+            "w": 0,
+            "c": 220
+          },
+          {
+            "timeKey": "14:20",
+            "w": -5,
+            "c": -532
+          },
+          {
+            "timeKey": "14:25",
+            "w": -13,
+            "c": -797
+          }
+        ],
+        "id": 1298
+      },
+      {
+        "date": "2026-12-02",
+        "filePath": "Untitled 1.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "23:25",
+            "w": 79,
+            "c": 5499
+          }
+        ],
+        "id": 1299
+      },
+      {
+        "date": "2026-12-05",
+        "filePath": "Untitled 1.md",
+        "wordCountStart": 79,
+        "charCountStart": 5499,
+        "changes": [],
+        "id": 1300
+      },
+      {
+        "date": "2026-12-05",
+        "filePath": "Untitled 2.md",
+        "wordCountStart": 0,
+        "charCountStart": 0,
+        "changes": [
+          {
+            "timeKey": "00:10",
+            "w": -14,
+            "c": -2539
+          },
+          {
+            "timeKey": "00:40",
+            "w": -13,
+            "c": -783
+          },
+          {
+            "timeKey": "21:55",
+            "w": 69,
+            "c": 3864
+          },
+          {
+            "timeKey": "23:00",
+            "w": 303,
+            "c": 17054
+          },
+          {
+            "timeKey": "23:05",
+            "w": 167,
+            "c": 9745
+          }
+        ],
+        "id": 1301
+      },
+      {
+        "date": "2026-12-11",
+        "filePath": "Untitled 2.md",
+        "wordCountStart": 512,
+        "charCountStart": 27341,
+        "changes": [],
+        "id": 1302
       }
     ]
   }

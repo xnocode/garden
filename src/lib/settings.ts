@@ -65,3 +65,12 @@ export async function isTaskwarriorPublic(): Promise<boolean> {
 export async function setTaskwarriorPublic(isPublic: boolean): Promise<void> {
   await setSetting("taskwarrior_public_tasks", isPublic ? "true" : "false");
 }
+
+export async function isMaintenanceNoticeEnabled(): Promise<boolean> {
+  const val = await getSetting("maintenance_notice_enabled", "true");
+  return val === "true";
+}
+
+export async function setMaintenanceNoticeEnabled(enabled: boolean): Promise<void> {
+  await setSetting("maintenance_notice_enabled", enabled ? "true" : "false");
+}

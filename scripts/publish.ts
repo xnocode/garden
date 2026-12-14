@@ -687,6 +687,16 @@ async function exportJsonData(rendered: RenderedNote[]) {
       /* ignore */
     }
   }
+
+  // Keep Hermes codebase file index up to date locally
+  if (!process.env.VERCEL) {
+    try {
+      const { syncHermesIndex } = await import("./sync-hermes-index");
+      await syncHermesIndex();
+    } catch {
+      /* ignore */
+    }
+  }
 }
 
 // ----------------------------------------------------------------------------

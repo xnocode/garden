@@ -1,3 +1,4 @@
 {
-  "taskwarrior_public_tasks": "false"
+  "taskwarrior_public_tasks": "false",
+  "maintenance_notice_enabled": "true"
 }

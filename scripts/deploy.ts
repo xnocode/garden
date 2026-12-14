@@ -119,6 +119,14 @@ async function main() {
     process.exit(1);
   }
 
+  // Refresh Hermes codebase index with the newly pushed commit hash
+  try {
+    const { syncHermesIndex } = await import("./sync-hermes-index");
+    await syncHermesIndex();
+  } catch {
+    /* ignore */
+  }
+
   const elapsed = ((Date.now() - startedAt) / 1000).toFixed(1);
   console.log("\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   console.log(`\n  ✅  Deployed in ${elapsed}s!\n`);

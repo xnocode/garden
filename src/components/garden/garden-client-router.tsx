@@ -48,6 +48,7 @@ export interface GardenAppData {
   onThisDay: NoteSummary[];
   taskData: any;
   changelogEntries: any[];
+  maintenanceEnabled?: boolean;
   writingStats: any;
 }
 
@@ -186,6 +187,7 @@ export function GardenClientRouter({ data }: Props) {
           graph: data.graph,
           onThisDay: data.onThisDay,
           writingStats: data.writingStats,
+          maintenanceEnabled: data.maintenanceEnabled,
           stats: data.stats,
         }}
       />

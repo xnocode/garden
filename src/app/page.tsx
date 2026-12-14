@@ -85,8 +85,11 @@ export default async function Page() {
     taskData = JSON.parse(taskRaw) ?? taskData;
     changelogEntries = JSON.parse(changelogRaw) ?? [];
 
-    const { isTaskwarriorPublic } = await import("@/lib/settings");
-    const isPublic = await isTaskwarriorPublic();
+    const { isTaskwarriorPublic, isMaintenanceNoticeEnabled } = await import("@/lib/settings");
+    const [isPublic, maintenanceEnabled] = await Promise.all([
+      isTaskwarriorPublic(),
+      isMaintenanceNoticeEnabled(),
+    ]);
     if (!isPublic && taskData) {
       taskData = {
         ...taskData,
@@ -103,7 +106,13 @@ export default async function Page() {
         })),
       };
     }
+    taskData = { ...taskData, _maintenanceEnabled: maintenanceEnabled };
   } catch { /* use defaults */ }
+
+  const maintenanceEnabled = Boolean(taskData?._maintenanceEnabled);
+  if (taskData && "_maintenanceEnabled" in taskData) {
+    delete taskData._maintenanceEnabled;
+  }
 
   const appData = {
     notes,
@@ -117,6 +126,7 @@ export default async function Page() {
     taskData,
     changelogEntries,
     writingStats,
+    maintenanceEnabled,
   };
 
   return (

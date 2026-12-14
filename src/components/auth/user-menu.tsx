@@ -11,6 +11,7 @@ import {
   Plus,
   FileText,
   Edit3,
+  Wrench,
 } from "lucide-react";
 import { AuthModal } from "./auth-modal";
 import { AdminQuickPost } from "@/components/admin/admin-quick-post";
@@ -20,6 +21,8 @@ export function UserMenu() {
   const [modalOpen, setModalOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [quickPostOpen, setQuickPostOpen] = useState(false);
+  const [maintenanceEnabled, setMaintenanceEnabled] = useState(false);
+  const [maintenanceSaving, setMaintenanceSaving] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const user = session?.user;
@@ -36,6 +39,46 @@ export function UserMenu() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // Sync live maintenance setting for Admin toggle
+  useEffect(() => {
+    if (!isAdmin) return;
+    fetch("/api/settings/maintenance", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.enabled === "boolean") {
+          setMaintenanceEnabled(data.enabled);
+        }
+      })
+      .catch(() => {});
+  }, [isAdmin]);
+
+  const toggleMaintenance = async () => {
+    if (maintenanceSaving) return;
+    const next = !maintenanceEnabled;
+    setMaintenanceEnabled(next);
+    setMaintenanceSaving(true);
+    try {
+      const res = await fetch("/api/settings/maintenance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: next }),
+      });
+      if (res.ok) {
+        window.dispatchEvent(
+          new CustomEvent("garden-maintenance-changed", {
+            detail: { enabled: next },
+          })
+        );
+      } else {
+        setMaintenanceEnabled(!next);
+      }
+    } catch {
+      setMaintenanceEnabled(!next);
+    } finally {
+      setMaintenanceSaving(false);
+    }
+  };
 
   if (status === "loading") {
     return (
@@ -163,8 +206,33 @@ export function UserMenu() {
                     <span>My Saved Drafts</span>
                   </button>
 
-
-
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={maintenanceEnabled}
+                    disabled={maintenanceSaving}
+                    onClick={toggleMaintenance}
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-2 disabled:opacity-60"
+                    title="Toggle homepage maintenance notice"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Wrench className="h-3.5 w-3.5 text-amber-400" />
+                      <span>Maintenance Notice</span>
+                    </span>
+                    <span
+                      className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full border transition-colors ${
+                        maintenanceEnabled
+                          ? "border-garden/60 bg-garden"
+                          : "border-border bg-surface-2"
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-3 w-3 rounded-full bg-white shadow-xs transition-transform ${
+                          maintenanceEnabled ? "translate-x-3.5" : "translate-x-0.5"
+                        }`}
+                      />
+                    </span>
+                  </button>
                 </div>
               )}
 

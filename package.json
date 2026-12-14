@@ -13,6 +13,7 @@
     "publish": "bun run scripts/publish.ts",
     "publish:watch": "bun run scripts/publish.ts --watch",
     "deploy": "bun run scripts/deploy.ts",
+    "hermes:sync": "bun run scripts/sync-hermes-index.ts",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
