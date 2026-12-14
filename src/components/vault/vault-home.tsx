@@ -7,7 +7,6 @@
 import { useEffect, useState } from "react";
 import { GardenLink } from "./vault-link";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
-import { TagCloud } from "./tag-cloud";
 import type { WritingStatsSummary } from "@/lib/writing-stats";
 
 interface HomeData {
@@ -136,15 +135,6 @@ export function GardenHome({ data }: { data: HomeData }) {
         </ul>
       </section>
 
-      {/* Tags */}
-      {tags.length > 0 && (
-        <section id="tags" className="scroll-mt-10">
-          <h2>Tags</h2>
-          <div className="not-prose mt-4">
-            <TagCloud tags={tags} />
-          </div>
-        </section>
-      )}
-    </div>
+      </div>
   );
 }

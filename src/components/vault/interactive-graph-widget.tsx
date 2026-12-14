@@ -53,14 +53,15 @@ export function InteractiveGraphWidget({
   const local = useMemo(() => {
     if (!currentSlug) return graph;
     const neighborSlugs = new Set<string>([currentSlug]);
-    const localEdges = graph.edges.filter((e) => {
+    for (const e of graph.edges) {
       if (e.source === currentSlug || e.target === currentSlug) {
         neighborSlugs.add(e.source);
         neighborSlugs.add(e.target);
-        return true;
       }
-      return false;
-    });
+    }
+    const localEdges = graph.edges.filter(
+      (e) => neighborSlugs.has(e.source) && neighborSlugs.has(e.target)
+    );
     const localNodes = graph.nodes.filter((n) => neighborSlugs.has(n.id));
     return { nodes: localNodes, edges: localEdges };
   }, [graph, currentSlug]);
