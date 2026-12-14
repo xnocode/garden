@@ -242,10 +242,6 @@ export function SeriesListView({ series }: { series: SeriesEntry[] }) {
                 <span className="block truncate font-medium text-foreground group-hover:text-garden">
                   {s.name}
                 </span>
-                <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                  {s.notes[0]?.title}
-                  {s.notes.length > 1 ? ` → … → ${s.notes[s.notes.length - 1]?.title}` : ""}
-                </span>
               </span>
               <span className="flex-shrink-0 font-mono text-xs text-muted-foreground">
                 {s.notes.length} {s.notes.length === 1 ? "part" : "parts"}
