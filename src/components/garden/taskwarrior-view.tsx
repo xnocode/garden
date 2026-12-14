@@ -387,7 +387,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
               type="button"
               onClick={handlePageToggle}
               disabled={isPageToggling}
-              className={`group mt-1 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all ${
+              className={`group mt-1 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
                 isPublic
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
                   : "border-amber-500/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
@@ -470,9 +470,9 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
         <div className="rounded-lg border border-border bg-surface/60 p-3 sm:p-4 transition-colors hover:border-garden/50 hover:bg-surface flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-muted-foreground">
             <span>Remaining</span>
-            <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-400" />
+            <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-garden" />
           </div>
-          <div className="mt-1.5 sm:mt-2 font-mono text-xl sm:text-2xl font-bold text-amber-400">
+          <div className="mt-1.5 sm:mt-2 font-mono text-xl sm:text-2xl font-bold text-heading">
             {stats.pending}
           </div>
           <div className="mt-1 text-[10px] sm:text-[11px] text-muted-foreground/70 truncate">
@@ -484,9 +484,9 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
         <div className="rounded-lg border border-border bg-surface/60 p-3 sm:p-4 transition-colors hover:border-garden/50 hover:bg-surface flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono text-muted-foreground">
             <span>Rhythm Streak</span>
-            <Flame className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-500 animate-pulse" />
+            <Flame className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-garden" />
           </div>
-          <div className="mt-1.5 sm:mt-2 font-mono text-xl sm:text-2xl font-bold text-amber-400">
+          <div className="mt-1.5 sm:mt-2 font-mono text-xl sm:text-2xl font-bold text-heading">
             {profile.streakDays}d
           </div>
           <div className="mt-1 text-[10px] sm:text-[11px] text-muted-foreground/70 truncate">
@@ -522,10 +522,10 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
               <span>Tasks Queue</span>
               <span>← scroll table →</span>
             </div>
-            <div className="overflow-x-auto rounded-lg border border-border bg-[#0c0c0f] touch-pan-x scrollbar-thin">
+            <div className="overflow-x-auto rounded-lg border border-border bg-background touch-pan-x scrollbar-thin">
               <table className="w-full border-collapse font-mono text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-surface/40 text-left">
+                  <tr className="border-b border-border bg-surface text-left">
                     <th className="whitespace-nowrap px-2.5 sm:px-4 py-2.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                       ID
                     </th>
@@ -654,7 +654,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
                 </tbody>
               </table>
               {/* Pagination Controls & Item Range */}
-              <div className="border-t border-border bg-surface/20 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs text-muted-foreground/80 font-mono flex flex-wrap items-center justify-between gap-2">
+              <div className="border-t border-border bg-surface px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs text-muted-foreground/80 font-mono flex flex-wrap items-center justify-between gap-2">
                 <div>
                   Showing{" "}
                   <span className="font-semibold text-foreground">
@@ -749,10 +749,10 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-garden" />
           </div>
         ) : completedTasks && completedTasks.length > 0 ? (
-          <div className="overflow-x-auto rounded-lg border border-border bg-[#0c0c0f] touch-pan-x scrollbar-thin">
+          <div className="overflow-x-auto rounded-lg border border-border bg-background touch-pan-x scrollbar-thin">
             <table className="w-full border-collapse font-mono text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-border bg-surface/40 text-left">
+                <tr className="border-b border-border bg-surface text-left">
                   <th className="whitespace-nowrap px-2.5 sm:px-4 py-2.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     Done
                   </th>
@@ -854,7 +854,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
             </table>
 
             {/* Pagination Controls & Item Range */}
-            <div className="border-t border-border bg-surface/20 px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs text-muted-foreground/80 font-mono flex flex-wrap items-center justify-between gap-2">
+            <div className="border-t border-border bg-surface px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs text-muted-foreground/80 font-mono flex flex-wrap items-center justify-between gap-2">
               <div>
                 Showing{" "}
                 <span className="font-semibold text-foreground">
@@ -886,7 +886,7 @@ export function TaskwarriorView({ data, writingStats }: { data: TaskSnapshot; wr
                           onClick={() => setCompletedPage(p)}
                           className={`min-w-[24px] rounded border px-1.5 py-0.5 text-center text-[11px] font-medium transition ${
                             p === validPage
-                              ? "border-emerald-500/40 bg-emerald-500/15 font-bold text-emerald-400"
+                              ? "border-garden/50 bg-accent font-semibold text-garden"
                               : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
                           }`}
                         >
