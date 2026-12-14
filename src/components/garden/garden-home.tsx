@@ -4,7 +4,7 @@
  */
 
 import { GardenLink } from "./garden-link";
-import { Sprout, Search, Network, ArrowRight, BookOpen, BookMarked, Link2, Lock } from "lucide-react";
+import { Sprout, Search, Network, ArrowRight, BookOpen, BookMarked } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData, SeriesEntry } from "@/lib/notes";
 import { NoteCard } from "./note-card";
 import { TagCloud } from "./tag-cloud";
@@ -223,73 +223,26 @@ export function GardenHome({ data }: { data: HomeData }) {
           </section>
         )}
 
-        {/* Graph preview + recent */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <section>
-            <h2 className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-heading">
-              <Network className="h-5 w-5 text-garden" />
-              The graph
-            </h2>
-            <div className="overflow-hidden rounded-lg border border-border bg-surface/30">
-              <GraphViewWrapper
-                nodes={graph.nodes}
-                edges={graph.edges}
-                height={360}
-              />
-            </div>
-            <GardenLink
-              href="/?view=graph"
-              className="mt-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-garden"
-            >
-              explore the full graph <ArrowRight className="h-3.5 w-3.5" />
-            </GardenLink>
-          </section>
-
-          <section>
-            <h2 className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-heading">
-              <Link2 className="h-5 w-5 text-garden" />
-              Recently tended
-            </h2>
-            <div className="space-y-2">
-              {recent.map((n) => (
-                <GardenLink
-                  key={n.slug}
-                  href={`/?p=${encodeURIComponent(n.slug)}`}
-                  className="group block rounded-md border border-border bg-surface/30 p-3 transition-colors hover:border-garden/40 hover:bg-surface/60"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-medium text-sm text-foreground group-hover:text-garden flex items-center gap-1.5 min-w-0">
-                      <span className="truncate">{n.title}</span>
-                      {n.visibility === "private" && (
-                        <span title="Private note" className="flex items-center">
-                          <Lock className="h-3 w-3 text-amber-500/80 flex-shrink-0" />
-                        </span>
-                      )}
-                      {n.visibility === "members" && (
-                        <span title="Members only" className="flex items-center">
-                          <Lock className="h-3 w-3 text-emerald-500/80 flex-shrink-0" />
-                        </span>
-                      )}
-                    </span>
-                    {n.publishDate && (
-                      <span className="flex-shrink-0 text-[10px] font-mono text-muted-foreground/60">
-                        {new Date(n.publishDate).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </span>
-                    )}
-                  </div>
-                  {n.description && (
-                    <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                      {n.description}
-                    </p>
-                  )}
-                </GardenLink>
-              ))}
-            </div>
-          </section>
-        </div>
+        {/* Graph preview */}
+        <section className="mb-14">
+          <h2 className="mb-5 flex items-center gap-2 font-serif text-xl font-semibold text-heading">
+            <Network className="h-5 w-5 text-garden" />
+            The graph
+          </h2>
+          <div className="overflow-hidden rounded-lg border border-border bg-surface/30">
+            <GraphViewWrapper
+              nodes={graph.nodes}
+              edges={graph.edges}
+              height={360}
+            />
+          </div>
+          <GardenLink
+            href="/?view=graph"
+            className="mt-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-garden"
+          >
+            explore the full graph <ArrowRight className="h-3.5 w-3.5" />
+          </GardenLink>
+        </section>
 
         {/* Tags */}
         {tags.length > 0 && (
