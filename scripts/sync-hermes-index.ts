@@ -1,7 +1,7 @@
 /**
  * sync-hermes-index.ts — Auto-updates the live file/route/model snapshot in
- * ~/.hermes/skills/garden-codebase-reference/references/file-index.md
- * so Hermes always has an up-to-date map of /home/ridoy/garden without re-scanning.
+ * ~/.hermes/skills/vault-codebase-reference/references/file-index.md
+ * so Hermes always has an up-to-date map of /home/ridoy/vault without re-scanning.
  */
 
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
@@ -15,7 +15,7 @@ const HERMES_SKILL_DIR = join(
   homedir(),
   ".hermes",
   "skills",
-  "garden-codebase-reference"
+  "vault-codebase-reference"
 );
 const OUT_FILE = join(HERMES_SKILL_DIR, "references", "file-index.md");
 

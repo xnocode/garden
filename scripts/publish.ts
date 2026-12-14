@@ -82,7 +82,7 @@ interface ParsedFile {
   aliases: string[];
   date?: Date;
   updatedAt?: Date;
-  visibility: "public" | "members" | "private";
+  visibility: "public" | "private";
   type?: string;
   pdfUrl?: string;
   coverImage?: string;
@@ -216,13 +216,11 @@ async function parsePass(files: string[]): Promise<ParsedFile[]> {
     // Parse Linter updated date (checking updatedAt, last_modified, updated, modified, lastmod)
     const updatedVal = data.updatedAt ?? data.last_modified ?? data.updated ?? data.modified ?? data.lastmod;
 
-    // Parse visibility (public, members, private)
+    // Parse visibility (public, private — members is no longer supported, treated as private/unpublished)
     const rawVis = (data.visibility ?? data.access ?? "").toString().toLowerCase().trim();
-    const visibility: "public" | "members" | "private" =
-      rawVis === "private" || data.private === true
+    const visibility: "public" | "private" =
+      rawVis === "private" || rawVis === "members" || rawVis === "member" || data.private === true
         ? "private"
-        : rawVis === "members" || rawVis === "member"
-        ? "members"
         : "public";
 
     // Parse books array or single pdf/link fields
@@ -391,11 +389,11 @@ async function publish() {
   console.log(`  discovered ${files.length} markdown file(s)`);
 
   const parsed = await parsePass(files);
-  const publishable = parsed;
-  const privateNotes = parsed.filter((p) => p.visibility === "private");
+  const publishable = parsed.filter((p) => p.visibility === "public");
+  const skippedPrivate = parsed.length - publishable.length;
 
   console.log(
-    `  publishing ${publishable.length} note(s) to site (${privateNotes.length} private, admin-gated)\n`
+    `  publishing ${publishable.length} public note(s) (${skippedPrivate} private/non-public skipped)\n`
   );
 
   // Build registry for wikilink resolution
@@ -605,9 +603,8 @@ async function publish() {
       `    ${r.slug.padEnd(38)} ${String(r.wordCount).padStart(5)}w${tagStr}`
     );
   }
-  if (privateNotes.length) {
-    console.log(`\n  private (admin-only, served via DB):`);
-    for (const s of privateNotes) console.log(`    ${s.slug}`);
+  if (skippedPrivate > 0) {
+    console.log(`\n  skipped ${skippedPrivate} private/non-public note(s) (not published)`);
   }
   console.log("");
 }

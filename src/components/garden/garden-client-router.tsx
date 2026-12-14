@@ -11,7 +11,7 @@ import type {
   SeriesEntry,
 } from "@/lib/notes";
 import { NoteView } from "@/components/garden/note-view";
-import { PrivateNoteLoader } from "@/components/garden/private-note-loader";
+import { NoteLoader } from "@/components/garden/note-loader";
 import { GardenHome } from "@/components/garden/garden-home";
 import {
   IndexView,
@@ -118,7 +118,7 @@ export function GardenClientRouter({ data }: Props) {
     content = note ? (
       <NoteView note={note} graph={data.graph} />
     ) : (
-      <PrivateNoteLoader slug={p} graph={data.graph} />
+      <NoteLoader slug={p} graph={data.graph} />
     );
     if (readerMode) showExplorer = false;
     mainWidthClass = readerMode ? "max-w-3xl" : "max-w-[800px]";

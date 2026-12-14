@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     const { id, title, content, tags, visibility } = body;
 
     const tagsJson = Array.isArray(tags) ? JSON.stringify(tags) : typeof tags === "string" ? tags : "[]";
-    const cleanVisibility = ["public", "members", "private"].includes(visibility) ? visibility : "public";
+    const cleanVisibility = ["public", "private"].includes(visibility) ? visibility : "public";
 
     let draft;
     if (id) {

@@ -19,22 +19,12 @@ export async function fetchNoteDetail(slug: string): Promise<NoteDetail | null> 
 
   const promise = (async () => {
     try {
-      // 1. Try pre-built static per-note JSON on CDN (/notes/<slug>.json)
       const staticRes = await fetch(`/notes/${encodeURIComponent(slug)}.json`);
       if (staticRes.ok) {
         const note = (await staticRes.json()) as NoteDetail;
         if (note && note.slug) {
           noteCache.set(slug, note);
           return note;
-        }
-      }
-      // 2. Fallback to API (handles private DB-only notes for admin & uncached notes)
-      const apiRes = await fetch(`/api/notes/${encodeURIComponent(slug)}`);
-      if (apiRes.ok) {
-        const data = await apiRes.json();
-        if (data?.note) {
-          noteCache.set(slug, data.note);
-          return data.note as NoteDetail;
         }
       }
       return null;
@@ -50,10 +40,10 @@ export async function fetchNoteDetail(slug: string): Promise<NoteDetail | null> 
 }
 
 /**
- * Loads a note on demand from /notes/<slug>.json (or /api/notes/<slug> for
- * private notes) with an in-memory cache for instant repeat navigation.
+ * Loads a note on demand from /notes/<slug>.json with an in-memory cache
+ * for instant repeat navigation.
  */
-export function PrivateNoteLoader({
+export function NoteLoader({
   slug,
   graph,
 }: {

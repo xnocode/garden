@@ -65,9 +65,6 @@ export const metadata: Metadata = {
   verification: {
     google: "lqmsnOldQ009_3Y3_afQx7No9_MqhQ5SXXbfDpsJBlI",
   },
-  other: {
-    "google-adsense-account": process.env.NEXT_PUBLIC_ADSENSE_ID || "",
-  },
 };
 
 export default function RootLayout({
@@ -95,16 +92,6 @@ export default function RootLayout({
             __html: `(function(){try{if(/[?&](p|view|tag|q)=[^&]/.test(location.search)){var c=document.documentElement.classList;c.add('garden-boot');setTimeout(function(){c.remove('garden-boot');},800);}}catch(e){}})();`,
           }}
         />
-        {/* Google AdSense */}
-        {process.env.NEXT_PUBLIC_ADSENSE_ID && (
-          <Script
-            id="adsense"
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_ID}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
       </head>
       <body
         className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} antialiased bg-background text-foreground font-sans`}

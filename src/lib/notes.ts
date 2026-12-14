@@ -31,7 +31,7 @@ interface NoteRecord {
   aliases: string[];
   links: WikiLinkTarget[];
   wordCount: number;
-  visibility?: "public" | "members" | "private";
+  visibility?: "public" | "private";
   type?: string;
   pdfUrl?: string;
   coverImage?: string;
@@ -59,7 +59,7 @@ export interface NoteSummary {
   tags: string[];
   aliases: string[];
   wordCount: number;
-  visibility?: "public" | "members" | "private";
+  visibility?: "public" | "private";
   type?: string;
   pdfUrl?: string;
   coverImage?: string;
@@ -130,7 +130,7 @@ export interface ExplorerNode {
   path: string;
   type: "folder" | "file";
   slug?: string;
-  visibility?: "public" | "members" | "private";
+  visibility?: "public" | "private";
   series?: string | null;
   seriesOrder?: number | null;
   children?: ExplorerNode[];

@@ -1,8 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { db } from "@/lib/db";
 import crypto from "node:crypto";
-import { isAllowedEmailDomain } from "@/lib/email-validator";
 
 export function hashPassword(password: string, salt: string): string {
   return crypto.pbkdf2Sync(password, salt, 1000, 64, "sha512").toString("hex");
@@ -59,58 +57,18 @@ export const authOptions: NextAuthOptions = {
           .filter(Boolean);
         const adminPassword = process.env.ADMIN_PASSWORD || "";
 
-        // ── ADMIN SECRET CREDENTIALS LOGIN ─────────────────────────────────
-        // Allows direct login using admin email + admin secret password
-        if (adminEmails.includes(email)) {
-          if (adminPassword && credentials.password === adminPassword) {
-            return {
-              id: "admin",
-              email,
-              name: "Garden Author",
-              image: null,
-              role: "admin",
-            };
-          }
-        }
-
-        // ── REGULAR / REGISTERED USER LOGIN ───────────────────────────────
-        if (!isAllowedEmailDomain(email)) {
-          throw new Error(
-            "Only trusted email providers (Gmail, Outlook, Yahoo, iCloud, Proton) are supported. .edu and disposable emails are blocked."
-          );
-        }
-
-        try {
-          const user = await db.user.findUnique({ where: { email } });
-
-          if (!user || !user.passwordHash) {
-            throw new Error("No account found with this email. Please sign up first.");
-          }
-
-          const isValid = verifyPassword(credentials.password, user.passwordHash);
-          if (!isValid) {
-            throw new Error("Incorrect password.");
-          }
-
-          // Email/password accounts must verify their email before signing in.
-          if (!user.emailVerified) {
-            throw new Error(
-              "UNVERIFIED_EMAIL: Please verify your email before signing in. Check your inbox for the 6-digit code."
-            );
-          }
-
-          const isAdmin = user.role === "admin" || adminEmails.includes(email);
-
+        // ── ADMIN CREDENTIALS LOGIN ────────────────────────────────────────
+        if (adminEmails.includes(email) && adminPassword && credentials.password === adminPassword) {
           return {
-            id: user.id,
-            name: user.name || email.split("@")[0],
-            email: user.email,
-            image: user.image,
-            role: isAdmin ? "admin" : (user.role || "member"),
+            id: "admin",
+            email,
+            name: "Garden Author",
+            image: null,
+            role: "admin",
           };
-        } catch (err: any) {
-          throw new Error(err.message || "Failed to authenticate.");
         }
+
+        throw new Error("Invalid admin email or password.");
       },
     }),
   ],

@@ -13,6 +13,6 @@
 
 ## Hermes Knowledge Sync (Auto-Update Rule)
 
-- Full codebase analysis is saved in `~/.hermes/skills/garden-codebase-reference/` (`SKILL.md` + `references/`).
-- Whenever you add/modify features, API routes, components, or architecture in this repo, update the relevant section in `~/.hermes/skills/garden-codebase-reference/references/` so Hermes stays accurate without re-analyzing the codebase.
-- `scripts/sync-hermes-index.ts` (`bun run hermes:sync`) automatically refreshes `~/.hermes/skills/garden-codebase-reference/references/file-index.md` during `bun run publish` and `bun run deploy`.
+- Full codebase analysis is saved in `~/.hermes/skills/vault-codebase-reference/` (`SKILL.md` + `references/`).
+- Whenever you add/modify features, API routes, components, or architecture in this repo, update the relevant section in `~/.hermes/skills/vault-codebase-reference/references/` so Hermes stays accurate without re-analyzing the codebase.
+- `scripts/sync-hermes-index.ts` (`bun run hermes:sync`) automatically refreshes `~/.hermes/skills/vault-codebase-reference/references/file-index.md` during `bun run publish` and `bun run deploy`.

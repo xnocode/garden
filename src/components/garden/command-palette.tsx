@@ -3,7 +3,7 @@
 import { navigate } from "./garden-link";
 
 import { useEffect, useRef, useState, useCallback, useMemo, useSyncExternalStore, useDeferredValue } from "react";
-import { Search, FileText, Hash, CornerDownLeft, X, Zap, Lock } from "lucide-react";
+import { Search, FileText, Hash, CornerDownLeft, X, Zap } from "lucide-react";
 import { useUIStore } from "@/lib/ui-store";
 import FlexSearch from "flexsearch";
 
@@ -373,16 +373,6 @@ export function CommandPalette() {
                   >
                     {r.title}
                   </span>
-                  {r.visibility === "private" && (
-                    <span title="Private note" className="flex items-center">
-                      <Lock className="h-3 w-3 text-amber-500/80 flex-shrink-0" />
-                    </span>
-                  )}
-                  {r.visibility === "members" && (
-                    <span title="Members only" className="flex items-center">
-                      <Lock className="h-3 w-3 text-emerald-500/80 flex-shrink-0" />
-                    </span>
-                  )}
                   {r.path && (
                     <span className="ml-auto text-[10px] font-mono text-muted-foreground/50 truncate">
                       {r.path}

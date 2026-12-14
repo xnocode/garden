@@ -57,7 +57,7 @@ export function AdminQuickPost({ isOpen, onClose }: AdminQuickPostProps) {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [tagsInput, setTagsInput] = useState("");
-  const [visibility, setVisibility] = useState<"public" | "members" | "private">("public");
+  const [visibility, setVisibility] = useState<"public" | "private">("public");
 
   // Deferred content for live preview so typing has 0ms latency
   const deferredTitle = useDeferredValue(title);
@@ -546,27 +546,13 @@ export function AdminQuickPost({ isOpen, onClose }: AdminQuickPostProps) {
 
                     <button
                       type="button"
-                      onClick={() => setVisibility("members")}
-                      className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
-                        visibility === "members"
-                          ? "bg-garden text-garden-foreground shadow-sm"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                      title="Members — requires free sign in"
-                    >
-                      <Users className="h-3 w-3" />
-                      <span>Members</span>
-                    </button>
-
-                    <button
-                      type="button"
                       onClick={() => setVisibility("private")}
                       className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                         visibility === "private"
                           ? "bg-garden text-garden-foreground shadow-sm"
                           : "text-muted-foreground hover:text-foreground"
                       }`}
-                      title="Private — only you can view when logged in"
+                      title="Private — not published to website"
                     >
                       <Lock className="h-3 w-3" />
                       <span>Private</span>

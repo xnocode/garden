@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { GardenLink, navigate } from "./garden-link";
 import {
   Network,
@@ -14,7 +13,6 @@ import {
   Code2,
   BookMarked,
   BookOpen,
-  Lock,
   ChevronLeft,
   ChevronRight,
   X,
@@ -42,64 +40,11 @@ function getPageNumbers(current: number, total: number): Array<number | "…"> {
 // ----------------------------------------------------------------------------
 export function IndexView({ notes }: { notes: NoteSummary[] }) {
   const sp = useSearchParams();
-  const { data: session } = useSession();
-  const isAdmin = (session?.user as any)?.role === "admin";
-  const [privateNotes, setPrivateNotes] = useState<NoteSummary[]>([]);
   const [filterQuery, setFilterQuery] = useState("");
 
-  useEffect(() => {
-    if (!isAdmin) {
-      setPrivateNotes([]);
-      return;
-    }
-    let active = true;
-    fetch("/api/admin/private-notes", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !Array.isArray(data?.notes)) return;
-        const mapped: NoteSummary[] = data.notes.map((n: any) => {
-          let tags: string[] = [];
-          try {
-            tags = typeof n.tags === "string" ? JSON.parse(n.tags) : Array.isArray(n.tags) ? n.tags : [];
-          } catch {
-            tags = [];
-          }
-          return {
-            slug: n.slug,
-            title: n.title,
-            description: n.description ?? null,
-            author: null,
-            tags,
-            aliases: [],
-            wordCount: n.wordCount ?? 0,
-            visibility: "private",
-            publishDate: n.publishDate ?? null,
-            createdAt: n.updatedAt ?? new Date().toISOString(),
-            updatedAt: n.updatedAt ?? new Date().toISOString(),
-            path: n.path ?? `${n.slug}.md`,
-            folder: n.folder ?? null,
-          };
-        });
-        setPrivateNotes(mapped);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [isAdmin]);
-
   const allNotes = useMemo(() => {
-    const map = new Map<string, NoteSummary>();
-    for (const n of notes) map.set(n.slug, n);
-    if (isAdmin) {
-      for (const n of privateNotes) {
-        if (!map.has(n.slug)) map.set(n.slug, n);
-      }
-    }
-    return Array.from(map.values()).sort((a, b) =>
-      a.title.localeCompare(b.title)
-    );
-  }, [notes, isAdmin, privateNotes]);
+    return [...notes].sort((a, b) => a.title.localeCompare(b.title));
+  }, [notes]);
 
   const filtered = useMemo(() => {
     const q = filterQuery.trim().toLowerCase();
@@ -209,18 +154,6 @@ export function IndexView({ notes }: { notes: NoteSummary[] }) {
                   </span>
                 </span>
                 <div className="flex flex-shrink-0 items-center gap-2">
-                  {n.visibility === "private" && (
-                    <span className="inline-flex items-center gap-1 rounded border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-500">
-                      <Lock className="h-2.5 w-2.5" />
-                      Private
-                    </span>
-                  )}
-                  {n.visibility === "members" && (
-                    <span className="inline-flex items-center gap-1 rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-500">
-                      <Lock className="h-2.5 w-2.5" />
-                      Members
-                    </span>
-                  )}
                   {n.tags.slice(0, 2).map((t) => (
                     <span
                       key={t}

@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     const cleanTitle = title.trim();
     const cleanContent = content || "";
     const cleanTags = Array.isArray(tags) ? tags : typeof tags === "string" ? tags.split(",").map((t: string) => t.trim().replace(/^#/, "")).filter(Boolean) : [];
-    const cleanVisibility = ["public", "members", "private"].includes(visibility) ? visibility : "public";
+    const cleanVisibility = ["public", "private"].includes(visibility) ? visibility : "public";
 
     // Generate unique slug
     let slug = slugify(cleanTitle);

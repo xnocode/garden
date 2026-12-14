@@ -18,9 +18,7 @@ import {
   CornerDownRight,
   User,
   RotateCcw,
-  Lock,
 } from "lucide-react";
-import { AdBanner } from "../../ads/AdBanner";
 import type { NoteDetail, GraphData } from "@/lib/notes";
 import { TableOfContents, extractToc } from "./table-of-contents";
 import { LocalGraph } from "./local-graph";
@@ -28,11 +26,9 @@ import { Backlinks } from "./backlinks";
 import { RelatedNotes } from "./related-notes";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
-import { useSession } from "next-auth/react";
-import { NoteGatekeeper } from "./note-gatekeeper";
 import { CommentsSection } from "./comments-section";
 import { BooksGallery } from "./books-gallery";
-import { fetchNoteDetail } from "./private-note-loader";
+import { fetchNoteDetail } from "./note-loader";
 import { useUIStore } from "@/lib/ui-store";
 
 
@@ -97,7 +93,6 @@ function loadMermaidFromCDN(): Promise<any> {
 }
 
 export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData }) {
-  const { data: session, status: sessionStatus } = useSession();
   const readerMode = useUIStore((s) => s.readerMode);
   const [copied, setCopied] = useState<string | null>(null);
   const [preview, setPreview] = useState<{
@@ -109,20 +104,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
   const hoverSlug = useRef<string | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [loadingRandom, setLoadingRandom] = useState(false);
-
-  const userRole = (session?.user as any)?.role || "guest";
-  const isAdmin = userRole === "admin";
-  const isMember = userRole === "member" || isAdmin;
-
-  const noteVisibility = (note.visibility || "public") as "public" | "members" | "private";
-  // While the session is loading, never lock — avoid false gatekeeper flash.
-  // Once status is 'authenticated' or 'unauthenticated', evaluate access correctly.
-  const isLocked =
-    sessionStatus !== "loading" &&
-    (
-      (noteVisibility === "members" && !isMember) ||
-      (noteVisibility === "private" && !isAdmin)
-    );
 
   const html = stripLeadingH1(note.html, note.title);
   const tocItems = useMemo(() => extractToc(note.html), [note.html]);
@@ -618,7 +599,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       root.removeEventListener("mouseover", onMouseOver);
       root.removeEventListener("mouseout", onMouseOut);
     };
-  }, [html, isLocked]);
+  }, [html]);
 
   const readingTime = Math.max(1, Math.round(note.wordCount / 220));
   const dateStr = note.publishDate
@@ -647,32 +628,10 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
         <h1 className="font-serif text-3xl sm:text-[2.25rem] font-bold tracking-tight text-heading leading-tight">
           {note.title}
         </h1>
-        {(noteVisibility === "private" || noteVisibility === "members") && (
-          <div className="mt-2.5 flex items-center gap-2">
-            {noteVisibility === "private" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-medium text-amber-500 border border-amber-500/20">
-                <Lock className="h-3 w-3" />
-                Private Note (Author Only)
-              </span>
-            )}
-            {noteVisibility === "members" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-500 border border-emerald-500/20">
-                <Lock className="h-3 w-3" />
-                Members Only
-              </span>
-            )}
-          </div>
-        )}
       </header>
 
       {/* Content */}
-      {isLocked ? (
-        <NoteGatekeeper
-          visibility={noteVisibility as "members" | "private"}
-          noteTitle={note.title}
-        />
-      ) : (
-        <>
+      <>
           {note.books && note.books.length > 0 && (
             <div className="mb-10 not-prose">
               <BooksGallery books={note.books} />
@@ -687,10 +646,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
               dangerouslySetInnerHTML={{ __html: html }}
             />
             <CodeBlockRunner key={note.slug} />
-            {/* In-article ad: fluid format Google renders natively inside content */}
-            <div className="mt-8">
-              <AdBanner slotId="2493782452" format="in-article" />
-            </div>
           </div>
 
           {/* Prev / Next */}
@@ -747,17 +702,11 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             </div>
           )}
 
-          {/* Auto-format ad between backlinks and comments */}
-          <div className="mt-8">
-            <AdBanner slotId="5327787791" format="auto" />
-          </div>
-
           {/* Native In-House Discussion / Comments Section */}
           <div className="mt-8">
             <CommentsSection noteSlug={note.slug} />
           </div>
-        </>
-      )}
+      </>
 
       {/* Stats footer */}
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 bg-surface/20 px-4 py-3 text-xs text-muted-foreground">
