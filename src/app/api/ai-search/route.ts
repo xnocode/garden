@@ -79,7 +79,7 @@ export async function POST(req: Request) {
 
     const contextBlocks = topMatching.map(
       (item) =>
-        `Note Title: "${item.summary.title}"\nSlug/URL: https://gardenx.qzz.io/?p=${item.summary.slug}\nTags: ${item.summary.tags.join(", ")}\nContent Excerpt:\n${item.content.slice(0, 1800)}`
+        `Note Title: "${item.summary.title}"\nSlug/URL: https://xnocode.vercel.app/?p=${item.summary.slug}\nTags: ${item.summary.tags.join(", ")}\nContent Excerpt:\n${item.content.slice(0, 1800)}`
     );
 
     const contextText = contextBlocks.join("\n\n---\n\n");

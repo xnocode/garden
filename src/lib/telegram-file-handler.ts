@@ -3,7 +3,7 @@ import path from "node:path";
 import notesJson from "@/data/notes.json";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
-const DEFAULT_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || "https://gardenx.qzz.io";
+const DEFAULT_DOMAIN = process.env.NEXT_PUBLIC_SITE_URL || "https://xnocode.vercel.app";
 
 export interface NoteItem {
   title: string;

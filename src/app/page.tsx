@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   description:
     "A personal digital garden. Notes, essays, and ideas grown in Obsidian and published with a single command.",
   alternates: {
-    canonical: "https://gardenx.qzz.io",
+    canonical: "https://xnocode.vercel.app",
   },
   openGraph: {
     title: "Garden — a digital garden",
     description: "Notes grown in Obsidian, published with a single command.",
-    url: "https://gardenx.qzz.io",
+    url: "https://xnocode.vercel.app",
     siteName: "Garden",
     type: "website",
   },

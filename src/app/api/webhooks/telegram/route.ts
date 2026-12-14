@@ -472,7 +472,7 @@ export async function POST(req: Request) {
             const pdfNote = await processPdfToNote(buffer, fileName);
             const noteFileName = `${pdfNote.slug}.md`;
             const result = await saveTelegramNote(noteFileName, pdfNote.markdownContent, false);
-            const rawLiveUrl = `https://gardenx.qzz.io/?p=${encodeURIComponent(pdfNote.slug)}`;
+            const rawLiveUrl = `https://xnocode.vercel.app/?p=${encodeURIComponent(pdfNote.slug)}`;
             const safeLiveUrl = escapeHtml(rawLiveUrl);
             if (result.githubStatus?.includes("Committed to GitHub")) {
               const tagStr = pdfNote.tags.map((t) => `#${escapeHtml(t)}`).join(" ");
@@ -553,7 +553,7 @@ export async function POST(req: Request) {
           // 3. Save + commit to GitHub (overwrites existing file if update)
           const result = await saveTelegramNote(fileName, fileContent, skipCi);
           const slug = result.fileName.replace(/\.md$/, "").replace(/\.markdown$/, "");
-          const rawLiveUrl = `https://gardenx.qzz.io/?p=${encodeURIComponent(slug)}`;
+          const rawLiveUrl = `https://xnocode.vercel.app/?p=${encodeURIComponent(slug)}`;
           const safeLiveUrl = escapeHtml(rawLiveUrl);
           const pushed = result.githubStatus?.includes("Committed to GitHub") || false;
 
@@ -707,7 +707,7 @@ export async function POST(req: Request) {
           const fileName = `${voiceNote.slug}.md`;
 
           const result = await saveTelegramNote(fileName, voiceNote.markdownContent, false);
-          const rawLiveUrl = `https://gardenx.qzz.io/?p=${encodeURIComponent(voiceNote.slug)}`;
+          const rawLiveUrl = `https://xnocode.vercel.app/?p=${encodeURIComponent(voiceNote.slug)}`;
           const safeLiveUrl = escapeHtml(rawLiveUrl);
 
           if (result.githubStatus?.includes("Committed to GitHub")) {
@@ -808,7 +808,7 @@ export async function POST(req: Request) {
           const fileName = `${dumpNote.slug}.md`;
 
           const result = await saveTelegramNote(fileName, dumpNote.markdownContent, false);
-          const rawLiveUrl = `https://gardenx.qzz.io/?p=${encodeURIComponent(dumpNote.slug)}`;
+          const rawLiveUrl = `https://xnocode.vercel.app/?p=${encodeURIComponent(dumpNote.slug)}`;
           const safeLiveUrl = escapeHtml(rawLiveUrl);
 
           if (result.githubStatus?.includes("Committed to GitHub")) {
@@ -1022,8 +1022,8 @@ export async function POST(req: Request) {
 
     if (rawText.includes("Visit Website") || rawText.includes("🌐")) {
       await sendMsg(token, chatId,
-        `🌐 <a href="https://gardenx.qzz.io">https://gardenx.qzz.io</a>`,
-        { inline_keyboard: [[{ text: "🌐 Open Website", url: "https://gardenx.qzz.io" }]] }
+        `🌐 <a href="https://xnocode.vercel.app">https://xnocode.vercel.app</a>`,
+        { inline_keyboard: [[{ text: "🌐 Open Website", url: "https://xnocode.vercel.app" }]] }
       );
       return NextResponse.json({ ok: true });
     }
@@ -1287,7 +1287,7 @@ export async function POST(req: Request) {
       after(async () => {
         try {
           const result = await saveTelegramNote(fileName, fullContent, false);
-          const rawLiveUrl = `https://gardenx.qzz.io/?p=${encodeURIComponent(slug)}`;
+          const rawLiveUrl = `https://xnocode.vercel.app/?p=${encodeURIComponent(slug)}`;
           const safeLiveUrl = escapeHtml(rawLiveUrl);
           if (result.githubStatus?.includes("Committed to GitHub")) {
             await sendMsg(

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import notesData from "@/data/notes.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://gardenx.qzz.io";
+  const baseUrl = "https://xnocode.vercel.app";
 
   // Standard static routes — the site is an SPA, so views use ?view= URLs
   const staticRoutes: MetadataRoute.Sitemap = [

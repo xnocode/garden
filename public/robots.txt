@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://gardenx.qzz.io/sitemap.xml
+Sitemap: https://xnocode.vercel.app/sitemap.xml

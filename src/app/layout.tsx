@@ -28,7 +28,7 @@ const monoFont = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gardenx.qzz.io"),
+  metadataBase: new URL("https://xnocode.vercel.app"),
   title: "Garden — a digital garden",
   description:
     "A personal digital garden. Notes, essays, and ideas grown in Obsidian and published with a single command.",
