@@ -1,15 +1,15 @@
 "use client";
 
 import { navigate } from "./garden-link";
-
-import { useState } from "react";
-import { Sparkles, Search, X, Loader2, ArrowRight, BookOpen, Copy, Check, RotateCcw, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Sparkles, X, Loader2, ArrowRight, BookOpen, Copy, Check, RotateCcw } from "lucide-react";
 
 const SUGGESTED_PROMPTS = [
-  "What python notes are available?",
-  "What is Zettelkasten method?",
-  "Summarize Digital Garden concept",
-  "How does posting work in this garden?",
+  "What Python notes are available?",
+  "What is the Zettelkasten method?",
+  "Summarize the Digital Garden concept",
+  "How does posting work in Vault?",
 ];
 
 function renderFormattedMarkdown(text: string, onNavigate: (urlOrSlug: string) => void) {
@@ -33,10 +33,9 @@ function renderFormattedMarkdown(text: string, onNavigate: (urlOrSlug: string) =
         key={match.index}
         type="button"
         onClick={() => onNavigate(target)}
-        className="inline-flex items-center gap-0.5 text-garden underline underline-offset-4 font-semibold hover:text-garden/80 transition-colors cursor-pointer text-left"
+        className="inline font-medium text-garden underline underline-offset-4 hover:text-garden/80 transition-colors cursor-pointer text-left"
       >
-        <span>{label}</span>
-        <ExternalLink className="h-3 w-3 inline" />
+        {label}
       </button>
     );
 
@@ -51,6 +50,7 @@ function renderFormattedMarkdown(text: string, onNavigate: (urlOrSlug: string) =
 }
 
 export function AISearchModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [answer, setAnswer] = useState<string | null>(null);
@@ -58,7 +58,20 @@ export function AISearchModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
+  if (!mounted || !isOpen) return null;
 
   function handleNavigate(urlOrSlug: string) {
     onClose();
@@ -84,7 +97,7 @@ export function AISearchModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Failed to search garden AI.");
+        throw new Error(data.error || "Failed to search notes.");
       }
 
       setAnswer(data.answer);
@@ -110,144 +123,138 @@ export function AISearchModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
     setSources([]);
   }
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-md animate-in fade-in duration-200">
-      {/* Outer Glow Wrapper */}
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-garden/30 bg-surface shadow-2xl shadow-garden/10 ring-1 ring-garden/20">
-        {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-border/80 bg-surface/80 backdrop-blur-md px-6 py-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-garden/15 text-garden ring-1 ring-garden/30 animate-pulse">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <div>
-              <h2 className="font-serif text-base font-semibold tracking-tight text-heading">Garden AI Assistant</h2>
-              <p className="text-[11px] font-mono text-muted-foreground">Powered by Gemini 2.0 &amp; Groq Llama-3.3</p>
-            </div>
-          </div>
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[200] flex items-start justify-center bg-background/75 px-4 pt-[12vh] backdrop-blur-sm animate-in fade-in duration-150"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="w-full max-w-xl overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
+        {/* Search Input Header */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSearch(query);
+          }}
+          className="flex items-center gap-2.5 border-b border-border px-4 py-3"
+        >
+          <Sparkles className="h-4 w-4 shrink-0 text-garden" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Ask a question across all published notes…"
+            className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none"
+            autoFocus
+          />
           <button
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-muted-foreground hover:bg-surface-2 hover:text-foreground transition-colors"
+            type="submit"
+            disabled={loading || !query.trim()}
+            className="inline-flex h-7 items-center gap-1 rounded-md bg-garden px-2.5 text-xs font-medium text-garden-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
           >
-            <X className="h-5 w-5" />
+            {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowRight className="h-3.5 w-3.5" />}
+            <span>Ask</span>
           </button>
-        </div>
-
-        {/* Form & Input Section */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSearch(query);
-            }}
-            className="relative flex items-center"
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-md p-1 text-muted-foreground hover:bg-surface hover:text-foreground transition-colors"
           >
-            <Search className="absolute left-4 h-5 w-5 text-muted-foreground" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ask anything about the notes in this garden..."
-              className="w-full rounded-xl border border-border/80 bg-background/90 py-3.5 pl-11 pr-24 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-garden focus:outline-none focus:ring-1 focus:ring-garden transition-all"
-              autoFocus
-            />
-            <button
-              type="submit"
-              disabled={loading || !query.trim()}
-              className="absolute right-2.5 inline-flex items-center gap-1.5 rounded-lg bg-garden px-3.5 py-1.5 text-xs font-semibold text-background transition-all hover:bg-garden/90 disabled:opacity-50"
-            >
-              {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowRight className="h-3.5 w-3.5" />}
-              <span>Ask</span>
-            </button>
-          </form>
+            <X className="h-4 w-4" />
+          </button>
+        </form>
 
-          {/* Suggested Prompts Pills */}
-          {!answer && !loading && (
-            <div className="mt-5 animate-in fade-in duration-300">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground/60">
-                Suggested Questions:
-              </span>
-              <div className="mt-2.5 flex flex-wrap gap-2">
+        {/* Body */}
+        <div className="max-h-[65vh] overflow-y-auto p-4 sm:p-5">
+          {/* Suggested Prompts */}
+          {!answer && !loading && !error && (
+            <div>
+              <p className="mb-2.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
+                Suggested
+              </p>
+              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {SUGGESTED_PROMPTS.map((prompt) => (
                   <button
                     key={prompt}
+                    type="button"
                     onClick={() => {
                       setQuery(prompt);
                       handleSearch(prompt);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-2/40 px-3.5 py-1 text-xs text-muted-foreground transition-all hover:border-garden/50 hover:bg-garden/5 hover:text-foreground"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-surface/40 px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-garden/40 hover:bg-surface hover:text-foreground"
                   >
-                    <Sparkles className="h-3 w-3 text-garden" />
-                    {prompt}
+                    <span className="line-clamp-1">{prompt}</span>
+                    <ArrowRight className="h-3 w-3 shrink-0 opacity-50" />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Loading Animation */}
+          {/* Loading State */}
           {loading && (
-            <div className="mt-8 flex flex-col items-center justify-center py-10 text-center animate-in fade-in duration-200">
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-garden/15 text-garden ring-1 ring-garden/30">
-                <Sparkles className="h-6 w-6 animate-spin" />
-              </div>
-              <p className="mt-4 font-serif text-sm font-medium text-heading">Searching published notes &amp; synthesizing answer...</p>
-              <p className="mt-1 font-mono text-[11px] text-muted-foreground/60">Reading content across garden vault</p>
+            <div className="flex items-center justify-center gap-2.5 py-10 text-sm text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin text-garden" />
+              <span>Searching notes and writing an answer…</span>
             </div>
           )}
 
-          {/* Error Message */}
+          {/* Error */}
           {error && (
-            <div className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-400">
-              ⚠️ {error}
+            <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs text-destructive">
+              {error}
             </div>
           )}
 
-          {/* AI Response Output */}
+          {/* Answer */}
           {answer && (
-            <div className="mt-6 space-y-4 animate-in fade-in duration-300">
-              <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
-                <span className="flex items-center gap-1.5 text-xs font-mono font-semibold text-garden">
-                  <Sparkles className="h-3.5 w-3.5" /> AI Response
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-garden">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Answer
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
+                    type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1 rounded-md border border-border bg-surface/50 px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center gap-1 rounded-md border border-border bg-surface/60 px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    <span>New Question</span>
+                    <span>Clear</span>
                   </button>
                   <button
+                    type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 rounded-md border border-border bg-surface/50 px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                    className="inline-flex items-center gap-1 rounded-md border border-border bg-surface/60 px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    {copied ? <Check className="h-3 w-3 text-green-400" /> : <Copy className="h-3 w-3" />}
+                    {copied ? <Check className="h-3 w-3 text-garden" /> : <Copy className="h-3 w-3" />}
                     <span>{copied ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
               </div>
 
-              <div className="prose prose-invert prose-sm max-w-none font-sans leading-relaxed text-foreground/90 whitespace-pre-line">
+              <div className="text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
                 {renderFormattedMarkdown(answer, handleNavigate)}
               </div>
 
-              {/* Source Note Badges */}
               {sources.length > 0 && (
-                <div className="mt-6 border-t border-border/60 pt-4">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground/60">
-                    Click to Open Full Source Notes:
-                  </span>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
+                <div className="border-t border-border/70 pt-3">
+                  <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">
+                    Sources
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
                     {sources.map((s) => (
                       <button
                         key={s.slug}
+                        type="button"
                         onClick={() => handleNavigate(s.slug)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-garden/30 bg-garden/10 px-3 py-1.5 text-xs font-medium text-garden hover:bg-garden/20 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface/60 px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-garden/50 hover:text-garden"
                       >
-                        <BookOpen className="h-3.5 w-3.5" />
+                        <BookOpen className="h-3 w-3 text-garden" />
                         <span>{s.title}</span>
-                        <ExternalLink className="h-3 w-3 ml-0.5" />
                       </button>
                     ))}
                   </div>
@@ -257,6 +264,7 @@ export function AISearchModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

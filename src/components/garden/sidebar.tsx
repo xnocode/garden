@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Search, Sparkles, BookOpen } from "lucide-react";
+import { Search, Sparkles, ArrowRight } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
 import { GardenLink } from "./garden-link";
@@ -32,7 +32,7 @@ export function Sidebar({
 }) {
   const sp = useSearchParams();
   const currentSlug = sp.get("p");
-  const { setSearchOpen, readerMode, toggleReaderMode } = useUIStore();
+  const { setSearchOpen } = useUIStore();
   const [aiModalOpen, setAiModalOpen] = useState(false);
 
   useRecordVisit(currentSlug, currentSlug);
@@ -93,30 +93,18 @@ export function Sidebar({
               </GardenLink>
             ))}
           </div>
-          <div className="flex items-center justify-between pt-1">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setAiModalOpen(true)}
-                title="Ask AI"
-                className="inline-flex h-7 items-center gap-1 rounded border border-border bg-surface px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/50 hover:text-garden"
-              >
-                <Sparkles className="h-3 w-3 text-garden" />
-                <span>Ask AI</span>
-              </button>
-              <button
-                type="button"
-                onClick={toggleReaderMode}
-                title={readerMode ? "Exit reader mode" : "Reader mode"}
-                className={`inline-flex h-7 w-7 items-center justify-center rounded border transition-colors ${
-                  readerMode
-                    ? "border-garden/50 bg-accent text-garden"
-                    : "border-border bg-surface text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <BookOpen className="h-3 w-3" />
-              </button>
-            </div>
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setAiModalOpen(true)}
+              className="group flex w-full items-center justify-between rounded-md border border-border bg-surface/60 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-garden/40 hover:bg-surface hover:text-foreground"
+            >
+              <span className="flex items-center gap-2">
+                <Sparkles className="h-3.5 w-3.5 text-garden" />
+                <span className="font-medium">Ask AI</span>
+              </span>
+              <ArrowRight className="h-3 w-3 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:text-garden group-hover:opacity-100" />
+            </button>
           </div>
         </div>
       </div>
