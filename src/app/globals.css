@@ -66,33 +66,33 @@
 .dark {
   --radius: 0.5rem;
 
-  /* Surfaces — Obsidian Publish dark (#151515 / #1e1e1e / #222222) */
-  --background: #151515;
-  --surface: #1e1e1e;
-  --surface-2: #242424;
+  /* Surfaces — Obsidian Publish dark (#1e1e1e main, #161616 sidebar) */
+  --background: #1e1e1e;
+  --surface: #242424;
+  --surface-2: #2a2a2a;
   --foreground: #dadada;
   --heading: #ffffff;
 
-  --card: #1c1c1c;
+  --card: #222222;
   --card-foreground: #dadada;
-  --popover: #212121;
+  --popover: #242424;
   --popover-foreground: #dadada;
 
   /* Obsidian signature purple accent (--accent-h: 258, s: 88%, l: 66%) */
   --primary: #a882ff;
-  --primary-foreground: #151515;
-  --secondary: #262626;
+  --primary-foreground: #1e1e1e;
+  --secondary: #2a2a2a;
   --secondary-foreground: #dadada;
-  --muted: #222222;
+  --muted: #262626;
   --muted-foreground: #999999;
   --accent: rgba(168, 130, 255, 0.14);
   --accent-foreground: #c4adff;
   --garden: #a882ff;
-  --garden-foreground: #151515;
+  --garden-foreground: #1e1e1e;
   --garden-hover: #bca2ff;
 
   --destructive: #fb464c;
-  --border: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.12);
   --ring: rgba(168, 130, 255, 0.45);
   --highlight: rgba(168, 130, 255, 0.18);
@@ -103,13 +103,13 @@
   --chart-4: #fa99cd;
   --chart-5: #44cf6e;
 
-  --sidebar: #1c1c1c;
+  --sidebar: #161616;
   --sidebar-foreground: #dadada;
   --sidebar-primary: #a882ff;
-  --sidebar-primary-foreground: #151515;
-  --sidebar-accent: #262626;
+  --sidebar-primary-foreground: #161616;
+  --sidebar-accent: #242424;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-border: rgba(255, 255, 255, 0.07);
   --sidebar-ring: rgba(168, 130, 255, 0.45);
 
   /* Soft elevation shadows matching Obsidian Publish */

@@ -23,7 +23,7 @@ const QUICK_LINKS = [
 
 /**
  * Obsidian Publish-style full-height left sidebar:
- * Logo -> Theme toggle + utilities -> Search bar -> File Explorer -> Quick nav.
+ * Logo -> Pill theme toggle -> Search bar -> File Explorer -> Footer utilities.
  */
 export function Sidebar({
   tree,
@@ -59,41 +59,17 @@ export function Sidebar({
           </GardenLink>
         </div>
 
-        {/* Theme toggle + Ask AI + Reader + Account */}
-        <div className="flex items-center justify-between px-4 pb-3">
-          <div className="flex items-center gap-1.5">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setAiModalOpen(true)}
-              title="Ask AI"
-              className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-surface px-2 text-xs font-medium text-muted-foreground transition-colors hover:border-garden/50 hover:text-garden"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-garden" />
-              <span>AI</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleReaderMode}
-              title={readerMode ? "Exit reader mode" : "Reader mode"}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
-                readerMode
-                  ? "border-garden/50 bg-accent text-garden"
-                  : "border-border bg-surface text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-            </button>
-          </div>
-          <UserMenu />
+        {/* Pill Theme Toggle (exact docs.obsidian.md placement) */}
+        <div className="px-4 pb-3">
+          <ThemeToggle />
         </div>
 
         {/* Obsidian-style search bar */}
-        <div className="px-4 pb-3">
+        <div className="px-4 pb-2">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="flex h-8 w-full items-center gap-2 rounded-md border border-border bg-surface-2/80 px-2.5 text-[13px] text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground"
+            className="flex h-8 w-full items-center gap-2 rounded-md bg-surface-2 px-2.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
           >
             <Search className="h-3.5 w-3.5 flex-shrink-0 opacity-70" />
             <span className="truncate">Search page or heading...</span>
@@ -105,17 +81,45 @@ export function Sidebar({
           <Explorer tree={tree} />
         </div>
 
-        {/* Compact quick links */}
-        <div className="border-t border-sidebar-border px-4 py-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
-          {QUICK_LINKS.map((item) => (
-            <GardenLink
-              key={item.href}
-              href={item.href}
-              className="hover:text-garden transition-colors"
-            >
-              {item.label}
-            </GardenLink>
-          ))}
+        {/* Bottom quick links & utilities */}
+        <div className="border-t border-sidebar-border px-4 py-2.5 space-y-2">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
+            {QUICK_LINKS.map((item) => (
+              <GardenLink
+                key={item.href}
+                href={item.href}
+                className="hover:text-garden transition-colors"
+              >
+                {item.label}
+              </GardenLink>
+            ))}
+          </div>
+          <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setAiModalOpen(true)}
+                title="Ask AI"
+                className="inline-flex h-7 items-center gap-1 rounded border border-border bg-surface px-2 text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/50 hover:text-garden"
+              >
+                <Sparkles className="h-3 w-3 text-garden" />
+                <span>Ask AI</span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleReaderMode}
+                title={readerMode ? "Exit reader mode" : "Reader mode"}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded border transition-colors ${
+                  readerMode
+                    ? "border-garden/50 bg-accent text-garden"
+                    : "border-border bg-surface text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <BookOpen className="h-3 w-3" />
+              </button>
+            </div>
+            <UserMenu />
+          </div>
         </div>
       </div>
 
