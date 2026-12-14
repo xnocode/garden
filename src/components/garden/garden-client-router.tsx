@@ -15,7 +15,6 @@ import { NoteLoader } from "@/components/garden/note-loader";
 import { GardenHome } from "@/components/garden/garden-home";
 import {
   IndexView,
-  TagsView,
   TagView,
   SearchView,
   ColophonView,
@@ -127,9 +126,6 @@ export function GardenClientRouter({ data }: Props) {
   } else if (view === "index") {
     content = <IndexView notes={data.notes} />;
     mainWidthClass = "max-w-5xl";
-  } else if (view === "tags") {
-    content = <TagsView tags={data.tags} />;
-    mainWidthClass = "max-w-4xl";
   } else if (view === "colophon") {
     content = <ColophonView noteCount={data.stats.totalNotes} stats={data.stats} />;
     mainWidthClass = "max-w-3xl";

@@ -225,71 +225,6 @@ export function IndexView({ notes }: { notes: NoteSummary[] }) {
 }
 
 // ----------------------------------------------------------------------------
-// Tags view — all tags
-// ----------------------------------------------------------------------------
-export function TagsView({ tags }: { tags: TagInfo[] }) {
-  const max = tags.length > 0 ? Math.max(...tags.map((t) => t.count)) : 1;
-  return (
-    <div className="garden-fade-in mx-auto max-w-3xl">
-      <header className="mb-8 border-b border-border pb-6">
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-          <Hash className="h-7 w-7 text-garden" />
-          Tags
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          {tags.length} tags across the garden. Click any to see related notes.
-        </p>
-      </header>
-      {/* Uniform tag cloud — all tags same size, count shown as a badge */}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface/30 p-6">
-        {tags.map((t) => (
-          <GardenLink
-            key={t.tag}
-            href={`/?tag=${encodeURIComponent(t.tag)}`}
-            className="group inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-mono text-sm transition-all hover:border-garden/50 hover:bg-garden/10"
-            title={`${t.count} ${t.count === 1 ? "note" : "notes"}`}
-          >
-            <span className="text-garden transition-colors group-hover:text-garden-hover">
-              #{t.tag}
-            </span>
-            <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground transition-colors group-hover:bg-garden/20 group-hover:text-garden">
-              {t.count}
-            </span>
-          </GardenLink>
-        ))}
-      </div>
-      {/* Summary stats */}
-      <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-        <div className="rounded-lg border border-border bg-surface/30 p-3">
-          <div className="font-serif text-xl font-semibold text-heading">
-            {tags.length}
-          </div>
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            total tags
-          </div>
-        </div>
-        <div className="rounded-lg border border-border bg-surface/30 p-3">
-          <div className="font-serif text-xl font-semibold text-heading">
-            {max}
-          </div>
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            most used
-          </div>
-        </div>
-        <div className="rounded-lg border border-border bg-surface/30 p-3">
-          <div className="font-serif text-xl font-semibold text-heading">
-            {tags.filter((t) => t.count === 1).length}
-          </div>
-          <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            unique
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ----------------------------------------------------------------------------
 // Tag view — notes with a specific tag
 // ----------------------------------------------------------------------------
 export function TagView({ tag, notes }: { tag: string; notes: NoteSummary[] }) {
@@ -297,8 +232,8 @@ export function TagView({ tag, notes }: { tag: string; notes: NoteSummary[] }) {
     <div className="garden-fade-in mx-auto max-w-5xl">
       <header className="mb-8 border-b border-border pb-6">
         <nav className="mb-2 text-sm text-muted-foreground">
-          <GardenLink href="/?view=tags" className="hover:text-garden">
-            ← all tags
+          <GardenLink href="/?view=index" className="hover:text-garden">
+            ← all notes
           </GardenLink>
         </nav>
         <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
