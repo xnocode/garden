@@ -22,7 +22,6 @@ import {
 import type { NoteDetail, GraphData } from "@/lib/notes";
 import { TableOfContents, extractToc } from "./table-of-contents";
 import { LocalGraph } from "./local-graph";
-import { Backlinks } from "./backlinks";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
 import { BooksGallery } from "./books-gallery";
@@ -685,13 +684,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
               <div />
             )}
           </nav>
-
-          {/* Backlinks */}
-          {note.backlinks.length > 0 && (
-            <div className="mt-8">
-              <Backlinks backlinks={note.backlinks} currentSlug={note.slug} />
-            </div>
-          )}
       </>
 
       {/* Stats footer */}
