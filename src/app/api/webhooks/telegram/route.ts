@@ -883,7 +883,7 @@ export async function POST(req: Request) {
           }
 
           // Fetch current content from GitHub
-          const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+          const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
           const ghToken = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
           const filePath = `content/${slug}.md`;
           const targetUrl = new URL(`https://api.github.com/repos/${repo}/contents/${filePath}`);

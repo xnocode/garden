@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Update Apna Time Course Tracker
-Reads /home/ridoy/garden/content/apna-time.md, counts checked [x] lectures,
+Reads /home/ridoy/vault/content/apna-time.md, counts checked [x] lectures,
 and outputs course progress summary.
 """
 
 import re, sys, os
 
-MD_FILE = '/home/ridoy/garden/content/apna-time.md'
+MD_FILE = '/home/ridoy/vault/content/apna-time.md'
 
 def format_hms(s):
     s = int(round(s))

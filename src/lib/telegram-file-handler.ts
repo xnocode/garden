@@ -89,7 +89,7 @@ export async function commitNoteToGitHub(
     return { success: false, message: "Note does not have draft: false (kept local-only, skipped GitHub upload)" };
   }
 
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const filePath = `content/${fileName}`;
   const targetUrl = new URL(`https://api.github.com/repos/${repo}/contents/${filePath}`);
   if (targetUrl.hostname !== "api.github.com" || targetUrl.protocol !== "https:") {
@@ -177,7 +177,7 @@ export async function deleteNoteFromGitHub(
     return { success: false, message: "No GITHUB_TOKEN configured" };
   }
 
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const filePath = `content/${fileName}`;
   const delTargetUrl = new URL(`https://api.github.com/repos/${repo}/contents/${filePath}`);
   if (delTargetUrl.hostname !== "api.github.com" || delTargetUrl.protocol !== "https:") {
@@ -359,7 +359,7 @@ async function getGitHubContents(): Promise<string[]> {
 
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
   if (!token) return [];
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const ghUrl = new URL(`https://api.github.com/repos/${repo}/contents/content`);
   if (ghUrl.hostname !== "api.github.com" || ghUrl.protocol !== "https:") return [];
   const authHeader = token.startsWith("github_pat_") || token.startsWith("ghp_") ? `Bearer ${token}` : `token ${token}`;
@@ -620,7 +620,7 @@ export async function addPendingTasksToGitHub(
     return { success: false, count: 0, message: "No GITHUB_TOKEN configured" };
   }
 
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const filePath = "src/data/pending-tasks.json";
   const taskTargetUrl = new URL(`https://api.github.com/repos/${repo}/contents/${filePath}`);
   if (taskTargetUrl.hostname !== "api.github.com" || taskTargetUrl.protocol !== "https:") {
@@ -733,7 +733,7 @@ export async function getTasksFromGitHub(): Promise<TaskSnapshot | null> {
 
   // 2. Try GitHub API
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const tasksUrl = new URL(`https://api.github.com/repos/${repo}/contents/src/data/tasks.json`);
   if (tasksUrl.hostname !== "api.github.com" || tasksUrl.protocol !== "https:") return null;
   const authHeader = token.startsWith("github_pat_") || token.startsWith("ghp_")
@@ -768,7 +768,7 @@ export async function addPendingDoneToGitHub(
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
   if (!token) return { success: false, count: 0, message: "No GITHUB_TOKEN configured" };
 
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const filePath = "src/data/pending-done.json";
   const doneTargetUrl = new URL(`https://api.github.com/repos/${repo}/contents/${filePath}`);
   if (doneTargetUrl.hostname !== "api.github.com" || doneTargetUrl.protocol !== "https:") {
@@ -843,7 +843,7 @@ export async function addChangelogEntryToGitHub(entry: {
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
   if (!token) return { success: false, message: "No GITHUB_TOKEN configured" };
 
-  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/garden";
+  const repo = process.env.NEXT_PUBLIC_GISCUS_REPO || "xnocode/vault";
   const filePath = "src/data/changelog.json";
   const clTargetUrl = new URL(`https://api.github.com/repos/${repo}/contents/${filePath}`);
   if (clTargetUrl.hostname !== "api.github.com" || clTargetUrl.protocol !== "https:") {

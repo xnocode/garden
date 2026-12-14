@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const token = (process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "").trim();
-  const repo = process.env.GITHUB_REPO || "xnocode/garden";
+  const repo = process.env.GITHUB_REPO || "xnocode/vault";
 
   if (!token) {
     return NextResponse.json(
@@ -40,7 +40,7 @@ export async function GET() {
           tokenPrefix: prefix,
           githubHttpStatus: repoRes.status,
           error: errData.message || "Failed to access repository with token.",
-          tip: "Check token scopes on GitHub. Make sure it has 'Contents: Read & write' or 'repo' permissions for xnocode/garden.",
+          tip: "Check token scopes on GitHub. Make sure it has 'Contents: Read & write' or 'repo' permissions for xnocode/vault.",
         },
         { status: 200 }
       );
