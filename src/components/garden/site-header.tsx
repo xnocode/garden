@@ -4,7 +4,6 @@ import { useState } from "react";
 import { GardenLink } from "./garden-link";
 import { Search, Menu, Sprout, Sparkles } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { useUIStore } from "@/lib/ui-store";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
@@ -37,11 +36,7 @@ export function SiteHeader() {
   const active = useActiveKey();
   const { setSearchOpen, mobileNavOpen, setMobileNavOpen } = useUIStore();
   const [aiModalOpen, setAiModalOpen] = useState(false);
-  const { data: session } = useSession();
-  const isAdmin = (session?.user as any)?.role === "admin";
-  const navItems = isAdmin
-    ? [...NAV_ITEMS, { label: "Private", href: "/?view=private", key: "private" }]
-    : NAV_ITEMS;
+  const navItems = NAV_ITEMS;
 
   return (
     <>

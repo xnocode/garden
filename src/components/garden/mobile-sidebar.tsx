@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { GardenLink } from "./garden-link";
 import { useUIStore } from "@/lib/ui-store";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -46,11 +45,7 @@ export function MobileSidebar({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const active = useActiveKey();
-  const { data: session } = useSession();
-  const isAdmin = (session?.user as any)?.role === "admin";
-  const navItems = isAdmin
-    ? [...NAV_ITEMS, { label: "Private", href: "/?view=private", key: "private" }]
-    : NAV_ITEMS;
+  const navItems = NAV_ITEMS;
 
   useEffect(() => {
     setMobileNavOpen(false);
