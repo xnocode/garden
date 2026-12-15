@@ -17,18 +17,18 @@ Hit **⌘K** (or **Ctrl+K** on Windows/Linux) anywhere to open the command palet
 
 ## The graph
 
-Every note here is connected to others through [[Wikilinks and Backlinks]]. The graph view renders those connections as a small constellation of nodes. It's not just decoration — it's a map of how ideas depend on each other. Dense clusters usually mean I've been thinking hard about something.
+Every note here is connected to others through [[wikilinks-and-backlinks|Wikilinks and Backlinks]]. The graph view renders those connections as a small constellation of nodes. It's not just decoration — it's a map of how ideas depend on each other. Dense clusters usually mean I've been thinking hard about something.
 
 ## Backlinks
 
-Notes here connect via wikilinks and the interactive graph, turning one-way citations into a connected web of ideas. See [[The Vault]] for how it's organized.
+Notes here connect via wikilinks and the interactive graph, turning one-way citations into a connected web of ideas. See [[index|The Vault]] for how it's organized.
 
 ## Tags and the explorer
 
-Notes carry tags like `#essay` or `#reference/organization` — browse them in the tag index, or use the file explorer in the sidebar to skim everything at once. [[Tags and Organization]] goes deeper on how I nest and use them.
+Notes carry tags like `#essay` or `#reference/organization` — browse them in the tag index, or use the file explorer in the sidebar to skim everything at once. [[tags-and-organization|Tags and Organization]] goes deeper on how I nest and use them.
 
 ## A note on drafts
 
-Not every note is published. Some are still cooking privately. If you can see it, it's meant to be read — though "meant to be read" and "finished" are different things. The full reference for formatting magic lives at [[Callouts Reference]].
+Not every note is published. Some are still cooking privately. If you can see it, it's meant to be read — though "meant to be read" and "finished" are different things. The full reference for formatting magic lives at [[callouts-reference|Callouts Reference]].
 
 Go wander.

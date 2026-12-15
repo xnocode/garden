@@ -13,17 +13,17 @@ Transclusion is the idea that you don't have to copy content to reuse it. You ju
 
 In an Obsidian vault, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. ==Single source of truth, many presentations.==
 
-Here's the "Standard callouts" section from the [[Callouts Reference]], inlined directly:
+Here's the "Standard callouts" section from the [[callouts-reference|Callouts Reference]], inlined directly:
 
-![[Callouts Reference#Standard callouts]]
+![[callouts-reference#Standard callouts|Callouts Reference]]
 
-And here's the opening of the [[The Vault]] note, to set context:
+And here's the opening of the [[index|The Vault]] note, to set context:
 
-![[The Vault]]
+![[index|The Vault]]
 
-You can also transclude a specific block by its `^blockid`. Here's the "atomicity" principle from the [[Zettelkasten Method]]:
+You can also transclude a specific block by its `^blockid`. Here's the "atomicity" principle from the [[zettelkasten-method|Zettelkasten Method]]:
 
-![[Zettelkasten Method#^atomicity]]
+![[zettelkasten-method#^atomicity|Zettelkasten Method]]
 
 Notice how each transclusion gets its own framed container with a link back to the source. That link is the contract — it says "this content came from there, and if you want the full context, go look."
 
@@ -32,11 +32,11 @@ Notice how each transclusion gets its own framed container with a link back to t
 > - **Transclude** when the reader needs the content *here*, in this context, but it belongs to another note.
 > - **Copy** almost never. If you're copying, you're creating a maintenance burden.
 
-The [[Embeds and Transclusions]] reference covers the full syntax. The key forms:
+The [[embeds-and-transclusions|Embeds and Transclusions]] reference covers the full syntax. The key forms:
 - `![[Note]]` — embed the whole note
 - `![[Note#heading]]` — embed just a section (shown above)
 - `![[image.png]]` — embed an image asset
 
-Composition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how [[Compounding Knowledge|knowledge compounds]]: the same idea serves many arguments.
+Composition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how [[compounding-knowledge|knowledge compounds]]: the same idea serves many arguments.
 
-See [[Embeds and Transclusions]], [[Links Are Thoughts]], [[The Map Is Not the Territory]].
+See [[embeds-and-transclusions|Embeds and Transclusions]], [[links-are-thoughts|Links Are Thoughts]], [[the-map-is-not-the-territory|The Map Is Not the Territory]].

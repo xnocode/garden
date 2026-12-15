@@ -23,6 +23,6 @@ The thoughts I'm proudest of never arrived in a single sitting. They came back, 
 
 When I "think" without writing — in the shower, on a walk — I almost always feel smarter than I am. The thought feels complete because there's nothing to push back against it. Writing it down is the moment the thought meets friction: missing steps surface, metaphors break, contradictions appear. ==The page is the only honest mirror a thought has.==
 
-This is also why I find [[The Art of Note Taking]] worth taking seriously as a practice and not just a productivity trick. The discipline of writing things down — clearly, with positions, for a forgetful reader — is the discipline of thinking at all. The vault is just where that discipline leaves its residue.
+This is also why I find [[the-art-of-note-taking|The Art of Note Taking]] worth taking seriously as a practice and not just a productivity trick. The discipline of writing things down — clearly, with positions, for a forgetful reader — is the discipline of thinking at all. The vault is just where that discipline leaves its residue.
 
-There's a companion piece on the other half of the loop — what it costs to actually put thoughts into sentences — at [[On Writing]].
+There's a companion piece on the other half of the loop — what it costs to actually put thoughts into sentences — at [[on-writing|On Writing]].

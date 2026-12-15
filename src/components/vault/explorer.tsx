@@ -2,7 +2,7 @@
 
 import { GardenLink } from "./vault-link";
 import { pathToNoteHref } from "@/lib/note-href";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo, useSyncExternalStore } from "react";
 import { ChevronRight } from "lucide-react";
 import type { ExplorerNode } from "@/lib/notes";
@@ -53,6 +53,30 @@ function toggleFolder(path: string, currentlyOpen: boolean) {
   expandedSet = next;
   persist();
   listeners.forEach((l) => l());
+}
+
+/** Find the active note's slug from ?p= or a clean pathname. */
+function findSlugByPath(nodes: ExplorerNode[], pathname: string): string | null {
+  if (!pathname || pathname === "/") return null;
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    /* keep raw */
+  }
+  const clean = decoded.replace(/^\/+|\/+$/g, "");
+  if (!clean) return null;
+  for (const n of nodes) {
+    if (n.type === "file" && n.slug) {
+      const noExt = n.path.replace(/\.md$/i, "");
+      if (noExt === clean || n.slug === clean) return n.slug;
+    }
+    if (n.type === "folder" && n.children) {
+      const found = findSlugByPath(n.children, pathname);
+      if (found) return found;
+    }
+  }
+  return null;
 }
 
 /** Collect ancestor folder paths for the currently active note slug. */
@@ -145,7 +169,11 @@ function TreeNode({
 
 export function Explorer({ tree }: { tree: ExplorerNode[] }) {
   const sp = useSearchParams();
-  const currentSlug = sp.get("p");
+  const pathname = usePathname();
+  const currentSlug = useMemo(
+    () => sp.get("p") ?? findSlugByPath(tree, pathname),
+    [sp, tree, pathname]
+  );
 
   const activeAncestors = useMemo(
     () => new Set(findAncestorPaths(tree, currentSlug) ?? []),

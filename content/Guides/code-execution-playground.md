@@ -171,4 +171,4 @@ for i, line in enumerate(lines, 1):
 > [!info] Supported languages
 > Python, JavaScript, TypeScript, C, C++, Java, Go, Rust, Ruby, PHP, Swift, Kotlin, Scala, Lua, Bash, SQL, Dart, Elixir, Clojure, Haskell, Perl, R, C#, and more — all via the Judge0 CE API.
 
-See [[Callouts Reference]], [[Math and LaTeX]], [[Mermaid Diagrams]] for other rendering features.
+See [[callouts-reference|Callouts Reference]], [[math-and-latex|Math and LaTeX]], [[mermaid-diagrams|Mermaid Diagrams]] for other rendering features.

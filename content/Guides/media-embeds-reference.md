@@ -80,7 +80,7 @@ If the drawing file doesn't exist or has no preview, a placeholder is shown:
 > - **PDF**: `.pdf`
 > - **Ink**: ` ```handdrawn-ink ` and ` ```handwritten-ink ` code blocks (Obsidian Ink plugin)
 
-See [[Embeds and Transclusions]], [[Code Execution Playground]], [[Callouts Reference]].
+See [[embeds-and-transclusions|Embeds and Transclusions]], [[code-execution-playground|Code Execution Playground]], [[callouts-reference|Callouts Reference]].
 
 ## External Media Embed Tests
 

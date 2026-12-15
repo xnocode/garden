@@ -21,10 +21,10 @@ First drafts are for figuring out what I think. Revision is for figuring out wha
 
 ## The vault lowers the stakes
 
-A blog post asks to be finished. A vault note asks to be *started*. That difference is enormous for someone like me who freezes under "finished." Here, I can publish a fragment and revise it for years — see [[The Vault]] for why this isn't laziness but a different relationship to completion. The pressure comes off, and paradoxically I write more, because the bar isn't "is this done?" but "is this honest?"
+A blog post asks to be finished. A vault note asks to be *started*. That difference is enormous for someone like me who freezes under "finished." Here, I can publish a fragment and revise it for years — see [[index|The Vault]] for why this isn't laziness but a different relationship to completion. The pressure comes off, and paradoxically I write more, because the bar isn't "is this done?" but "is this honest?"
 
 ## A small discipline
 
 Write the sentence you actually believe, not the sentence that sounds like the kind of thing you'd say. Read it aloud. If you stumble, the reader will too — fix it now, not later. Then publish it into the vault and let it be wrong in public, which is the only way it has a chance to become right.
 
-The other half of this loop — where the thoughts come from in the first place — is at [[On Thinking]].
+The other half of this loop — where the thoughts come from in the first place — is at [[on-thinking|On Thinking]].

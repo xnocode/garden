@@ -15,7 +15,7 @@ Most note-taking advice is about *tools* — which app, which folder structure, 
 
 ## Write for a forgetful reader
 
-Assume the reader — usually future-you — remembers nothing about the context. That means stating the claim up front, defining jargon the first time it appears, and linking to the source. The [[Zettelkasten Method]] calls this the principle of self-containment, and it's the single highest-leverage habit I know. A note that says "see also Tuesday's lecture" is useless by Friday.
+Assume the reader — usually future-you — remembers nothing about the context. That means stating the claim up front, defining jargon the first time it appears, and linking to the source. The [[zettelkasten-method|Zettelkasten Method]] calls this the principle of self-containment, and it's the single highest-leverage habit I know. A note that says "see also Tuesday's lecture" is useless by Friday.
 
 ## Take a position
 
@@ -35,6 +35,6 @@ Every note is implicitly a promise to your future self that this was worth holdi
 
 ---
 
-For the broader *why*, [[On Thinking]] picks up where this leaves off. And the system-level companion is [[Zettelkasten Method]].
+For the broader *why*, [[on-thinking|On Thinking]] picks up where this leaves off. And the system-level companion is [[zettelkasten-method|Zettelkasten Method]].
 
 [^1]: This is a deliberate inversion of the usual advice, which is to file first. The filing decision is almost always less important than the linking decision, and filing eats the attention you should be spending on links.

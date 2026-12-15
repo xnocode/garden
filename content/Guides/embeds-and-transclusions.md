@@ -19,7 +19,7 @@ Prefix a wikilink with a bang to transclude the whole note:
 ![[The Vault]]
 ```
 
-![[The Vault]]
+![[index|The Vault]]
 
 You can also embed just a section:
 
@@ -52,7 +52,7 @@ Embeds are powerful but easy to overuse. A page full of embeds is just a page th
 - **Link** when the relationship is the point — "see also", "this builds on", "this disagrees with".
 - **Embed** when the *content* is the point — a definition, a canonical diagram, a shared preamble.
 
-The mechanics of linking are covered in [[Wikilinks and Backlinks]]; this note is for when linking isn't enough and you need the actual bytes inline.
+The mechanics of linking are covered in [[wikilinks-and-backlinks|Wikilinks and Backlinks]]; this note is for when linking isn't enough and you need the actual bytes inline.
 
 ## A subtle benefit
 

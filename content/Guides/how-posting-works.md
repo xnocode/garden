@@ -161,8 +161,8 @@ The values are **note titles** (not filenames). When you set `prev` or `next`, t
 
 ## See also
 
-- [[Setup Guide]] — full setup & Vercel deployment instructions
-- [[Code Execution Playground]] — test the Run button
-- [[Media Embeds Reference]] — test images, audio, video, PDF, ink
-- [[Contribution Graph]] — test the heatmap
-- [[Callouts Reference]] — all callout types
+- [[setup-guide|Setup Guide]] — full setup & Vercel deployment instructions
+- [[code-execution-playground|Code Execution Playground]] — test the Run button
+- [[media-embeds-reference|Media Embeds Reference]] — test images, audio, video, PDF, ink
+- [[contribution-graph|Contribution Graph]] — test the heatmap
+- [[callouts-reference|Callouts Reference]] — all callout types

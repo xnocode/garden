@@ -20,7 +20,7 @@ An Obsidian vault is, in a sense, a map of a mind. The notes are the territory; 
 >
 > A good system respects both. A great system knows which one you're looking at.
 
-This is why the [[Setup Guide|search palette]] is dangerous if it's your only entry point. Search returns titles and snippets — the map. You find the note you were looking for, but you miss the notes next to it, the notes that link to it, the note three hops away that would have changed your mind. Browsing — wandering the explorer, following links, clicking around the graph — puts you back in the territory.
+This is why the [[setup-guide|search palette]] is dangerous if it's your only entry point. Search returns titles and snippets — the map. You find the note you were looking for, but you miss the notes next to it, the notes that link to it, the note three hops away that would have changed your mind. Browsing — wandering the explorer, following links, clicking around the graph — puts you back in the territory.
 
 > [!example]
 > Compare two ways of finding a note:
@@ -31,4 +31,4 @@ This is why the [[Setup Guide|search palette]] is dangerous if it's your only en
 
 The lesson, if there is one: don't let the map replace the territory. Use the index, the tags, the search — they're tools. But every so often, open a note at random. Follow a link you didn't expect. Read the backlinks. The map will show you where to go; the territory is where you actually arrive.
 
-See [[On Wandering]], [[The Vault]], [[Wikilinks and Backlinks]].
+See [[on-wandering|On Wandering]], [[index|The Vault]], [[wikilinks-and-backlinks|Wikilinks and Backlinks]].

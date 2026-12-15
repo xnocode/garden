@@ -31,6 +31,6 @@ Capture is easy — every read-later app makes it trivial. The hard step is **Di
 
 ## How it fits with a vault
 
-CODE is upstream of the vault. Capture and Organize handle the *flow* of new material; Distill decides what's worth promoting into a permanent note; and the vault — built on the [[Zettelkasten Method]] — is where those permanent notes live and link. Expression, finally, is what you're reading right now: a note in [[The Vault]] that itself came out of the loop.
+CODE is upstream of the vault. Capture and Organize handle the *flow* of new material; Distill decides what's worth promoting into a permanent note; and the vault — built on the [[zettelkasten-method|Zettelkasten Method]] — is where those permanent notes live and link. Expression, finally, is what you're reading right now: a note in [[index|The Vault]] that itself came out of the loop.
 
 Where the second-brain literature tends to emphasize productivity and output, a personal vault emphasizes *understanding*. I've found them most useful in tension: CODE keeps me from hoarding undigested captures, and the vault keeps me from optimizing for throughput at the expense of thought.

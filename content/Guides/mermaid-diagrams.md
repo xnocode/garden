@@ -60,4 +60,4 @@ graph LR
 
 ## When to reach for Mermaid
 
-Mermaid shines for *structural* ideas — flows, relationships, sequences. For *quantitative* ideas, [[Math and LaTeX]] is the better fit. And for soft admonitions scattered through prose, [[Callouts Reference]] keeps things tidy. Pick the tool that matches the shape of the thought.
+Mermaid shines for *structural* ideas — flows, relationships, sequences. For *quantitative* ideas, [[math-and-latex|Math and LaTeX]] is the better fit. And for soft admonitions scattered through prose, [[callouts-reference|Callouts Reference]] keeps things tidy. Pick the tool that matches the shape of the thought.

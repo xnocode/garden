@@ -69,4 +69,4 @@ Add a `-` after the type to start collapsed, or a `+` to start expanded but stil
 
 ## A note on taste
 
-Callouts are seasoning, not the meal. I try to use them only when the *kind* of the aside genuinely matters — a warning is meaningfully different from a note, and reserving the visual treatment for that difference is what makes it land. If you're just starting out, [[Welcome to the Vault]] is a friendlier entry point than this reference.
+Callouts are seasoning, not the meal. I try to use them only when the *kind* of the aside genuinely matters — a warning is meaningfully different from a note, and reserving the visual treatment for that difference is what makes it land. If you're just starting out, [[welcome-to-the-vault|Welcome to the Vault]] is a friendlier entry point than this reference.

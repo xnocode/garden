@@ -24,4 +24,4 @@ The cost of wandering is inefficiency. You'll read notes that don't help you. Yo
 
 So: don't read this note and leave. Click a link. Follow a backlink. Open the graph and pick a node at random. Get lost for a few minutes. That's the whole point.
 
-See also [[The Vault]], [[On Thinking]], [[The Art of Note Taking]].
+See also [[index|The Vault]], [[on-thinking|On Thinking]], [[the-art-of-note-taking|The Art of Note Taking]].

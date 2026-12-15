@@ -27,7 +27,7 @@ Tags can be hierarchical, separated by slashes. `#reference/organization` lives 
 
 ## Folders, sparingly
 
-Folders in this vault are mostly for keeping topics organized and separate from reference notes. Once a note is in a folder, the links and tags do the rest. See [[Wikilinks and Backlinks]] for why linking beats filing.
+Folders in this vault are mostly for keeping topics organized and separate from reference notes. Once a note is in a folder, the links and tags do the rest. See [[wikilinks-and-backlinks|Wikilinks and Backlinks]] for why linking beats filing.
 
 > [!question] When is a tag better than a link?
 > Tags group notes that share a *property* (essay, reference, draft). Links connect notes that share a *relationship* (agreement, example, source). If two notes are about the same theme but don't speak to each other, a tag is the right tool. If they actually argue, link them.

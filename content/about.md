@@ -13,10 +13,10 @@ I built this place because I wanted a corner of the internet that didn't reward 
 
 ## What you'll find
 
-Essays on [[On Thinking|thinking]] and [[On Writing|writing]], reference notes on the tools of the trade (like [[Callouts Reference]] and [[Math and LaTeX]]), and notes on how [[The Vault|this knowledge base]] is structured. Nothing here is sponsored, nothing is SEO, and nothing is finished.
+Essays on [[on-thinking|thinking]] and [[on-writing|writing]], reference notes on the tools of the trade (like [[callouts-reference|Callouts Reference]] and [[math-and-latex|Math and LaTeX]]), and notes on how [[index|this knowledge base]] is structured. Nothing here is sponsored, nothing is SEO, and nothing is finished.
 
 ## How to reach me
 
 There's a contact link in the footer. I read everything, reply to most of it eventually, and am always glad to hear from someone who wandered in. If a note changed your mind, or you think it should change mine, please write.
 
-If you're new and wondering where to start, [[Welcome to the Vault]] is the front door.
+If you're new and wondering where to start, [[welcome-to-the-vault|Welcome to the Vault]] is the front door.

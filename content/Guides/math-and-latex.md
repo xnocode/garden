@@ -55,4 +55,4 @@ KaTeX renders synchronously at build time, so equations appear instantly with th
 
 ## A note on escaping
 
-If you actually *want* a literal dollar sign in prose (prices, say), escape it with a backslash: `\$5`. Otherwise the renderer will try to parse it as math and get confused. For diagrams that aren't equations, [[Mermaid Diagrams]] is the better tool.
+If you actually *want* a literal dollar sign in prose (prices, say), escape it with a backslash: `\$5`. Otherwise the renderer will try to parse it as math and get confused. For diagrams that aren't equations, [[mermaid-diagrams|Mermaid Diagrams]] is the better tool.

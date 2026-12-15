@@ -25,6 +25,6 @@ This is why a linked vault is better than a notebook for long-term thinking. A n
 
 The vault is designed to prevent the third kind. As long as a note is published (`visibility: public`), it's findable — by search, by tag, and by graph. You don't have to remember it. You just have to be able to encounter it again.
 
-The [[On Reading Slowly|slow reading]] philosophy applies here too. You read a note, you forget the details, but the next time you encounter the idea, you recognize it. That recognition is the residue. That's what the vault is for.
+The [[on-reading-slowly|slow reading]] philosophy applies here too. You read a note, you forget the details, but the next time you encounter the idea, you recognize it. That recognition is the residue. That's what the vault is for.
 
-See [[On Thinking]], [[Compounding Knowledge]], [[The Vault]].
+See [[on-thinking|On Thinking]], [[compounding-knowledge|Compounding Knowledge]], [[index|The Vault]].

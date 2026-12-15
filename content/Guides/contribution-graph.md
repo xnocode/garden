@@ -96,4 +96,4 @@ cellStyleRules:
 >
 > **Example:** If your notes are dated August 2024, set `fromDate: 2024-08-01` and `toDate: 2024-08-31` — or use `dateRangeValue: 700` for the last 700 days (which would cover back to August 2024).
 
-See [[Code Execution Playground]], [[Media Embeds Reference]], [[Setup Guide]].
+See [[code-execution-playground|Code Execution Playground]], [[media-embeds-reference|Media Embeds Reference]], [[setup-guide|Setup Guide]].

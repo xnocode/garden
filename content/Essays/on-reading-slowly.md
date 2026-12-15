@@ -23,6 +23,6 @@ An Obsidian vault is built for slow reading. ==There is no finish line.== No pro
 > 2. **Write while you read.** A note in the margin, a link to another note, a question. Reading and writing are not separate activities.
 > 3. **Come back.** A good note rewards re-reading. You'll be a different person next time.
 
-This is why the [[The Map Is Not the Territory|map-is-not-territory]] principle matters. If you're only scanning titles and snippets — only reading the map — you're not slow reading. You're finishing. The territory is slower and more valuable.
+This is why the [[the-map-is-not-the-territory|map-is-not-territory]] principle matters. If you're only scanning titles and snippets — only reading the map — you're not slow reading. You're finishing. The territory is slower and more valuable.
 
-See [[On Thinking]], [[On Wandering]], [[The Art of Note Taking]].
+See [[on-thinking|On Thinking]], [[on-wandering|On Wandering]], [[the-art-of-note-taking|The Art of Note Taking]].
