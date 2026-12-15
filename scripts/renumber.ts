@@ -1,6 +1,6 @@
 /**
- * renumber.ts — Compact order numbers (1, 2, 3...) across a folder and its subfolders.
- * Usage: bun run renumber Python
+ * renumber.ts — Compact order numbers (1, 2, 3...) per subfolder.
+ * Usage: bun run renumber Python/Operators
  */
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
@@ -8,27 +8,19 @@ import matter from "gray-matter";
 
 const target = process.argv[2];
 if (!target) {
-  console.error("Usage: bun run renumber <Folder>");
+  console.error("Usage: bun run renumber <FolderOrSubfolder>");
   process.exit(1);
 }
 
 const CONTENT_DIR = join(process.cwd(), "content");
 const ROOT = join(CONTENT_DIR, target);
 
-async function walk(dir: string): Promise<string[]> {
-  const out: string[] = [];
-  for (const e of await readdir(dir, { withFileTypes: true })) {
-    const p = join(dir, e.name);
-    if (e.isDirectory() && !e.name.startsWith(".")) out.push(...(await walk(p)));
-    else if (e.isFile() && e.name.endsWith(".md")) out.push(p);
-  }
-  return out;
-}
-
-const files = await walk(ROOT);
+const entries = await readdir(ROOT, { withFileTypes: true });
 const numbered: Array<{ path: string; order: number; raw: string }> = [];
 
-for (const f of files) {
+for (const e of entries) {
+  if (!e.isFile() || !e.name.endsWith(".md")) continue;
+  const f = join(ROOT, e.name);
   const raw = await readFile(f, "utf8");
   const { data } = matter(raw);
   const rawOrder = data.order ?? data.seriesOrder ?? data.seriesNumber ?? data.series_order ?? data.serial;

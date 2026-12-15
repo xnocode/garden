@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 18
+order: 1
 ---
 Nesting means writing one conditional statement inside another.
 

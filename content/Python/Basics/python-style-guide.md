@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-23
-order: 28
+order: 12
 ---
 `tot_price` → snake_case  
 `totPrice` → camelCase  

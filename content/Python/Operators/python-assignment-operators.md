@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 14
+order: 3
 ---
 ```text
 a = b

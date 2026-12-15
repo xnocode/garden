@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 17
+order: 6
 ---
 **Operator Precedence** → priority of operators (which runs first)
 

@@ -348,9 +348,18 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
       }
     }
   }
+  const SUBFOLDER_ORDER: Record<string, number> = {
+    "Python/Basics": 1,
+    "Python/Operators": 2,
+    "Python/Control Flow": 3,
+  };
+
   const minOrder = (node: ExplorerNode): number => {
     if (node.type === "file") {
       return node.order ?? Number.MAX_SAFE_INTEGER;
+    }
+    if (node.path in SUBFOLDER_ORDER) {
+      return SUBFOLDER_ORDER[node.path];
     }
     let min = Number.MAX_SAFE_INTEGER;
     for (const c of node.children ?? []) {

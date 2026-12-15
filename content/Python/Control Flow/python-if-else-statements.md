@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 21
+order: 4
 ---
 If the condition is `True`, `if` block runs. If `False`, `else` block runs
 

@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 26
+order: 9
 ---
 `break` is used to stop the loop immediately.
 

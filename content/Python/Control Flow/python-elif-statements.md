@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 22
+order: 5
 ---
 Used to check multiple conditions.
 

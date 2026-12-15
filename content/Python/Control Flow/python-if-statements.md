@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 20
+order: 3
 ---
 Used to make decisions in a program based on conditions. If the condition is `True`, the block will execute.
 

@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 19
+order: 2
 ---
 Conditional statements allow a program to **make decisions** by executing different blocks of code based on whether a condition is **`True`** or **`False`**. They control the flow of a program and enable it to respond differently to different situations.
 

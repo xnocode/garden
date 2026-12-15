@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 23
+order: 6
 ---
 Used to match a value against multiple conditions (similar to switch case).
 

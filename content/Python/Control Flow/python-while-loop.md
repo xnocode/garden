@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 25
+order: 8
 ---
 A `while` loop runs as long as the condition is `True`.
 

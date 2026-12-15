@@ -7,7 +7,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-order: 27
+order: 10
 ---
 `continue` is used to skip the current iteration and move to the next one.
 
