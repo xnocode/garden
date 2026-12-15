@@ -30,12 +30,11 @@ import { useUIStore } from "@/lib/ui-store";
 
 
 interface PreviewData {
+  slug: string;
   title: string;
   description: string | null;
   html?: string;
   hash?: string;
-  tags: string[];
-  wordCount: number;
 }
 
 /** Strip a leading <h1>…</h1> from rendered HTML (title shown separately). */
@@ -565,15 +564,14 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
           const rect = target.getBoundingClientRect();
           setPreview({
             data: {
+              slug: linkedNote.slug,
               title: linkedNote.title,
               description: linkedNote.description,
               html: stripLeadingH1(linkedNote.html, linkedNote.title),
               hash,
-              tags: linkedNote.tags,
-              wordCount: linkedNote.wordCount,
             },
             x: rect.left,
-            y: rect.bottom + 8,
+            y: rect.bottom + 8 > window.innerHeight - 380 ? Math.max(12, rect.top - 368) : rect.bottom + 8,
           });
         } catch {
           /* ignore */
@@ -588,7 +586,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       if (related && target.contains(related)) return;
       hoverSlug.current = null;
       if (previewTimer.current) clearTimeout(previewTimer.current);
-      setTimeout(() => setPreview(null), 120);
+      previewTimer.current = setTimeout(() => setPreview(null), 180);
     };
 
     root.addEventListener("click", onClick);
@@ -714,58 +712,68 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
         </span>
       </footer>
 
-      {/* Rich HTML Hover popover */}
+      {/* Obsidian Publish-style Hover Popover */}
       {preview && preview.data && (
         <div
-          className="popover-card fixed z-50 w-80 sm:w-96 p-4 shadow-2xl"
+          className="fixed z-50 w-[440px] max-w-[90vw] overflow-hidden rounded-lg border border-border bg-card shadow-2xl"
           style={{
-            left: Math.max(12, Math.min(preview.x, window.innerWidth - 400)),
-            top: Math.min(preview.y, window.innerHeight - 280),
+            left: Math.max(12, Math.min(preview.x, window.innerWidth - 456)),
+            top: Math.max(12, Math.min(preview.y, window.innerHeight - 372)),
           }}
           onMouseEnter={() => {
             if (previewTimer.current) clearTimeout(previewTimer.current);
           }}
-          onMouseLeave={() => setPreview(null)}
+          onMouseLeave={() => {
+            if (previewTimer.current) clearTimeout(previewTimer.current);
+            setPreview(null);
+          }}
         >
-          <div className="flex items-start justify-between gap-2 border-b border-border/60 pb-2">
-            <h4 className="font-serif text-sm font-semibold text-heading leading-snug">
+          <GardenLink
+            href={`/?p=${encodeURIComponent(preview.data.slug)}${
+              preview.data.hash ? `#${encodeURIComponent(preview.data.hash)}` : ""
+            }`}
+            onClick={() => setPreview(null)}
+            title={`Open ${preview.data.title}`}
+            aria-label={`Open ${preview.data.title}`}
+            className="absolute right-2.5 top-2.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground/70 transition-colors hover:bg-surface-2 hover:text-foreground"
+          >
+            <Link2 className="h-3.5 w-3.5" />
+          </GardenLink>
+          <div
+            ref={(el) => {
+              if (el && preview.data?.hash) {
+                const target = el.querySelector(`[id="${CSS.escape(preview.data.hash)}"]`) as HTMLElement | null;
+                if (target) el.scrollTop = Math.max(0, target.offsetTop - 12);
+              }
+            }}
+            onClick={(e) => {
+              const link = (e.target as HTMLElement).closest("a.internal-link");
+              if (!link) return;
+              const slug = link.getAttribute("data-slug");
+              if (!slug || link.getAttribute("data-broken") === "true") return;
+              e.preventDefault();
+              setPreview(null);
+              const href = link.getAttribute("href") ?? `/?p=${encodeURIComponent(slug)}`;
+              navigate(href);
+            }}
+            className="styled-scroll max-h-[360px] overflow-y-auto px-5 py-4"
+          >
+            <h4 className="pr-6 font-serif text-base font-bold text-heading leading-snug">
               {preview.data.title}
             </h4>
-            <span className="flex-shrink-0 font-mono text-[10px] text-muted-foreground/60">
-              {preview.data.wordCount}w
-            </span>
+            {preview.data.html ? (
+              <div
+                className="garden-prose mt-3 text-[13.5px] leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: preview.data.html }}
+              />
+            ) : (
+              preview.data.description && (
+                <p className="mt-2 text-[13.5px] text-muted-foreground">
+                  {preview.data.description}
+                </p>
+              )
+            )}
           </div>
-          {preview.data.html ? (
-            <div
-              ref={(el) => {
-                if (el && preview.data?.hash) {
-                  const target = el.querySelector(`[id="${CSS.escape(preview.data.hash)}"]`) as HTMLElement | null;
-                  if (target) el.scrollTop = Math.max(0, target.offsetTop - 8);
-                }
-              }}
-              className="garden-prose styled-scroll mt-2 max-h-52 overflow-y-auto pr-1 text-xs leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: preview.data.html }}
-            />
-          ) : (
-            preview.data.description && (
-              <p className="mt-2 text-xs text-muted-foreground line-clamp-3">
-                {preview.data.description}
-              </p>
-            )
-          )}
-          {preview.data.tags.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap gap-1 border-t border-border/50 pt-2">
-              {preview.data.tags.slice(0, 4).map((t) => (
-                <span
-                  key={t}
-                  className="inline-flex items-center gap-0.5 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-mono text-garden/80"
-                >
-                  <Hash className="h-2 w-2" />
-                  {t}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </article>
