@@ -1,11 +1,11 @@
 import { useId } from "react";
 
-/** Original smooth-edged faceted violet crystal mark for xnocode Vault. */
+/** Original tall faceted violet crystal gem mark for xnocode Vault. */
 export function VaultMark({ className = "h-[25px] w-[25px]" }: { className?: string }) {
   const uid = useId();
-  const gLight = `${uid}-light`;
-  const gMid = `${uid}-mid`;
-  const gDeep = `${uid}-deep`;
+  const gCrown = `${uid}-crown`;
+  const gRight = `${uid}-right`;
+  const gBase = `${uid}-base`;
   const clip = `${uid}-clip`;
 
   return (
@@ -16,32 +16,35 @@ export function VaultMark({ className = "h-[25px] w-[25px]" }: { className?: str
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={gLight} x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stopColor="#DDD6FE" />
+        <linearGradient id={gCrown} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#EDE9FE" />
           <stop offset="100%" stopColor="#A78BFA" />
         </linearGradient>
-        <linearGradient id={gMid} x1="10%" y1="10%" x2="90%" y2="90%">
-          <stop offset="0%" stopColor="#9F7AEA" />
+        <linearGradient id={gRight} x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stopColor="#9333EA" />
           <stop offset="100%" stopColor="#6D28D9" />
         </linearGradient>
-        <linearGradient id={gDeep} x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={gBase} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#5B21B6" />
           <stop offset="100%" stopColor="#3B0764" />
         </linearGradient>
+        {/* Tall, slender faceted crystal silhouette */}
         <clipPath id={clip}>
-          <path d="M10.4 2.1c.9-.6 2-.6 2.9 0l4.6 3.1c.8.5 1.4 1.4 1.6 2.3l1.1 5.1c.2 1-.1 2-.7 2.8l-4.2 5.3c-.7.9-1.8 1.4-2.9 1.3l-4.3-.3c-1.1-.1-2-.7-2.6-1.6l-2.6-4.2c-.5-.8-.7-1.9-.4-2.8l1.6-5.5c.3-.9.9-1.7 1.7-2.2l4.2-3.3z" />
+          <path d="M12.2 1.4c.5 0 1 .2 1.4.6l4.1 4.2c.5.5.8 1.2.8 1.9l.4 5.9c0 .7-.2 1.4-.6 2l-4.2 5.9c-.4.5-1 .8-1.7.7l-3.9-.4c-.7-.1-1.3-.5-1.7-1.1l-2.1-3.6c-.3-.6-.5-1.3-.3-2l1.2-6.5c.1-.7.5-1.3 1-1.8L10.8 2c.4-.4.9-.6 1.4-.6z" />
         </clipPath>
       </defs>
 
       <g clipPath={`url(#${clip})`}>
-        {/* Base deep violet fill */}
-        <rect x="0" y="0" width="24" height="24" fill={`url(#${gDeep})`} />
-        {/* Top-left bright facet */}
-        <polygon points="0,0 18,0 11,10.5 0,8" fill={`url(#${gLight})`} />
-        {/* Right primary facet */}
-        <polygon points="18,0 24,0 24,24 12.5,24 11,10.5" fill={`url(#${gMid})`} />
-        {/* Subtle center-left mid facet */}
-        <polygon points="0,8 11,10.5 12.5,24 6,24 0,16" fill="#7C3AED" opacity="0.72" />
+        {/* Base dark facet */}
+        <rect x="0" y="0" width="24" height="24" fill={`url(#${gBase})`} />
+        {/* Top-left bright crown facet */}
+        <polygon points="0,0 14.5,0 11.2,9.2 0,8.2" fill={`url(#${gCrown})`} />
+        {/* Right primary faceted face */}
+        <polygon points="14.5,0 24,0 24,24 12.6,24 11.2,9.2" fill={`url(#${gRight})`} />
+        {/* Crisp upper-right bevel highlight */}
+        <polygon points="14.5,0 24,7.5 11.2,9.2" fill="#C4B5FD" opacity="0.5" />
+        {/* Lower-left mid-tone bridge */}
+        <polygon points="0,8.2 11.2,9.2 12.6,24 7.5,24 0,15.5" fill="#7C3AED" opacity="0.78" />
       </g>
     </svg>
   );

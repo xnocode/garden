@@ -67,7 +67,7 @@ export function Sidebar({
         <div className="px-4 pt-6 pb-4">
           <GardenLink
             href="/"
-            className="inline-flex items-center gap-2.5 text-[19px] font-semibold leading-none tracking-tight text-heading hover:opacity-85 transition-opacity"
+            className="inline-flex items-center gap-2 text-[18px] font-semibold leading-none tracking-[-0.02em] text-heading hover:opacity-85 transition-opacity"
           >
             <VaultMark className="h-[25px] w-[25px] flex-shrink-0" />
             <span>xnocode</span>
