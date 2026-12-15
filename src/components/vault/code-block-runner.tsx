@@ -185,7 +185,7 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
             <button
               onClick={run}
               disabled={running}
-              className="inline-flex items-center gap-1 rounded bg-garden px-2.5 py-1 font-mono text-[11px] font-semibold text-garden-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded border border-border bg-surface-2/85 px-2 py-1 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-garden/50 hover:text-foreground disabled:opacity-50"
               title="Run code"
             >
               {running ? (
@@ -199,8 +199,8 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
               onClick={() => setShowInput(!showInput)}
               className={`inline-flex items-center justify-center rounded border p-1 transition-colors ${
                 showInput
-                  ? "border-garden/40 bg-garden/10 text-garden"
-                  : "border-white/10 bg-white/5 text-muted-foreground hover:text-foreground"
+                  ? "border-garden/50 bg-garden/10 text-garden"
+                  : "border-border bg-surface-2/85 text-muted-foreground hover:border-garden/50 hover:text-foreground"
               }`}
               title="Toggle stdin input"
             >

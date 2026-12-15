@@ -1034,7 +1034,7 @@ const SHIKI_LANGS = [
 async function getHighlighter() {
   if (!_highlighterPromise) {
     _highlighterPromise = createHighlighter({
-      themes: ["tokyo-night"],
+      themes: ["github-dark-default", "github-light-default"],
       langs: SHIKI_LANGS,
     });
   }
@@ -1136,7 +1136,11 @@ export function rehypeShiki() {
         try {
           const hast = highlighter.codeToHast(rawText, {
             lang: useLang,
-            theme: "tokyo-night",
+            themes: {
+              dark: "github-dark-default",
+              light: "github-light-default",
+            },
+            defaultColor: false,
           });
           const pre = hast.children.find(
             (c): c is Element => c.type === "element" && c.tagName === "pre"
