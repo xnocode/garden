@@ -27,7 +27,6 @@ import remarkRehype from "remark-rehype";
 import rehypeKatex from "rehype-katex";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
 import type { Root, RootContent, Text } from "mdast";
@@ -1896,11 +1895,6 @@ export async function renderMarkdown(
     .use(rehypeRaw)
     .use(rehypeKatex)
     .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings, {
-      behavior: "append",
-      properties: { className: ["heading-anchor"], ariaHidden: "true" },
-      content: { type: "text", value: "#" },
-    })
     .use(rehypeShiki)
     .use(rehypeCallouts)
     .use(rehypeObsidianInk)

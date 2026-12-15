@@ -306,22 +306,6 @@
 .garden-prose h5 { font-size: 1rem; }
 .garden-prose h6 { font-size: 0.9rem; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.06em; }
 
-.garden-prose h2 .heading-anchor,
-.garden-prose h3 .heading-anchor,
-.garden-prose h4 .heading-anchor {
-  opacity: 0;
-  margin-left: 0.5rem;
-  color: var(--garden);
-  text-decoration: none;
-  font-weight: 400;
-  transition: opacity 0.15s ease;
-}
-.garden-prose h2:hover .heading-anchor,
-.garden-prose h3:hover .heading-anchor,
-.garden-prose h4:hover .heading-anchor {
-  opacity: 1;
-}
-
 .garden-prose p {
   margin: 1.1em 0;
 }

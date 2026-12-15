@@ -307,9 +307,13 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       const handler = async (e: Event) => {
         e.preventDefault();
         e.stopPropagation();
+        const hash = h.id;
+        if (hash) {
+          history.replaceState(null, "", `#${hash}`);
+        }
         const url = `${window.location.origin}/?p=${encodeURIComponent(
           note.slug
-        )}#${h.id}`;
+        )}${hash ? `#${hash}` : ""}`;
         try {
           await navigator.clipboard.writeText(url);
           btn.innerHTML = CHECK_SVG;
@@ -328,6 +332,36 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       h.appendChild(btn);
     });
     // Make heading-copy-link visible on heading hover (CSS handles via :hover)
+
+    // 4b. Scroll to URL #hash on mount and hashchange (supports both #kebab-id and #Heading+Text)
+    const scrollToCurrentHash = () => {
+      const rawHash = window.location.hash.replace(/^#/, "");
+      if (!rawHash) return;
+      let decoded = rawHash;
+      try {
+        decoded = decodeURIComponent(rawHash.replace(/\+/g, " "));
+      } catch {
+        /* use rawHash */
+      }
+      const slugged = decoded
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-");
+      const target =
+        document.getElementById(rawHash) ||
+        document.getElementById(decoded) ||
+        (slugged ? document.getElementById(slugged) : null) ||
+        Array.from(root.querySelectorAll<HTMLElement>("h1, h2, h3, h4, h5, h6")).find(
+          (el) => el.textContent?.trim().toLowerCase() === decoded.toLowerCase()
+        );
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    };
+    const hashTimer = setTimeout(scrollToCurrentHash, 60);
+    window.addEventListener("hashchange", scrollToCurrentHash);
 
     // 5. Interactive persistent checkboxes (localStorage per note)
     const checkboxes = root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
@@ -453,6 +487,8 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
     return () => {
       calloutHandlers.forEach((fn) => fn());
       copyHandlers.forEach((fn) => fn());
+      clearTimeout(hashTimer);
+      window.removeEventListener("hashchange", scrollToCurrentHash);
       headingHandlers.forEach((fn) => fn());
       checkboxHandlers.forEach((fn) => fn());
       audioCleanups.forEach((fn) => fn());
