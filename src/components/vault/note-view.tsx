@@ -4,16 +4,12 @@ import { useEffect, useRef, useState, useLayoutEffect, useMemo, useCallback } fr
 import { GardenLink, navigate } from "./vault-link";
 import {
   Calendar,
-  Clock,
-  FileText,
   Hash,
   BookOpen,
   Share2,
   Shuffle,
-  Link2,
   Check,
   Printer,
-  CornerDownRight,
   User,
   RotateCcw,
 } from "lucide-react";
@@ -534,7 +530,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
     };
   }, [html]);
 
-  const readingTime = Math.max(1, Math.round(note.wordCount / 220));
   const dateStr = note.publishDate
     ? new Date(note.publishDate).toLocaleDateString("en-US", {
         year: "numeric",
@@ -605,31 +600,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
             )}
           </div>
       </>
-
-      {/* Stats footer */}
-      <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 bg-surface/20 px-4 py-3 text-xs text-muted-foreground">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="inline-flex items-center gap-1.5">
-            <FileText className="h-3 w-3" />
-            {note.wordCount} words
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="h-3 w-3" />
-            {readingTime} min read
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Link2 className="h-3 w-3" />
-            {note.links.length} outgoing
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CornerDownRight className="h-3 w-3" />
-            {note.backlinks.length} backlinks
-          </span>
-        </div>
-        <span className="font-mono text-[10px] text-muted-foreground/50">
-          {note.path}
-        </span>
-      </footer>
     </article>
   );
 }
