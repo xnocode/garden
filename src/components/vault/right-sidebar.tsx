@@ -4,11 +4,10 @@ import type { GraphData } from "@/lib/notes";
 import { InteractiveGraphWidget } from "./interactive-graph-widget";
 import { TableOfContents, type TocItem } from "./table-of-contents";
 
-const HOME_OUTLINE = [
-  { id: "featured", label: "Featured" },
-  { id: "recently-tended", label: "Recently tended" },
-  { id: "explore", label: "Explore" },
-  { id: "tags", label: "Tags" },
+const HOME_OUTLINE: TocItem[] = [
+  { id: "featured", text: "Featured", level: 2 },
+  { id: "recently-tended", text: "Recently tended", level: 2 },
+  { id: "explore", text: "Explore", level: 2 },
 ];
 
 export function RightSidebar({
@@ -34,24 +33,7 @@ export function RightSidebar({
       {currentSlug && tocItems.length > 0 && (
         <TableOfContents items={tocItems} />
       )}
-      {isHome && (
-        <div>
-          <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-foreground/85">
-            On this page
-          </div>
-          <nav className="space-y-1.5">
-            {HOME_OUTLINE.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="block py-0.5 text-[13px] text-muted-foreground transition-colors hover:text-garden"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      )}
+      {isHome && <TableOfContents items={HOME_OUTLINE} />}
     </aside>
   );
 }

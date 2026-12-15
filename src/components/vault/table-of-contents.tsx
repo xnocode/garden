@@ -124,10 +124,10 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
       className="text-sm max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       aria-label="Table of contents"
     >
-      <h2 className="sticky top-0 bg-background/95 backdrop-blur-xs pb-3 pt-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground z-10">
+      <h2 className="sticky top-0 z-10 bg-background/95 pb-2.5 pt-0 text-[11px] font-semibold uppercase tracking-wider text-foreground/85 backdrop-blur-xs">
         On this page
       </h2>
-      <ul className="space-y-1 border-l border-border pb-4">
+      <ul className="border-l border-border pb-4">
         {items.map((item) => (
           <li key={item.id}>
             <a
@@ -148,12 +148,12 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   isClickingRef.current = false;
                 }, 800);
               }}
-              className={`block border-l-2 -ml-px py-1 text-muted-foreground transition-colors hover:text-foreground ${
-                item.level === 3 ? "pl-5" : item.level === 4 ? "pl-8" : "pl-3"
+              className={`-ml-px block border-l py-1 text-[13px] leading-snug transition-colors ${
+                item.level === 3 ? "pl-5" : item.level === 4 ? "pl-8" : "pl-3.5"
               } ${
                 activeId === item.id
-                  ? "border-garden text-garden font-medium"
-                  : "border-transparent hover:border-border"
+                  ? "border-garden font-medium text-garden"
+                  : "border-transparent text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground"
               }`}
             >
               {item.text}
