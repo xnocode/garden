@@ -49,8 +49,6 @@ while count <= 5:
 | 6     | False                   | stop        |
 The loop stops when the condition becomes `False`.
 
-<div data-widget="while-loop-stepper"></div>
-
 > [!question] Question
 > Write a program in Python to print numbers from 1 to 5
 

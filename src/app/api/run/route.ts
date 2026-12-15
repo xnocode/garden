@@ -66,6 +66,74 @@ interface RunRequest {
   code: string;
   language: string;
   input?: string;
+  trace?: boolean;
+}
+
+const PYTHON_LANGS = new Set(["python", "python3", "py"]);
+
+function buildPythonTraceWrapper(userCode: string): string {
+  const b64 = Buffer.from(userCode, "utf8").toString("base64");
+  return `import sys, io, json, base64, types
+_USER_CODE = base64.b64decode("${b64}").decode("utf-8")
+_buf = io.StringIO()
+_steps = []
+_MAX_STEPS = 120
+_err = None
+
+def _fmt(v):
+    try:
+        r = repr(v)
+        return r if len(r) <= 80 else r[:77] + "..."
+    except Exception:
+        return "<unprintable>"
+
+def _snap_locals(frame):
+    out = {}
+    for k, v in frame.f_locals.items():
+        if k.startswith("__"):
+            continue
+        if isinstance(v, (types.ModuleType, types.FunctionType, type)):
+            continue
+        out[k] = _fmt(v)
+    return out
+
+def _tracer(frame, event, arg):
+    if frame.f_code.co_filename != "<user>":
+        return _tracer
+    if event in ("line", "return"):
+        if len(_steps) >= _MAX_STEPS:
+            sys.settrace(None)
+            return None
+        _steps.append({
+            "line": frame.f_lineno,
+            "event": event,
+            "locals": _snap_locals(frame),
+            "output": _buf.getvalue(),
+        })
+    return _tracer
+
+_old_out = sys.stdout
+sys.stdout = _buf
+_ns = {"__name__": "__main__"}
+try:
+    _compiled = compile(_USER_CODE, "<user>", "exec")
+    sys.settrace(_tracer)
+    exec(_compiled, _ns, _ns)
+except Exception as _e:
+    _err = f"{type(_e).__name__}: {_e}"
+finally:
+    sys.settrace(None)
+    sys.stdout = _old_out
+    if _steps:
+        _steps[-1]["output"] = _buf.getvalue()
+        _steps[-1]["locals"] = {k: _fmt(v) for k, v in _ns.items() if not k.startswith("__") and not isinstance(v, (types.ModuleType, types.FunctionType, type))}
+
+print("__TRACE_JSON__:" + json.dumps({
+    "steps": _steps,
+    "error": _err,
+    "truncated": len(_steps) >= _MAX_STEPS,
+}))
+`;
 }
 
 interface Judge0Response {
@@ -82,14 +150,15 @@ interface Judge0Response {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as RunRequest;
-    const { code, language, input } = body;
+    const { code, language, input, trace } = body;
     if (!code || !language) {
       return NextResponse.json(
         { error: "code and language are required" },
         { status: 400 }
       );
     }
-    const languageId = LANGUAGE_MAP[language.toLowerCase()];
+    const langLower = language.toLowerCase();
+    const languageId = LANGUAGE_MAP[langLower];
     if (!languageId) {
       return NextResponse.json(
         {
@@ -99,9 +168,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const isPythonTrace = Boolean(trace && PYTHON_LANGS.has(langLower));
+    const sourceToRun = isPythonTrace ? buildPythonTraceWrapper(code) : code;
+
     // Submit to Judge0 CE with wait=true for synchronous result.
     // Use base64 encoding to avoid UTF-8 conversion issues.
-    const encodedCode = Buffer.from(code).toString("base64");
+    const encodedCode = Buffer.from(sourceToRun).toString("base64");
     const encodedInput = Buffer.from(input || "").toString("base64");
     const submissionRes = await fetch(
       `${JUDGE0_URL}/submissions/?base64_encoded=true&wait=true&fields=stdout,stderr,compile_output,message,time,memory,status,token`,
@@ -134,11 +206,41 @@ export async function POST(req: NextRequest) {
         return s;
       }
     };
+    const stdout = decode(result.stdout);
+    const stderr = decode(result.stderr);
+    const compileOutput = decode(result.compile_output);
+    const message = decode(result.message);
+
+    if (isPythonTrace) {
+      const marker = "__TRACE_JSON__:";
+      const idx = stdout ? stdout.lastIndexOf(marker) : -1;
+      if (idx !== -1 && stdout) {
+        try {
+          const parsed = JSON.parse(stdout.slice(idx + marker.length).trim());
+          return NextResponse.json({
+            steps: parsed.steps ?? [],
+            error: parsed.error ?? null,
+            truncated: Boolean(parsed.truncated),
+            time: result.time,
+          });
+        } catch {
+          /* fall through */
+        }
+      }
+      return NextResponse.json(
+        {
+          steps: [],
+          error: stderr || compileOutput || message || "Failed to trace Python code",
+        },
+        { status: 200 }
+      );
+    }
+
     return NextResponse.json({
-      stdout: decode(result.stdout),
-      stderr: decode(result.stderr),
-      compileOutput: decode(result.compile_output),
-      message: decode(result.message),
+      stdout,
+      stderr,
+      compileOutput,
+      message,
       time: result.time,
       memory: result.memory,
       status: result.status,
