@@ -1,5 +1,43 @@
 [
   {
+    "version": "v2.2.0",
+    "date": "2026-12-15",
+    "title": "Clean Path URLs, Backlinks & Serial Folder Ordering",
+    "badge": "RELEASE",
+    "category": "core",
+    "changes": [
+      "Clean path routing (/Folder/note) across Explorer, search, graph, and internal links while preserving legacy /?p= links",
+      "Added Obsidian Publish-style 'Links to this page' backlinks section and matching H1/H2 bottom dividers",
+      "Explorer now sorts main folders A–Z, subfolders and files by serial order, and auto-expands & highlights the active note",
+      "Converted vault wikilinks to Obsidian filename format so links resolve natively in both Obsidian and the web app",
+      "Updated note checkboxes to read-only state controlled directly from Obsidian markdown"
+    ]
+  },
+  {
+    "version": "v2.1.0",
+    "date": "2026-12-12",
+    "title": "Obsidian Docs Layout, Interactive Graph & Heading Anchors",
+    "badge": "DESIGN",
+    "category": "feature",
+    "changes": [
+      "Redesigned the 3-column layout, sidebar search, and 'On this page' outline to mirror Obsidian Publish",
+      "Upgraded the Interactive Graph with smooth zoom/pan, node focus, and instant click navigation",
+      "Added hover-only heading anchor copy links and hover preview popovers across internal links"
+    ]
+  },
+  {
+    "version": "v2.0.0",
+    "date": "2026-12-08",
+    "title": "Vault Rebrand & Simplified Static Publishing",
+    "badge": "MAJOR",
+    "category": "core",
+    "changes": [
+      "Rebranded repository, site metadata, and domain to Vault (xnocode.vercel.app)",
+      "Removed account sign-in, email verification, ads, and comment widgets for a pure distraction-free reading experience",
+      "Switched to visibility: public / visibility: private frontmatter so private notes stay excluded from build output and git"
+    ]
+  },
+  {
     "version": "v1.6.0",
     "date": "2026-11-20",
     "title": "Manuscript Reader Refinement & Automatic PDF Page Count",
@@ -19,9 +57,9 @@
     "badge": "ANALYTICS",
     "category": "feature",
     "changes": [
-      "Admin-only Task Analytics section with Project Summary, History Table, and Graphical History tabs — all generated from live Taskwarrior data",
-      "Authentic diverging horizontal bar chart for task ghistory: soft crimson for Added, sage-teal for Completed, warm gold for Deleted — styled to match the garden palette",
-      "Fixed Vercel build failure caused by illegal route export in the code runner API and simplified Google Fonts variable font configuration"
+      "Task Analytics section with Project Summary, History Table, and Graphical History tabs — generated from Taskwarrior data",
+      "Diverging horizontal bar chart for task history: soft crimson for Added, teal for Completed, warm gold for Deleted",
+      "Fixed Vercel build route export in the code runner API and simplified Google Fonts variable font configuration"
     ]
   },
   {
@@ -31,9 +69,9 @@
     "badge": "RPG",
     "category": "feature",
     "changes": [
-      "XP penalty now scales +50% per day late (capped 10×) — the longer you wait, the more you lose",
+      "XP penalty scales +50% per day late (capped 10×)",
       "Early bird bonus rewards completing tasks ahead of schedule: +30% per day early, capped at 3× base XP",
-      "Pending task table now shows live projected XP — gold ⚡ if early, green if on-time, red if overdue"
+      "Pending task table shows live projected XP — gold if early, green if on-time, red if overdue"
     ]
   },
   {
@@ -68,19 +106,18 @@
     "category": "feature",
     "changes": [
       "Series collections with ordered reading paths via note frontmatter",
-      "Series-aware prev/next navigation with part banners on notes",
+      "Series-aware navigation with part banners on notes",
       "Collections page, home section, header nav and sitemap coverage"
     ]
   },
   {
     "version": "v1.0.0",
     "date": "2026-08-15",
-    "title": "Email Verification, Private Notes & Fully Static Engine",
+    "title": "Private Notes & Fully Static Engine",
     "badge": "MAJOR",
     "category": "core",
     "changes": [
-      "Email verification with OTP and reset links for accounts",
-      "Private notes excluded from GitHub and bundle — admin-only via DB",
+      "Private notes excluded from GitHub and client bundle",
       "Fully static engine with zero server round-trips on navigation"
     ]
   },
@@ -103,7 +140,7 @@
     "badge": "FEATURE",
     "category": "core",
     "changes": [
-      "Strict publishing pipeline: Only notes with 'draft: false' frontmatter are deployed to the live garden",
+      "Strict publishing pipeline: Only notes with 'draft: false' frontmatter are deployed to the live vault",
       "Automatic draft filtering: Notes with 'draft: true' or unlisted drafts are strictly ignored during deployment",
       "Ensures private vault notes and work-in-progress thoughts remain safe and protected"
     ]
@@ -135,12 +172,11 @@
   {
     "version": "v0.5.0",
     "date": "2026-07-16",
-    "title": "Discussion & Comments",
-    "badge": "COMMUNITY",
-    "category": "ui",
+    "title": "Community & Search Polish",
+    "badge": "UI",
+    "category": "feature",
     "changes": [
-      "Added Giscus discussion thread under every published note",
-      "Integrated responsive ad layout components for mobile & desktop",
+      "Added discussion and feedback integration under notes",
       "Enhanced search index & date formatting improvements"
     ]
   },
@@ -162,7 +198,7 @@
     "badge": "LAUNCH",
     "category": "core",
     "changes": [
-      "Open sourced Digital Garden platform on GitHub",
+      "Open sourced the Vault platform on GitHub",
       "Interactive 2D Knowledge Graph visualization for note connections",
       "Taskwarrior task management integration synced with local setup"
     ]
@@ -186,7 +222,7 @@
     "badge": "FOUNDATION",
     "category": "core",
     "changes": [
-      "Initial creation of the Digital Garden knowledge base structure",
+      "Initial creation of the Vault knowledge base structure",
       "Established Zettelkasten note organization, tags hierarchy, and linking conventions",
       "Local vault setup for university study notes and personal essays"
     ]

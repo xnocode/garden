@@ -396,7 +396,7 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
     return a.title.localeCompare(b.title);
   });
   const root: ExplorerNode = {
-    name: "garden",
+    name: "vault",
     path: "",
     type: "folder",
     children: [],
@@ -465,19 +465,23 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
 
 const PRECOMPUTED_STATS = (() => {
   const tagSet = new Set<string>();
+  const linkEdgeSet = new Set<string>();
   let totalWords = 0;
-  let totalLinks = 0;
   let lastUpdated: string | null = null;
   for (const n of NOTES) {
     totalWords += n.wordCount;
-    totalLinks += n.links.length;
+    for (const l of n.links) {
+      if (l.exists && l.slug !== n.slug) {
+        linkEdgeSet.add(`${n.slug}->${l.slug}`);
+      }
+    }
     for (const t of n.tags) tagSet.add(t);
     if (!lastUpdated || n.updatedAt > lastUpdated) lastUpdated = n.updatedAt;
   }
   return {
     totalNotes: NOTES.length,
     totalWords,
-    totalLinks,
+    totalLinks: linkEdgeSet.size,
     totalTags: tagSet.size,
     lastUpdated,
   };

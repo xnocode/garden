@@ -64,7 +64,7 @@ export function SeriesListView({ series }: { series: SeriesEntry[] }) {
           Collections
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Ordered reading paths through the garden — start at part 1 and follow
+          Ordered reading paths through the vault — start at part 1 and follow
           the trail.
         </p>
       </header>
@@ -216,7 +216,7 @@ export function SearchView({
 }
 
 // ----------------------------------------------------------------------------
-// Colophon — how the garden is made
+// Colophon — how the vault is built
 // ----------------------------------------------------------------------------
 export function ColophonView({
   noteCount,
@@ -242,7 +242,7 @@ export function ColophonView({
     <div className="garden-prose mx-auto max-w-2xl garden-fade-in">
       <h1>Colophon</h1>
       <p className="text-muted-foreground">
-        How this garden is grown.
+        How this vault is built and published.
       </p>
 
       {/* Live stats */}
@@ -271,10 +271,10 @@ export function ColophonView({
 
       <h2>The stack</h2>
       <p>
-        This digital garden is built on <strong>Next.js 16</strong> with the
-        App Router, <strong>TypeScript</strong>, and <strong>Tailwind CSS</strong>.
-        Notes live in an <strong>Obsidian</strong> vault as plain Markdown files
-        and are rendered with a custom Obsidian-flavored Markdown engine —
+        This vault is built on <strong>Next.js 16</strong> with the App Router,{" "}
+        <strong>TypeScript</strong>, and <strong>Tailwind CSS</strong>. Notes
+        live in an <strong>Obsidian</strong> vault as plain Markdown files and
+        are rendered with a custom Obsidian-flavored Markdown engine —
         supporting wikilinks, callouts, embeds, math (KaTeX), Mermaid diagrams,
         and Shiki syntax highlighting.
       </p>
@@ -282,15 +282,16 @@ export function ColophonView({
       <h2>The publish flow</h2>
       <p>
         Every note carries YAML frontmatter. A note is published to the site
-        only when its frontmatter sets <code>draft: false</code>. Everything
-        else stays private in the vault.
+        only when its frontmatter sets <code>visibility: public</code> (or omits
+        it). Any note marked <code>visibility: private</code> stays private in
+        the vault and is excluded from static output and git.
       </p>
       <pre>
         <code>{`---
 title: "My Note"
 description: "A short summary."
-draft: false
-date: 2024-08-15
+visibility: public
+date: 2026-12-15
 tags: [essay, thinking]
 ---
 
@@ -298,13 +299,13 @@ The body of the note…`}</code>
       </pre>
       <p>
         From the terminal, a single command scans the vault, renders every
-        publishable note to HTML, computes backlinks and the graph, copies
-        assets, and syncs everything into the database:
+        public note to HTML, computes backlinks and the graph, copies assets,
+        and generates static JSON payloads:
       </p>
       <pre>
-        <code>{`$ bun run publish          # publish all draft:false notes
-$ bun run publish --watch  # auto re-publish on save
-$ bun run dev              # preview at localhost:3000`}</code>
+        <code>{`$ bun run publish        # publish all public notes
+$ bun run publish:watch  # auto re-publish on save
+$ bun run dev            # preview at localhost:3000`}</code>
       </pre>
 
       <h2>Features</h2>
@@ -312,30 +313,30 @@ $ bun run dev              # preview at localhost:3000`}</code>
         <li>
           <strong>Obsidian-flavored markdown</strong> — wikilinks{" "}
           <code>[[Note]]</code>, embeds <code>![[Note]]</code>, section
-          transclusions <code>![[Note#heading]]</code>, callouts (12 types),
-          highlights, comments, tags, math, mermaid.
+          transclusions <code>![[Note#heading]]</code>, callouts, highlights,
+          tags, math, and Mermaid diagrams.
+        </li>
+        <li>
+          <strong>Clean path URLs</strong> — notes resolve at{" "}
+          <code>/Folder/note</code> with an Obsidian-style folder explorer,
+          serial-ordered subfolders, and active-note highlighting.
         </li>
         <li>
           <strong>Interactive graph</strong> — force-directed knowledge graph
-          with tag filtering, pan/zoom/drag, and click-to-navigate.
+          with pan, zoom, drag, hover focus, and click-to-navigate.
+        </li>
+        <li>
+          <strong>On this page &amp; Links to this page</strong> — sticky
+          heading outline in the right sidebar and automatic backlinks with
+          hover-popover previews.
         </li>
         <li>
           <strong>Command palette</strong> — <kbd>⌘K</kbd> full-text search
           with keyboard navigation.
         </li>
         <li>
-          <strong>Reading history</strong> — visited notes tracked locally,
-          shown in the sidebar.
-        </li>
-        <li>
           <strong>Release History</strong> — view feature updates and release logs at{" "}
           <GardenLink href="/?view=changelog" className="text-garden underline font-medium">Changelog</GardenLink>.
-        </li>
-        <li>
-          <strong>Related notes</strong> — shared tags + 2-hop link analysis.
-        </li>
-        <li>
-          <strong>Backlinks</strong> with hover-popover previews.
         </li>
         <li>
           <strong>RSS feed</strong> (<code>/api/rss</code>) and{" "}
@@ -346,16 +347,16 @@ $ bun run dev              # preview at localhost:3000`}</code>
           list.
         </li>
         <li>
-          <strong>Dark / light theme</strong> — darkest by default.
+          <strong>Dark / light theme</strong> — dark by default, toggleable from
+          the sidebar.
         </li>
       </ul>
 
       <h2>The design</h2>
       <p>
-        The darkest theme by default — a near-black canvas with a sage-green
-        accent, inspired by Quartz and Obsidian. Typography pairs Schibsted
-        Grotesk for headings, Source Sans 3 for body, and IBM Plex Mono for
-        code.
+        A dark-first, distraction-free reading layout inspired by Obsidian
+        Publish — deep charcoal surfaces paired with a subtle violet accent,
+        clean sans-serif typography, and IBM Plex Mono for code and metadata.
       </p>
 
       <div className="callout" data-callout="tip">
@@ -374,7 +375,7 @@ $ bun run dev              # preview at localhost:3000`}</code>
 
       {lastUpdated && (
         <p className="text-muted-foreground text-sm">
-          {noteCount} notes currently growing · last tended {lastUpdated}.
+          {noteCount} published notes · last updated {lastUpdated}.
         </p>
       )}
     </div>
@@ -403,7 +404,7 @@ export function NotFoundView({ slug }: { slug: string }) {
           href="/"
           className="inline-flex items-center gap-2 rounded-md bg-garden px-4 py-2 text-sm font-medium text-garden-foreground"
         >
-          <Sprout className="h-4 w-4" /> Back to the garden
+          <Sprout className="h-4 w-4" /> Back to the vault
         </GardenLink>
       </div>
     </div>
