@@ -327,6 +327,21 @@ export function GraphView({
         }
         a.vx += (cx - a.x) * CENTERING;
         a.vy += (cy - a.y) * CENTERING;
+
+        // Gentle cosmic drift when not hovering/dragging so nodes float like stars.
+        if (st.hoveredIndex < 0 && st.mode !== "drag") {
+          const t = performance.now() * 0.00035;
+          const phase = i * 1.6180339;
+          a.vx += Math.cos(t + phase) * 0.014;
+          a.vy += Math.sin(t * 0.85 + phase) * 0.014;
+          // Subtle slow orbital swirl around graph center
+          const rx = a.x - cx;
+          const ry = a.y - cy;
+          const dist = Math.hypot(rx, ry) || 1;
+          a.vx += (-ry / dist) * 0.008;
+          a.vy += (rx / dist) * 0.008;
+        }
+
         a.vx *= DAMPING;
         a.vy *= DAMPING;
         const sp = Math.hypot(a.vx, a.vy);
@@ -425,7 +440,18 @@ export function GraphView({
         ctx.globalAlpha = hovered >= 0 ? (isHovered || isNeighbor ? 1 : 0.22) : 1;
 
         let fill = node.degree === 0 ? colors.nodeDim : colors.node;
-        if (isHovered) fill = colors.accent;
+        if (isHovered || i === curIdx) fill = colors.accent;
+
+        if (isHovered || i === curIdx) {
+          ctx.save();
+          ctx.globalAlpha = isHovered ? 0.25 : 0.16;
+          ctx.beginPath();
+          ctx.arc(node.x, node.y, r + 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = colors.accent;
+          ctx.fill();
+          ctx.restore();
+          ctx.globalAlpha = hovered >= 0 ? (isHovered || isNeighbor ? 1 : 0.22) : 1;
+        }
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
@@ -465,11 +491,8 @@ export function GraphView({
     // ---------------- Main loop ----------------
     let rafId = 0;
     const loop = () => {
-      if (st.running) {
-        step();
-        st.frame++;
-        if (st.frame > SETTLE_FRAMES) st.running = false;
-      }
+      step();
+      st.frame++;
       draw();
       rafId = requestAnimationFrame(loop);
     };
