@@ -49,15 +49,6 @@ export async function getTotalVisitors(): Promise<number> {
           name: "screenPageViews", // Standard metric for total page views in GA4
         },
       ],
-      dimensionFilter: {
-        filter: {
-          fieldName: "hostName",
-          stringFilter: {
-            matchType: "EXACT",
-            value: "xnocode.vercel.app",
-          },
-        },
-      },
     });
 
     const value = response.rows?.[0]?.metricValues?.[0]?.value;
