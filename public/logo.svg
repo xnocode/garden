@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#221733" />
+      <stop offset="100%" stop-color="#0D0A14" />
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9333EA" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tl" x1="12%" y1="15%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#F3E8FF" />
+      <stop offset="55%" stop-color="#D8B4FE" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+    <linearGradient id="tr" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="60%" stop-color="#7E22CE" />
+      <stop offset="100%" stop-color="#581C87" />
+    </linearGradient>
+    <linearGradient id="bl" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="55%" stop-color="#C084FC" />
+      <stop offset="100%" stop-color="#E9D5FF" />
+    </linearGradient>
+    <linearGradient id="br" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#EDE9FE" />
+      <stop offset="50%" stop-color="#9333EA" />
+      <stop offset="100%" stop-color="#4C1D95" />
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="30" fill="url(#bg)" />
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="29.25" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1.5" />
+  <ellipse cx="64" cy="108" rx="34" ry="7" fill="url(#glow)" />
+
+  <g transform="translate(14, 14) scale(1.5625)">
+    <path d="M32 7C26 7 25 18 19 24C14 29 7 27 7 32C7 35 12 37 18 35C24 33 29 27 32 21C33.5 18 34.5 7 32 7Z" fill="url(#tl)" />
+    <path d="M32 7C37 7 40 16 45 22C50 28 57 27 57 32C57 36 51 38 45 36C39 34 34 27 32 21C31 18 30 7 32 7Z" fill="url(#tr)" />
+    <path d="M7 32C7 37 16 39 21 45C26 51 28 57 33 57C36 57 35 50 33 44C31 38 25 34 19 32C15 30.8 7 29.5 7 32Z" fill="url(#bl)" />
+    <path d="M57 32C57 37 49 41 44 46C39 51 37 57 33 57C30 57 29 49 32 43C35 37 41 34 47 32.5C51 31.5 57 29.5 57 32Z" fill="url(#br)" />
+  </g>
+</svg>
