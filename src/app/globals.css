@@ -921,11 +921,23 @@ html.garden-boot::after {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Heading copy-link button visibility (shown on heading hover) */
+/* Heading copy-link button visibility */
+.garden-prose .heading-copy-link {
+  opacity: 0.35;
+}
+.garden-prose h1:hover .heading-copy-link,
 .garden-prose h2:hover .heading-copy-link,
 .garden-prose h3:hover .heading-copy-link,
-.garden-prose h4:hover .heading-copy-link {
+.garden-prose h4:hover .heading-copy-link,
+.garden-prose h5:hover .heading-copy-link,
+.garden-prose h6:hover .heading-copy-link,
+.garden-prose .heading-copy-link:focus-visible {
   opacity: 1 !important;
+}
+@media (hover: none) {
+  .garden-prose .heading-copy-link {
+    opacity: 0.7;
+  }
 }
 .heading-copy-link:hover {
   color: var(--garden) !important;

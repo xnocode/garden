@@ -288,9 +288,9 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
         .catch((err: unknown) => console.error("mermaid load failed:", err));
     }
 
-    // 4. Heading copy-link buttons (h2/h3/h4 with ids)
+    // 4. Heading copy-link buttons (all headings with ids)
     const headingEls = root.querySelectorAll(
-      "h2[id], h3[id], h4[id]"
+      "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]"
     ) as NodeListOf<HTMLHeadingElement>;
     const headingHandlers: Array<() => void> = [];
     const LINK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
@@ -303,7 +303,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       btn.setAttribute("aria-label", "Copy link to this section");
       btn.innerHTML = LINK_SVG;
       btn.style.cssText =
-        "display:inline-flex;align-items:center;justify-content:center;margin-left:0.5rem;padding:2px;border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;opacity:0;transition:opacity 0.15s ease, color 0.15s ease;vertical-align:middle;";
+        "display:inline-flex;align-items:center;justify-content:center;margin-left:0.5rem;padding:2px;border:none;background:transparent;color:var(--muted-foreground);cursor:pointer;transition:opacity 0.15s ease, color 0.15s ease;vertical-align:middle;";
       const handler = async (e: Event) => {
         e.preventDefault();
         e.stopPropagation();
