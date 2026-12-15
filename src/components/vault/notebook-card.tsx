@@ -43,7 +43,7 @@ export function NotebookCard({ book, onClick, index = 0 }: NotebookCardProps) {
       className="group relative flex flex-col items-center cursor-pointer select-none py-4 px-2 transition-transform duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-garden transform-gpu"
     >
       {/* ── 3D STANDING NOTEBOOK CONTAINER ────────────────────────────────── */}
-      <div className="relative w-40 sm:w-44 h-56 sm:h-64 flex items-center justify-center transition-transform duration-300 transform-gpu group-hover:-translate-y-2">
+      <div className="relative w-44 sm:w-48 h-60 sm:h-64 flex items-center justify-center transition-transform duration-300 transform-gpu group-hover:-translate-y-2">
         
         {/* Layer 1: Leftmost open parchment pages (peeking behind for realistic depth) */}
         <div
@@ -211,7 +211,7 @@ export function NotebookCard({ book, onClick, index = 0 }: NotebookCardProps) {
       </div>
 
       {/* ── NOTEBOOK TITLE & METADATA LABELS (BELOW) ────────────────────── */}
-      <div className="mt-6 text-center max-w-[180px] sm:max-w-[195px] w-full">
+      <div className="mt-7 text-center max-w-[200px] sm:max-w-[220px] w-full">
         <h4 className="font-serif text-sm font-semibold text-foreground group-hover:text-garden transition-colors line-clamp-2 leading-snug">
           {book.title}
         </h4>
