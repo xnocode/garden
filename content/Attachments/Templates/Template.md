@@ -38,8 +38,6 @@ const parsedOrder = orderInput && orderInput.trim() !== "" && !Number.isNaN(Numb
 -%>
 ---
 title: "<% cleanTitle %>"
-aliases: <% cleanTitle ? `["${cleanTitle}"]` : "[]" %>
-description: ""
 author: Ridoy
 visibility: public
 date: <% tp.file.creation_date("YYYY-MM-DD") %>
