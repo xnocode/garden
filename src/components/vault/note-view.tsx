@@ -562,7 +562,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       <>
           {note.books && note.books.length > 0 && (
             <div className="mb-10 not-prose">
-              <BooksGallery books={note.books} />
+              <BooksGallery books={note.books} description={note.description ?? undefined} />
             </div>
           )}
 
