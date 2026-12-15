@@ -9,7 +9,6 @@ import {
   type NoteDetail,
 } from "@/lib/notes";
 import { SiteHeader } from "@/components/vault/site-header";
-import { SiteFooter } from "@/components/vault/site-footer";
 import { CommandPalette } from "@/components/vault/command-palette";
 import { ReadingProgress } from "@/components/vault/reading-progress";
 import { ShortcutsHelp } from "@/components/vault/shortcuts-help";
@@ -78,7 +77,6 @@ export default async function Page() {
         <SiteHeader />
         {/* GardenClientRouter owns sidebar + layout + routing — all client-side */}
         <GardenClientRouter data={appData} />
-        <SiteFooter noteCount={notes.length} />
         <CommandPalette />
         <ShortcutsHelp />
       </div>

@@ -16,7 +16,6 @@ import { GardenHome } from "@/components/vault/vault-home";
 import {
   TagView,
   SearchView,
-  ColophonView,
 } from "@/components/vault/views";
 import { Sidebar } from "@/components/vault/sidebar";
 import { RightSidebar } from "@/components/vault/right-sidebar";
@@ -132,9 +131,6 @@ export function GardenClientRouter({ data }: Props) {
   } else if (tag) {
     content = <TagView tag={tag} notes={tagNotes} />;
     mainWidthClass = "max-w-[1600px]";
-  } else if (view === "colophon") {
-    content = <ColophonView noteCount={data.stats.totalNotes} stats={data.stats} />;
-    mainWidthClass = "max-w-3xl";
   } else if (q) {
     content = <SearchView q={q} results={searchResults} />;
     mainWidthClass = "max-w-3xl";
