@@ -6,8 +6,6 @@ visibility: public
 date: 2026-08-27
 updatedAt: 2026-08-27
 tags: []
-series:
-seriesOrder:
 aliases: ["Structures of Manuscripts & Notebooks"]
 ---
 This is my personal library of handwritten study notes, lecture manuscripts, and digital notebooks — all shared directly via cloud storage and displayed as an interactive 3D gallery above.

@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 26
+order: 26
 aliases: ["Python Break"]
 ---
 `break` is used to stop the loop immediately.

@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 11
+order: 11
 aliases: ["Python User Input"]
 ---
 `input()` → used to take input from the user

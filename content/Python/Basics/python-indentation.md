@@ -8,8 +8,7 @@ tags:
   - python
   - aiml
 updatedAt: 2026-07-23
-series: "Python"
-seriesOrder: 3
+order: 3
 aliases: ["Python Indentation"]
 ---
 Indentation means adding spaces at the beginning of a line to define code blocks. In Python, indentation is required. It tells Python which lines belong together.

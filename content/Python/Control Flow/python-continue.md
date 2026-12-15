@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 27
+order: 27
 aliases: ["Python Continue"]
 ---
 `continue` is used to skip the current iteration and move to the next one.

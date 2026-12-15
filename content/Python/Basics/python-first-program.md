@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 5
+order: 5
 aliases: ["Python First Program"]
 ---
 In Python, this is the first program we are writing where we print something on the screen. So we created our first file here,

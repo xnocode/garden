@@ -8,7 +8,6 @@ import type {
   GraphData,
   TagInfo,
   ExplorerNode,
-  SeriesEntry,
 } from "@/lib/notes";
 import { NoteView } from "@/components/vault/note-view";
 import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
@@ -29,7 +28,6 @@ export interface GardenAppData {
   noteDetails: Record<string, NoteDetail>;
   graph: GraphData;
   tags: TagInfo[];
-  series: SeriesEntry[];
   explorer: ExplorerNode[];
   stats: {
     totalNotes: number;

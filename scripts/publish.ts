@@ -88,10 +88,7 @@ interface ParsedFile {
   books?: BookItem[];
   content: string;
   raw: string;
-  prevSlug?: string | null;
-  nextSlug?: string | null;
-  series?: string | null;
-  seriesOrder?: number | null;
+  order?: number | null;
 }
 
 export interface RenderedNote extends ParsedFile {
@@ -301,18 +298,12 @@ async function parsePass(files: string[]): Promise<ParsedFile[]> {
       books,
       content,
       raw,
-      prevSlug: typeof data.prev === "string" ? slugify(data.prev) : null,
-      nextSlug: typeof data.next === "string" ? slugify(data.next) : null,
-      series:
-        typeof data.series === "string" && data.series.trim()
-          ? data.series.trim()
-          : null,
-      seriesOrder: (() => {
+      order: (() => {
         const rawOrder =
+          data.order ??
           data.seriesOrder ??
           data.seriesNumber ??
           data.series_order ??
-          data.order ??
           data.serial;
         if (typeof rawOrder === "number") return rawOrder;
         if (typeof rawOrder === "string" && rawOrder.trim() !== "") {
@@ -655,10 +646,7 @@ async function exportJsonData(rendered: RenderedNote[]) {
       updatedAt: (r.updatedAt ?? new Date()).toISOString(),
       path: r.path,
       folder: dirname(r.path) === "." ? null : dirname(r.path),
-      prevSlug: r.prevSlug ?? null,
-      nextSlug: r.nextSlug ?? null,
-      series: r.series ?? null,
-      seriesOrder: r.seriesOrder ?? null,
+      order: r.order ?? null,
     };
   });
 

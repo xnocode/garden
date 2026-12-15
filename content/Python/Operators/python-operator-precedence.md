@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 17
+order: 17
 aliases: ["Python Operator Precedence"]
 ---
 **Operator Precedence** → priority of operators (which runs first)

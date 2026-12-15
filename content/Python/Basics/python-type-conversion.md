@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 10
+order: 10
 aliases: ["Python Type Conversion"]
 ---
 

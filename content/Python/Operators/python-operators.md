@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 12
+order: 12
 aliases: ["Python Operators"]
 ---
 Operators are used to perform operations on variables and values.

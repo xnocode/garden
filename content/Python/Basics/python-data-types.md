@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-23
-series: "Python"
-seriesOrder: 8
+order: 8
 aliases: ["Python Data Types"]
 ---
 These are the fundamental data types in Python:

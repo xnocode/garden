@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 14
+order: 14
 aliases: ["Python Assignment Operators"]
 ---
 ```text

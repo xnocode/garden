@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 25
+order: 25
 aliases: ["Python While Loop"]
 ---
 A `while` loop runs as long as the condition is `True`.

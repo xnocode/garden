@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 2
+order: 2
 aliases: ["Python Keywords"]
 ---
 These are the keywords in Python.

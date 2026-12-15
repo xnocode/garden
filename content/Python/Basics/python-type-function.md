@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 9
+order: 9
 aliases: ["Python type() Function"]
 ---
 We can check the data type of a variable using the `type()` function.

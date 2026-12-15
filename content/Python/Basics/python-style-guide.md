@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-23
-series: "Python"
-seriesOrder: 28
+order: 28
 aliases: ["Python Style Guide"]
 ---
 `tot_price` → snake_case  

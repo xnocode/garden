@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 18
+order: 18
 aliases: ["Python Nesting"]
 ---
 Nesting means writing one conditional statement inside another.

@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 13
+order: 13
 aliases: ["Python Arithmetic Operators"]
 ---
 

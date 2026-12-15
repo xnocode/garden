@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 1
+order: 1
 aliases: ["Python Character Set"]
 ---
 Python programs are written using a **character set**, which defines the valid characters recognized by the Python interpreter.

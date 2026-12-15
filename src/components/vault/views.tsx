@@ -12,7 +12,7 @@ import {
   BookMarked,
   BookOpen,
 } from "lucide-react";
-import type { NoteSummary, TagInfo, GraphData, SeriesEntry } from "@/lib/notes";
+import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import { NoteCard } from "./note-card";
 import { formatDate } from "./note-card";
 
@@ -46,114 +46,6 @@ export function TagView({ tag, notes }: { tag: string; notes: NoteSummary[] }) {
           {notes.map((n) => (
             <NoteCard key={n.slug} note={n} />
           ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ----------------------------------------------------------------------------
-// Series views — collections of ordered notes (reading paths)
-// ----------------------------------------------------------------------------
-export function SeriesListView({ series }: { series: SeriesEntry[] }) {
-  return (
-    <div className="garden-fade-in mx-auto max-w-4xl">
-      <header className="mb-8 border-b border-border pb-6">
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-          <BookOpen className="h-7 w-7 text-garden" />
-          Collections
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Ordered reading paths through the vault — start at part 1 and follow
-          the trail.
-        </p>
-      </header>
-      {series.length === 0 ? (
-        <p className="text-muted-foreground">No collections yet.</p>
-      ) : (
-        <div className="space-y-4">
-          {series.map((s) => (
-            <GardenLink
-              key={s.name}
-              href={
-                s.notes[0]
-                  ? `/?p=${encodeURIComponent(s.notes[0].slug)}`
-                  : `/?view=series&name=${encodeURIComponent(s.name)}`
-              }
-              className="group flex items-center justify-between gap-4 rounded-lg border border-border bg-surface/30 p-4 transition-colors hover:border-garden/40"
-            >
-              <span className="min-w-0">
-                <span className="block truncate font-medium text-foreground group-hover:text-garden">
-                  {s.name}
-                </span>
-              </span>
-              <span className="flex-shrink-0 font-mono text-xs text-muted-foreground">
-                {s.notes.length} {s.notes.length === 1 ? "part" : "parts"}
-              </span>
-            </GardenLink>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
-export function SeriesView({
-  name,
-  notes,
-  series,
-}: {
-  name: string;
-  notes: NoteSummary[];
-  series: SeriesEntry[];
-}) {
-  return (
-    <div className="garden-fade-in mx-auto max-w-3xl">
-      <header className="mb-8 border-b border-border pb-6">
-        <nav className="mb-2 text-sm text-muted-foreground">
-          <GardenLink href="/?view=series" className="hover:text-garden">
-            ← all collections
-          </GardenLink>
-        </nav>
-        <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-          <BookOpen className="h-7 w-7 text-garden" />
-          {name}
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          A {notes.length}-part reading path — in order, start to finish.
-        </p>
-      </header>
-      {notes[0] && (
-        <div className="mb-8">
-          <GardenLink
-            href={`/?p=${encodeURIComponent(notes[0].slug)}`}
-            className="inline-flex items-center gap-2 rounded-lg bg-garden px-4 py-2 text-sm font-medium text-garden-foreground transition-colors hover:bg-garden-hover"
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>Start reading: {notes[0].title}</span>
-          </GardenLink>
-        </div>
-      )}
-      {series.length > 1 && (
-        <div className="mt-8 border-t border-border pt-4 text-sm text-muted-foreground">
-          More collections:{" "}
-          {series
-            .filter((s) => s.name !== name)
-            .map((s, i, arr) => (
-              <span key={s.name}>
-                <GardenLink
-                  href={
-                    s.notes[0]
-                      ? `/?p=${encodeURIComponent(s.notes[0].slug)}`
-                      : `/?view=series&name=${encodeURIComponent(s.name)}`
-                  }
-                  className="hover:text-garden"
-                >
-                  {s.name}
-                </GardenLink>
-                {i < arr.length - 1 && ", "}
-              </span>
-            ))}
         </div>
       )}
     </div>

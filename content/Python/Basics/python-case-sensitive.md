@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-23
-series: "Python"
-seriesOrder: 4
+order: 4
 aliases: ["Python Case-Sensitive"]
 ---
 Python is a case-sensitive language. This means uppercase and lowercase letters are treated as different.

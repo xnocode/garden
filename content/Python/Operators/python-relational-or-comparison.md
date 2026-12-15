@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-23
-series: "Python"
-seriesOrder: 15
+order: 15
 aliases: ["Python Relational Or Comparison"]
 ---
 ```text

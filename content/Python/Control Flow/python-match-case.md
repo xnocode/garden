@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 23
+order: 23
 aliases: ["Python Match Case"]
 ---
 Used to match a value against multiple conditions (similar to switch case).

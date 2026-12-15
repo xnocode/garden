@@ -8,8 +8,7 @@ tags:
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-23
-series: "Python"
-seriesOrder: 7
+order: 7
 aliases: ["Python Variables"]
 ---
 Variables are like containers where we can store data.

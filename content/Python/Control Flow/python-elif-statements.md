@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 22
+order: 22
 aliases: ["Python elif Statements"]
 ---
 Used to check multiple conditions.

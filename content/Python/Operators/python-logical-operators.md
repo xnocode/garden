@@ -8,8 +8,7 @@ tags:
   - aiml
   - python
 updatedAt: 2026-07-22
-series: "Python"
-seriesOrder: 16
+order: 16
 aliases: ["Python Logical Operators"]
 ---
 1. `not` → used to get the opposite value
