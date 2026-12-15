@@ -296,10 +296,14 @@
   letter-spacing: -0.015em;
   line-height: 1.2;
   font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5em;
 }
 .garden-prose h2 {
   font-size: 1.45rem;
   margin-top: 2em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5em;
 }
 .garden-prose h3 { font-size: 1.3rem; font-weight: 600; }
 .garden-prose h4 { font-size: 1.12rem; color: var(--heading); opacity: 0.92; }
