@@ -8,10 +8,19 @@ export interface TocItem {
   level: number;
 }
 
-/** Extract a table-of-contents from rendered HTML (h2/h3/h4 with ids). */
+function decodeHtmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'");
+}
+
+/** Extract a table-of-contents from rendered HTML (h1-h4 with ids). */
 export function extractToc(html: string): TocItem[] {
   const items: TocItem[] = [];
-  const regex = /<h([234])\s+id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g;
+  const regex = /<h([1-4])\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/g;
   let m: RegExpExecArray | null;
   while ((m = regex.exec(html)) !== null) {
     const level = parseInt(m[1], 10);
@@ -23,7 +32,7 @@ export function extractToc(html: string): TocItem[] {
       prev = text;
       text = text.replace(/<[^>]+>/g, "");
     }
-    text = text.replace(/#$/, "").trim();
+    text = decodeHtmlEntities(text).replace(/#$/, "").trim();
     if (id && text) items.push({ id, text, level });
   }
   return items;
@@ -55,10 +64,11 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
       if (headingElements.length === 0) return;
 
-      // Bottom of page detection
+      // Bottom of page detection (only after user has actually scrolled)
       const isAtBottom =
+        window.scrollY > 0 &&
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 80;
+          document.documentElement.scrollHeight - 20;
       if (isAtBottom) {
         setActiveId(items[items.length - 1].id);
         return;
@@ -118,48 +128,57 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
   if (items.length === 0) return null;
 
+  const baseLevel = Math.min(...items.map((i) => i.level));
+
   return (
     <nav
       ref={navRef}
-      className="text-sm max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      className="pt-8 text-sm max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       aria-label="Table of contents"
     >
-      <h2 className="sticky top-0 z-10 bg-background/95 pb-2.5 pt-0 text-[11px] font-semibold uppercase tracking-wider text-foreground/85 backdrop-blur-xs">
+      <h2 className="published-section-header sticky top-0 z-10 bg-background/95 backdrop-blur-xs">
         On this page
       </h2>
-      <ul className="border-l border-border pb-4">
-        {items.map((item) => (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              data-toc-id={item.id}
-              onClick={(e) => {
-                e.preventDefault();
-                isClickingRef.current = true;
-                setActiveId(item.id);
-                const el = document.getElementById(item.id);
-                if (el) {
-                  const yOffset = -90;
-                  const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
-                  window.scrollTo({ top: y, behavior: "smooth" });
-                  history.replaceState(null, "", `#${item.id}`);
-                }
-                setTimeout(() => {
-                  isClickingRef.current = false;
-                }, 800);
-              }}
-              className={`-ml-px block border-l py-1 text-[13px] leading-snug transition-colors ${
-                item.level === 3 ? "pl-5" : item.level === 4 ? "pl-8" : "pl-3.5"
-              } ${
-                activeId === item.id
-                  ? "border-garden font-medium text-garden"
-                  : "border-transparent text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground"
-              }`}
-            >
-              {item.text}
-            </a>
-          </li>
-        ))}
+      <ul className="pt-3 pb-8">
+        {items.map((item) => {
+          const depth = Math.max(0, item.level - baseLevel);
+          return (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                data-toc-id={item.id}
+                onClick={(e) => {
+                  e.preventDefault();
+                  isClickingRef.current = true;
+                  setActiveId(item.id);
+                  const el = document.getElementById(item.id);
+                  if (el) {
+                    const yOffset = -90;
+                    const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+                    window.scrollTo({ top: y, behavior: "smooth" });
+                    history.replaceState(null, "", `#${item.id}`);
+                  }
+                  setTimeout(() => {
+                    isClickingRef.current = false;
+                  }, 800);
+                }}
+                className={`block py-1 text-[13.5px] leading-snug transition-colors ${
+                  depth > 0 ? "border-l border-border/70" : ""
+                } ${
+                  activeId === item.id
+                    ? "font-medium text-garden"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+                style={{
+                  paddingLeft: depth > 0 ? 12 : 0,
+                  marginLeft: depth > 0 ? depth * 12 : 0,
+                }}
+              >
+                {item.text}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
