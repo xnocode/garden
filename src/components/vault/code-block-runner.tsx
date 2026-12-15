@@ -2,16 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Play, Loader2, Terminal, CheckCircle2, XCircle, Clock, MemoryStick, StepForward, X } from "lucide-react";
-
-interface TraceStep {
-  line: number;
-  event: string;
-  locals: Record<string, string>;
-  output: string;
-}
-
-const PYTHON_LANGS = new Set(["python", "python3", "py"]);
+import { Play, Loader2, Terminal, CheckCircle2, XCircle, Clock, MemoryStick } from "lucide-react";
 
 interface RunResult {
   stdout: string | null;
@@ -107,15 +98,10 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
   const [showInput, setShowInput] = useState(false);
   const [input, setInput] = useState("");
   const [running, setRunning] = useState(false);
-  const [tracing, setTracing] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
-  const [traceSteps, setTraceSteps] = useState<TraceStep[] | null>(null);
-  const [traceTruncated, setTraceTruncated] = useState(false);
-  const [stepIdx, setStepIdx] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [preEl, setPreEl] = useState<HTMLPreElement | null>(null);
   const [outputEl, setOutputEl] = useState<HTMLDivElement | null>(null);
-  const isPython = PYTHON_LANGS.has(block.lang);
 
   // Find the matching <pre> element and create an output container after it
   useEffect(() => {
@@ -153,7 +139,6 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
     setRunning(true);
     setError(null);
     setResult(null);
-    setTraceSteps(null);
     try {
       const res = await fetch("/api/run", {
         method: "POST",
@@ -174,40 +159,6 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
       setError((e as Error).message);
     } finally {
       setRunning(false);
-    }
-  }, [block.code, block.lang, input]);
-
-  const trace = useCallback(async () => {
-    setTracing(true);
-    setError(null);
-    setResult(null);
-    setTraceSteps(null);
-    setStepIdx(0);
-    try {
-      const res = await fetch("/api/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          code: block.code,
-          language: block.lang,
-          input,
-          trace: true,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Trace failed");
-      } else if (data.error && (!data.steps || data.steps.length === 0)) {
-        setError(data.error);
-      } else {
-        setTraceSteps(data.steps || []);
-        setTraceTruncated(Boolean(data.truncated));
-        if (data.error) setError(data.error);
-      }
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setTracing(false);
     }
   }, [block.code, block.lang, input]);
 
@@ -233,7 +184,7 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
           >
             <button
               onClick={run}
-              disabled={running || tracing}
+              disabled={running}
               className="inline-flex items-center gap-1 rounded bg-garden px-2.5 py-1 font-mono text-[11px] font-semibold text-garden-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
               title="Run code"
             >
@@ -244,21 +195,6 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
               )}
               {running ? "…" : "Run"}
             </button>
-            {isPython && (
-              <button
-                onClick={trace}
-                disabled={running || tracing}
-                className="inline-flex items-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 font-mono text-[11px] font-medium text-foreground transition-colors hover:border-garden/50 hover:text-garden disabled:opacity-50"
-                title="Step through execution line by line"
-              >
-                {tracing ? (
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                ) : (
-                  <StepForward className="h-3 w-3" />
-                )}
-                {tracing ? "…" : "Step"}
-              </button>
-            )}
             <button
               onClick={() => setShowInput(!showInput)}
               className={`inline-flex items-center justify-center rounded border p-1 transition-colors ${
@@ -356,131 +292,6 @@ function CodeBlockEnhancer({ block }: { block: CodeBlockInfo }) {
                 ) : null}
               </div>
             )}
-
-            {traceSteps && traceSteps.length > 0 && (() => {
-              const clampedIdx = Math.min(stepIdx, traceSteps.length - 1);
-              const cur = traceSteps[clampedIdx];
-              const prevLocals = clampedIdx > 0 ? traceSteps[clampedIdx - 1].locals : {};
-              const codeLines = block.code.replace(/\n$/, "").split("\n");
-              const varEntries = Object.entries(cur.locals);
-
-              return (
-                <div className="mb-4 overflow-hidden rounded-lg border border-border bg-surface/40 font-mono text-xs">
-                  {/* Top bar */}
-                  <div className="flex items-center justify-between border-b border-border px-3 py-2 text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-garden">Step trace</span>
-                      <span className="text-muted-foreground">
-                        line {cur.line}
-                        {traceTruncated ? " · capped at 120 steps" : ""}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setTraceSteps(null)}
-                      className="text-muted-foreground hover:text-foreground"
-                      title="Close stepper"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-
-                  {/* Execution trace & state */}
-                  <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
-                    {/* Line-by-line code highlight */}
-                    <div className="max-h-[240px] overflow-y-auto p-3 text-[11.5px] leading-relaxed">
-                      {codeLines.map((lineText, lIdx) => {
-                        const lineNum = lIdx + 1;
-                        const active = lineNum === cur.line;
-                        return (
-                          <div
-                            key={lineNum}
-                            className={`flex items-baseline gap-2.5 rounded px-1.5 py-0.5 ${
-                              active
-                                ? "bg-garden/15 text-foreground font-medium"
-                                : "text-muted-foreground/70"
-                            }`}
-                          >
-                            <span className="w-4 flex-shrink-0 select-none text-right text-[10px] opacity-50">
-                              {lineNum}
-                            </span>
-                            <span className="whitespace-pre">{lineText || " "}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Variables & stdout */}
-                    <div className="flex flex-col justify-between p-3 text-[11.5px]">
-                      <div>
-                        <div className="mb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">
-                          variables
-                        </div>
-                        {varEntries.length === 0 ? (
-                          <p className="text-muted-foreground/60 italic">(none yet)</p>
-                        ) : (
-                          <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                            {varEntries.map(([k, v]) => {
-                              const changed = prevLocals[k] !== v;
-                              return (
-                                <div key={k} className="contents">
-                                  <span className="text-muted-foreground">{k}</span>
-                                  <span
-                                    className={`truncate rounded px-1 ${
-                                      changed
-                                        ? "bg-garden/15 text-garden font-medium"
-                                        : "text-foreground/90"
-                                    }`}
-                                  >
-                                    {v}
-                                  </span>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="mt-3 border-t border-border/60 pt-2">
-                        <div className="mb-1 text-[10px] uppercase tracking-wider text-muted-foreground">
-                          output
-                        </div>
-                        <pre className="max-h-[90px] overflow-y-auto whitespace-pre-wrap break-words text-[11.5px] text-foreground/85">
-                          {cur.output ? cur.output : "(empty)"}
-                        </pre>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stepper controls */}
-                  <div className="flex items-center justify-between border-t border-border px-3 py-2 text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={clampedIdx === 0}
-                        onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
-                        className="rounded border border-border bg-background px-2.5 py-1 text-foreground transition-colors hover:border-garden/50 disabled:cursor-not-allowed disabled:opacity-35"
-                      >
-                        ← back
-                      </button>
-                      <button
-                        type="button"
-                        disabled={clampedIdx >= traceSteps.length - 1}
-                        onClick={() =>
-                          setStepIdx((i) => Math.min(traceSteps.length - 1, i + 1))
-                        }
-                        className="rounded bg-garden px-2.5 py-1 font-semibold text-garden-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35"
-                      >
-                        next →
-                      </button>
-                    </div>
-                    <span className="text-muted-foreground">
-                      step {clampedIdx + 1} of {traceSteps.length}
-                    </span>
-                  </div>
-                </div>
-              );
-            })()}
           </div>,
           outputEl
         )}
