@@ -353,39 +353,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       checkboxHandlers.push(() => cb.removeEventListener("change", handler));
     });
 
-    // 6. Collapsible headings (H2 / H3)
-    const collapseHandlers: Array<() => void> = [];
-    const collapsibleHeadings = root.querySelectorAll<HTMLElement>("h2, h3");
-    collapsibleHeadings.forEach((h) => {
-      if (h.querySelector(".heading-collapse-btn")) return;
-      const level = Number(h.tagName.slice(1));
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "heading-collapse-btn";
-      btn.setAttribute("aria-label", "Toggle section");
-      btn.setAttribute("aria-expanded", "true");
-      btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
-
-      const handler = (e: Event) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const collapsed = btn.classList.toggle("is-collapsed");
-        btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-        let sib = h.nextElementSibling as HTMLElement | null;
-        while (sib) {
-          if (/^H[1-6]$/.test(sib.tagName) && Number(sib.tagName.slice(1)) <= level) {
-            break;
-          }
-          sib.style.display = collapsed ? "none" : "";
-          sib = sib.nextElementSibling as HTMLElement | null;
-        }
-      };
-      btn.addEventListener("click", handler);
-      collapseHandlers.push(() => btn.removeEventListener("click", handler));
-      h.insertBefore(btn, h.firstChild);
-    });
-
-    // 7. Custom minimal waveform audio player
+    // 6. Custom minimal waveform audio player
     const audioCleanups: Array<() => void> = [];
     const audios = root.querySelectorAll<HTMLAudioElement>("audio.audio-embed");
     const SVG_PLAY = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
@@ -487,7 +455,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       copyHandlers.forEach((fn) => fn());
       headingHandlers.forEach((fn) => fn());
       checkboxHandlers.forEach((fn) => fn());
-      collapseHandlers.forEach((fn) => fn());
       audioCleanups.forEach((fn) => fn());
     };
   }, [html, note.slug]);

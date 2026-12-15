@@ -1278,34 +1278,6 @@ select option {
   display: none !important;
 }
 
-/* Collapsible heading toggle */
-.garden-prose .heading-collapse-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-right: 0.35rem;
-  border-radius: 4px;
-  color: var(--muted-foreground);
-  opacity: 0.45;
-  cursor: pointer;
-  vertical-align: middle;
-  transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease;
-}
-.garden-prose h2:hover .heading-collapse-btn,
-.garden-prose h3:hover .heading-collapse-btn,
-.garden-prose .heading-collapse-btn.is-collapsed {
-  opacity: 0.9;
-}
-.garden-prose .heading-collapse-btn:hover {
-  color: var(--garden);
-  background: color-mix(in srgb, var(--garden) 12%, transparent);
-}
-.garden-prose .heading-collapse-btn.is-collapsed svg {
-  transform: rotate(-90deg);
-}
-
 /* Interactive study checkboxes */
 .garden-prose input[type="checkbox"] {
   cursor: pointer;
