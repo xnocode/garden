@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "publish": "bun run scripts/publish.ts",
     "publish:watch": "bun run scripts/publish.ts --watch",
+    "renumber": "bun run scripts/renumber.ts",
     "deploy": "bun run scripts/deploy.ts",
     "hermes:sync": "bun run scripts/sync-hermes-index.ts",
     "db:push": "prisma db push",

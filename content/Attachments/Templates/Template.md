@@ -10,31 +10,72 @@ const cleanTitle = !isUntitled
       .replace(/\b[a-z]/g, c => c.toUpperCase())
   : "";
 
-// Folder-based order number: if notes in the current folder use order numbers,
-// suggest max + 1; otherwise leave empty for A–Z sorting.
+// Folder-aware order numbering across the parent folder's subfolders.
+// Suggests subMax + 1 (or parentMax + 1 if empty). If the chosen order
+// collides with an existing note in the same parent folder, shifts all
+// notes with order >= chosenOrder up by +1 via processFrontMatter.
 const curFolder = tp.file.folder(true);
-let maxOrder = 0;
-let hasNumberedNotes = false;
+const parentFolder = curFolder.includes("/") ? curFolder.split("/")[0] : curFolder;
+
+let subMax = 0;
+let parentMax = 0;
+let hasSubNumbered = false;
+let hasParentNumbered = false;
+const siblingNumbered = [];
 
 for (const f of app.vault.getMarkdownFiles()) {
   if (f.path.includes("Templates") || f.path === tp.file.path(true)) continue;
   const folder = f.parent?.path ?? "";
-  if (folder !== curFolder) continue;
+  const inSameParent = parentFolder
+    ? folder === parentFolder || folder.startsWith(parentFolder + "/")
+    : folder === curFolder;
+  if (!inSameParent) continue;
+
   const fm = app.metadataCache.getFileCache(f)?.frontmatter;
   if (!fm) continue;
   const raw = fm.order ?? fm.seriesOrder ?? fm.seriesNumber ?? fm.series_order ?? fm.serial;
   const num = typeof raw === "number" ? raw : Number(raw);
   if (!Number.isNaN(num) && raw !== null && raw !== undefined && raw !== "") {
-    hasNumberedNotes = true;
-    if (num > maxOrder) maxOrder = num;
+    hasParentNumbered = true;
+    if (num > parentMax) parentMax = num;
+    if (folder === curFolder) {
+      hasSubNumbered = true;
+      if (num > subMax) subMax = num;
+    }
+    siblingNumbered.push({ file: f, order: num });
   }
 }
 
-const defaultOrder = hasNumberedNotes ? String(maxOrder + 1) : "";
+const defaultOrder = hasSubNumbered
+  ? String(subMax + 1)
+  : hasParentNumbered
+  ? String(parentMax + 1)
+  : "";
+
 const orderInput = await tp.system.prompt("Order number (empty = alphabetical)", defaultOrder);
-const parsedOrder = orderInput && orderInput.trim() !== "" && !Number.isNaN(Number(orderInput.trim()))
-  ? Number(orderInput.trim())
-  : null;
+const parsedOrder =
+  orderInput && orderInput.trim() !== "" && !Number.isNaN(Number(orderInput.trim()))
+    ? Number(orderInput.trim())
+    : null;
+
+if (parsedOrder !== null) {
+  const hasCollision = siblingNumbered.some((item) => item.order === parsedOrder);
+  if (hasCollision) {
+    // Shift descending so updates never step on each other
+    const toShift = siblingNumbered
+      .filter((item) => item.order >= parsedOrder)
+      .sort((a, b) => b.order - a.order);
+    for (const item of toShift) {
+      await app.fileManager.processFrontMatter(item.file, (fm) => {
+        fm.order = item.order + 1;
+        delete fm.seriesOrder;
+        delete fm.seriesNumber;
+        delete fm.series_order;
+      });
+    }
+    new Notice(`Shifted ${toShift.length} note(s) by +1 in ${parentFolder || "folder"}`);
+  }
+}
 -%>
 ---
 title: "<% cleanTitle %>"

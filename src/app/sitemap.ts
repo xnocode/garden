@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import notesData from "@/data/notes.json";
+import { pathToNoteHref } from "@/lib/note-href";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://xnocode.vercel.app";
 
-  // Standard static routes — the site is an SPA, so views use ?view= URLs
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -14,11 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic note routes — notes live at /?p=slug
-  const noteRoutes: MetadataRoute.Sitemap = Object.keys(notesData || {}).map((slug) => ({
-    url: `${baseUrl}/?p=${encodeURIComponent(slug)}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
+  const noteRoutes: MetadataRoute.Sitemap = (
+    Array.isArray(notesData) ? notesData : []
+  ).map((n: { path: string; updatedAt?: string }) => ({
+    url: `${baseUrl}${pathToNoteHref(n.path)}`,
+    lastModified: n.updatedAt ? new Date(n.updatedAt) : new Date(),
+    changeFrequency: "weekly" as const,
     priority: 0.8,
   }));
 

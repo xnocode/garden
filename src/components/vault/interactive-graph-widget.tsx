@@ -6,6 +6,8 @@ import { GitFork, Maximize2, Minimize2 } from "lucide-react";
 import type { GraphData } from "@/lib/notes";
 import { GraphView } from "./graph-view";
 import { navigate } from "./vault-link";
+import { pathToNoteHref } from "@/lib/note-href";
+import notesData from "@/data/notes.json";
 
 interface InteractiveGraphWidgetProps {
   graph: GraphData;
@@ -70,13 +72,16 @@ export function InteractiveGraphWidget({
 
   const handleSelect = (slug: string) => {
     setExpanded(false);
-    navigate(`/?p=${encodeURIComponent(slug)}`);
+    const matched = (notesData as Array<{ slug: string; path: string }>).find(
+      (n) => n.slug === slug
+    );
+    navigate(matched ? pathToNoteHref(matched.path) : `/?p=${encodeURIComponent(slug)}`);
   };
 
   return (
     <>
       <div className="mb-7">
-        <div className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-foreground/85">
+        <div className="published-section-header mb-2.5">
           Interactive graph
         </div>
         <div className="relative overflow-hidden rounded-lg border border-border bg-background">
