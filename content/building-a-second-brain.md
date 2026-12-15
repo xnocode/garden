@@ -29,8 +29,8 @@ Capture is easy — every read-later app makes it trivial. The hard step is **Di
 > [!abstract] In one sentence
 > A second brain is a system for capturing what resonates, organizing it by where it's useful, distilling it until it's legible at a glance, and expressing it before it goes stale.
 
-## How it fits with a garden
+## How it fits with a vault
 
-CODE is upstream of the garden. Capture and Organize handle the *flow* of new material; Distill decides what's worth promoting into a permanent note; and the garden — built on the [[Zettelkasten Method]] — is where those permanent notes live and link. Expression, finally, is what you're reading right now: a note in a [[Digital Gardens]] that itself came out of the loop.
+CODE is upstream of the vault. Capture and Organize handle the *flow* of new material; Distill decides what's worth promoting into a permanent note; and the vault — built on the [[Zettelkasten Method]] — is where those permanent notes live and link. Expression, finally, is what you're reading right now: a note in [[The Vault]] that itself came out of the loop.
 
-Where the second-brain literature tends to emphasize productivity and output, the garden emphasizes *understanding*. I've found them most useful in tension: CODE keeps me from hoarding undigested captures, and the garden keeps me from optimizing for throughput at the expense of thought.
+Where the second-brain literature tends to emphasize productivity and output, a personal vault emphasizes *understanding*. I've found them most useful in tension: CODE keeps me from hoarding undigested captures, and the vault keeps me from optimizing for throughput at the expense of thought.

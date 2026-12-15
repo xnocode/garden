@@ -1,6 +1,6 @@
 ---
 title: "Zettelkasten Method"
-description: "Niklas Luhmann's note-taking system — atomic notes, unique IDs, dense links. The grammar a digital garden runs on."
+description: "Niklas Luhmann's note-taking system — atomic notes, unique IDs, dense links. The grammar a linked vault runs on."
 author: Ridoy
 visibility: public
 date: 2024-08-21
@@ -13,9 +13,9 @@ The Zettelkasten is a note-taking method developed by the German sociologist Nik
 
 ## Three principles
 
-**Atomicity.** One idea per note. Not one topic — one *idea*. If a note tries to do two things, split it. The reason is that atomic notes can be recombined infinitely; bloated notes can only be read in the order you wrote them. An atomic note titled "the stream vs. the garden" can join a future essay you haven't imagined yet. A six-paragraph note titled "stuff about gardens" cannot. ^atomicity
+**Atomicity.** One idea per note. Not one topic — one *idea*. If a note tries to do two things, split it. The reason is that atomic notes can be recombined infinitely; bloated notes can only be read in the order you wrote them. An atomic note titled "the stream vs. the vault" can join a future essay you haven't imagined yet. A six-paragraph note titled "stuff about notes" cannot. ^atomicity
 
-**Unique IDs.** Every note gets a stable identifier. Luhmann used hierarchical numbers (`21/3d7a5`); in a digital garden the filename or title does the job. The point is permanence: a link from 2019 should still resolve in 2030. This is why I'm cautious about renaming notes — see [[Wikilinks and Backlinks]].
+**Unique IDs.** Every note gets a stable identifier. Luhmann used hierarchical numbers (`21/3d7a5`); in an Obsidian vault the filename or title does the job. The point is permanence: a link from 2019 should still resolve in 2030. This is why I'm cautious about renaming notes — see [[Wikilinks and Backlinks]].
 
 **Linking.** Notes connect to other notes explicitly. Links are how a Zettelkasten becomes more than a pile. When you add a note, you ask: what does this disagree with, extend, exemplify? Over time, clusters form on their own.
 
@@ -34,6 +34,6 @@ The Zettelkasten is not a filing system. You don't sort notes into folders by to
 - [ ] Add a source if it came from somewhere
 - [ ] Re-read it in a week and revise
 
-The Zettelkasten is the discipline layer that makes a garden like [[Digital Gardens]] navigable. Pair it with [[Building a Second Brain]] for the upstream capture habit, and with [[The Art of Note Taking]] for the softer philosophy of why any of this is worth doing.
+The Zettelkasten is the discipline layer that makes a vault like [[The Vault]] navigable. Pair it with [[Building a Second Brain]] for the upstream capture habit, and with [[The Art of Note Taking]] for the softer philosophy of why any of this is worth doing.
 
 #zettelkasten #knowledge

@@ -23,11 +23,11 @@ A neutral summary is a dead note. "Smith argues that markets are efficient" is f
 
 ## Revise without mercy
 
-Notes are not immutable. When you learn something that contradicts a note, edit the note — don't write a new one next to it. A garden where every revision becomes a new plant is just a stream by another name. I keep a small "last revised" line at the top of notes I change often, so I can see how my mind has moved.
+Notes are not immutable. When you learn something that contradicts a note, edit the note — don't write a new one next to it. A vault where every revision becomes a separate file is just a stream by another name. I keep a small "last revised" line at the top of notes I change often, so I can see how my mind has moved.
 
 ## Link before you file
 
-If you remember only one rule: before you decide *where* a note goes, decide *what it connects to.[^1]* Links are the filing system in a garden. A note with three good links is findable from three directions; a note with none is findable only if you remember its title, which you won't.
+If you remember only one rule: before you decide *where* a note goes, decide *what it connects to.[^1]* Links are the filing system in a vault. A note with three good links is findable from three directions; a note with none is findable only if you remember its title, which you won't.
 
 ## A note is a promise
 

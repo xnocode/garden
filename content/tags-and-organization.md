@@ -1,6 +1,6 @@
 ---
 title: "Tags and Organization"
-description: "How tags, nested tags, and folders work together to keep a digital garden findable without over-structuring it."
+description: "How tags, nested tags, and folders work together to keep a knowledge vault findable without over-structuring it."
 author: Ridoy
 visibility: public
 date: 2024-08-24
@@ -9,7 +9,7 @@ updatedAt: 2026-07-23
 aliases: ["Tags and Organization"]
 ---
 
-Tags and folders solve the same problem — *findability* — from opposite directions. Folders put a note in exactly one place; tags let a note live in many. A digital garden leans heavily on tags because ideas rarely belong to a single bucket, and over-foldering is the fastest way to make a garden feel like a bureaucracy.
+Tags and folders solve the same problem — *findability* — from opposite directions. Folders put a note in exactly one place; tags let a note live in many. A personal vault leans heavily on tags because ideas rarely belong to a single bucket, and over-foldering is the fastest way to make your notes feel like a bureaucracy.
 
 ## Inline tags
 
@@ -27,11 +27,11 @@ Tags can be hierarchical, separated by slashes. `#reference/organization` lives 
 
 ## Folders, sparingly
 
-Folders in this garden are mostly for the publish pipeline and for keeping essays visually separate from reference notes. They are *not* a primary navigation surface. Once a note is in a folder, the links and tags do the rest. See [[Wikilinks and Backlinks]] for why linking beats filing.
+Folders in this vault are mostly for keeping topics organized and separate from reference notes. Once a note is in a folder, the links and tags do the rest. See [[Wikilinks and Backlinks]] for why linking beats filing.
 
 > [!question] When is a tag better than a link?
 > Tags group notes that share a *property* (essay, reference, draft). Links connect notes that share a *relationship* (agreement, example, source). If two notes are about the same theme but don't speak to each other, a tag is the right tool. If they actually argue, link them.
 
 ## A loose convention
 
-My own tagging is deliberately messy in a structured way: `#essay` for personal writing, `#reference` for evergreen how-to notes, `#thinking/*` for thematic clusters, and `#garden` for meta-notes about the site itself. The convention matters less than *consistency* — once you pick a vocabulary, resist the urge to mint a new tag every time you feel clever. Tags are cheap to add and expensive to consolidate.
+My own tagging is deliberately messy in a structured way: `#essay` for personal writing, `#reference` for evergreen how-to notes, `#thinking/*` for thematic clusters, and `#vault` for meta-notes about the site itself. The convention matters less than *consistency* — once you pick a vocabulary, resist the urge to mint a new tag every time you feel clever. Tags are cheap to add and expensive to consolidate.

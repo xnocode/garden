@@ -9,14 +9,14 @@ updatedAt: 2026-07-23
 aliases: ["Wikilinks and Backlinks"]
 ---
 
-Wikilinks are the connective tissue of a digital garden. Instead of pointing at a URL, you point at the *name* of another note, and the system resolves it for you. It sounds small, but it changes how you write: you stop worrying about where things "live" and start linking the way you think.
+Wikilinks are the connective tissue of an Obsidian vault. Instead of pointing at a URL, you point at the *name* of another note, and the system resolves it for you. It sounds small, but it changes how you write: you stop worrying about where things "live" and start linking the way you think.
 
 ## Basic syntax
 
 The simplest form wraps a note's title in double brackets:
 
 ```
-I was reading about [[Digital Gardens]] and it changed how I think.
+I was reading about [[The Vault]] and it changed how I think.
 ```
 
 The target matches the note's `title` in frontmatter, or any of its `aliases`. So if a note is titled "On Thinking" but aliased as "Thinking", both `[[On Thinking]]` and `[[Thinking]]` resolve to the same place.
@@ -26,17 +26,17 @@ The target matches the note's `title` in frontmatter, or any of its `aliases`. S
 You can show different text than the target's title using a pipe:
 
 ```
-The garden metaphor [[Digital Gardens|is older than you think]].
+The vault approach [[The Vault|is older than you think]].
 ```
 
-This renders as "is older than you think" but points to the Digital Gardens note. Useful for prose flow.
+This renders as "is older than you think" but points to The Vault note. Useful for prose flow.
 
 ## Heading and block links
 
 Link to a specific section with a hash:
 
 ```
-See [[Digital Gardens#The stream vs. the garden]] for the contrast.
+See [[The Vault#How it's organized]] for more on the structure.
 ```
 
 Block references (`[[Note#^abc123]]`) point at an individual paragraph, but I use them sparingly — headings are usually enough.
@@ -46,7 +46,7 @@ Block references (`[[Note#^abc123]]`) point at an individual paragraph, but I us
 Every link is bidirectional in practice. If note A links to note B, then B's page shows A in its **backlinks** section automatically. You don't author backlinks; they emerge from the graph. This is what turns a collection of files into a conversation — see [[Embeds and Transclusions]] for how to pull content *into* a note rather than just linking out.
 
 > [!example] Try it
-> This very note is linked from [[Digital Gardens]], [[Welcome to the Garden]], and [[Tags and Organization]]. Scroll to the bottom of those pages and you'll find me in their backlinks.
+> This very note is linked from [[The Vault]], [[Welcome to the Vault]], and [[Tags and Organization]].
 
 ## When links break
 

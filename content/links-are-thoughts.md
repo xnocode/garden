@@ -9,7 +9,7 @@ updatedAt: 2026-07-23
 aliases: ["Links Are Thoughts"]
 ---
 
-A footnote says "see also." A link says "this is related to that." But a wikilink in a digital garden says something stronger: ==this is part of that.==
+A footnote says "see also." A link says "this is related to that." But a wikilink in an Obsidian vault says something stronger: ==this is part of that.==
 
 When you write a note and link it to another note, you're making a claim. You're saying: these two things belong together. The link is the thought — the connection itself is the idea, not just a way of navigating between ideas.
 
@@ -29,4 +29,4 @@ This is also why [[Tags and Organization|tags]] are weaker than links. A tag say
 
 The [[Contribution Graph|graph]] is the sum of all these thoughts. Every edge is a claim someone made about how two ideas relate. The graph isn't a map of the notes — it's a map of the thinking.
 
-See [[Compounding Knowledge]], [[The Map Is Not the Territory]], [[Digital Gardens]].
+See [[Compounding Knowledge]], [[The Map Is Not the Territory]], [[The Vault]].

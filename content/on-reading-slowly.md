@@ -1,6 +1,6 @@
 ---
 title: "On Reading Slowly"
-description: "Slow reading is not a deficiency — it's a discipline. The point of reading a garden note isn't to finish it, it's to be changed by it."
+description: "Slow reading is not a deficiency — it's a discipline. The point of reading a note isn't to finish it, it's to be changed by it."
 author: Ridoy
 visibility: public
 date: 2024-08-10
@@ -16,7 +16,7 @@ Slow reading is the opposite. You read a paragraph, and then you stop. You think
 > [!quote]
 > "The reader should be the writer's co-conspirator. The text is just the meeting place." — adapted from Italo Calvino
 
-A digital garden is built for slow reading. ==There is no finish line.== No progress bar (well, there is one, but it's not the point). No "you've read 73% of this note." You read until you're done — which might be halfway through, or might be three paragraphs in, or might be the whole thing twice.
+An Obsidian vault is built for slow reading. ==There is no finish line.== No progress bar (well, there is one, but it's not the point). No "you've read 73% of this note." You read until you're done — which might be halfway through, or might be three paragraphs in, or might be the whole thing twice.
 
 > [!tip] Three habits of slow reading
 > 1. **Stop when something catches you.** Don't push through to the end. If a sentence makes you think, stop and think.

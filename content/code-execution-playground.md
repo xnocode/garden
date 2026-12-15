@@ -22,7 +22,7 @@ This note tests the **Judge0 code execution** integration. Every runnable code b
 # A simple greeting program
 names = ["Alice", "Bob", "Carol"]
 for name in names:
-    print(f"Hello, {name}! Welcome to the garden.")
+    print(f"Hello, {name}! Welcome to the vault.")
 
 # Some math
 import math

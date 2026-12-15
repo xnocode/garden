@@ -1,6 +1,6 @@
 ---
 title: "Contribution Graph"
-description: "A GitHub-style heatmap showing your garden activity over time, rendered from the Obsidian Contribution Graph plugin."
+description: "A GitHub-style heatmap showing your vault activity over time, rendered from the Obsidian Contribution Graph plugin."
 author: Ridoy
 visibility: public
 date: 2024-09-03
@@ -37,12 +37,12 @@ toDate: 2024-09-30
 cellStyleRules: []
 ```
 
-## Garden tag (full year 2024)
+## Vault tag (2024)
 
-This graph shows notes tagged `#garden` — there are 7 notes with this tag.
+This graph shows notes tagged `#essay` over time.
 
 ```contributionGraph
-title: Garden Activity 2024
+title: Vault Activity 2024
 graphType: default
 dateRangeType: FIXED_DATE_RANGE
 startOfWeek: 0
@@ -55,7 +55,7 @@ titleStyle:
   fontWeight: bold
 dataSource:
   type: PAGE
-  value: "#garden"
+  value: "#essay"
   dateField: {}
 cellStyleRules:
   - color: '#1a3a2a', min: 1, max: 2

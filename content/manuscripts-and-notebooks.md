@@ -52,4 +52,4 @@ If you need to update the content of a notebook without breaking the existing li
 
 1. Right-click the file in **Google Drive**
 2. Select **File information → Manage versions → Upload new version**
-3. The share link stays the same — your garden instantly reflects the updated PDF
+3. The share link stays the same — your vault instantly reflects the updated PDF

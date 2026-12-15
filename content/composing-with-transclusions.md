@@ -4,22 +4,22 @@ description: "Transclusions let you compose notes from other notes — pulling i
 author: Ridoy
 visibility: public
 date: 2024-08-03
-tags: [reference, embeds, composition, garden]
+tags: [reference, embeds, composition, vault]
 updatedAt: 2026-07-23
 aliases: ["Composing with Transclusions"]
 ---
 
 Transclusion is the idea that you don't have to copy content to reuse it. You just point at it. When the source changes, every place that transcludes it updates too. Ted Nelson coined the term in 1980 — it's older than the web.
 
-In a digital garden, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. ==Single source of truth, many presentations.==
+In an Obsidian vault, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. ==Single source of truth, many presentations.==
 
 Here's the "Standard callouts" section from the [[Callouts Reference]], inlined directly:
 
 ![[Callouts Reference#Standard callouts]]
 
-And here's the opening of the [[Digital Gardens]] note, to set context:
+And here's the opening of the [[The Vault]] note, to set context:
 
-![[Digital Gardens]]
+![[The Vault]]
 
 You can also transclude a specific block by its `^blockid`. Here's the "atomicity" principle from the [[Zettelkasten Method]]:
 

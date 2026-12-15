@@ -1,6 +1,6 @@
 ---
 title: "Media Embeds Reference"
-description: "Test image, audio, video, PDF, and ink drawing embeds — all the media types supported by the garden."
+description: "Test image, audio, video, PDF, and ink drawing embeds — all the media types supported by the vault."
 author: Ridoy
 visibility: public
 date: 2024-09-02
@@ -50,7 +50,7 @@ Drawings from the [Obsidian Ink plugin](https://github.com/daledesilva/obsidian_
 ```
 ~~~
 
-The plugin stores the drawing as a `.drawing` file with a tldraw snapshot and a `previewUri` (base64 PNG screenshot). At publish time, the garden reads the file and inlines the preview image.
+The plugin stores the drawing as a `.drawing` file with a tldraw snapshot and a `previewUri` (base64 PNG screenshot). At publish time, the script reads the file and inlines the preview image.
 
 Here's a sample ink drawing:
 

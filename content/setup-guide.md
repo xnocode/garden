@@ -141,4 +141,4 @@ This site renders output from:
 | Callouts | `> [!note]`, `> [!tip]`, etc. | Styled & collapsible callouts |
 
 > [!tip] Need help?
-> Check [[How Posting Actually Works]] for the publishing pipeline, or [[Welcome to the Garden]] for navigation tips.
+> Check [[How Posting Actually Works]] for the publishing pipeline, or [[Welcome to the Vault]] for navigation tips.

@@ -17,12 +17,12 @@ This is the real case for keeping notes. Not to remember — I remember the impo
 
 ## Thinking is recursive
 
-The thoughts I'm proudest of never arrived in a single sitting. They came back, revised, across months — sometimes years. This is why a chronological blog undersells the process: it can only show the *output* of the recursion, the final draft, and has to hide the loops that actually produced it. A garden shows the loops. A note from January gets a backlink in March, a revision in June, a contradiction in September. The thinking is visible in the *history of the note*, not just its current state.
+The thoughts I'm proudest of never arrived in a single sitting. They came back, revised, across months — sometimes years. This is why a chronological blog undersells the process: it can only show the *output* of the recursion, the final draft, and has to hide the loops that actually produced it. A vault shows the loops. A note from January gets a link in March, a revision in June, a contradiction in September. The thinking is visible in the *history of the note*, not just its current state.
 
 ## The cost of skipping the page
 
 When I "think" without writing — in the shower, on a walk — I almost always feel smarter than I am. The thought feels complete because there's nothing to push back against it. Writing it down is the moment the thought meets friction: missing steps surface, metaphors break, contradictions appear. ==The page is the only honest mirror a thought has.==
 
-This is also why I find [[The Art of Note Taking]] worth taking seriously as a practice and not just a productivity trick. The discipline of writing things down — clearly, with positions, for a forgetful reader — is the discipline of thinking at all. The garden is just where that discipline leaves its residue.
+This is also why I find [[The Art of Note Taking]] worth taking seriously as a practice and not just a productivity trick. The discipline of writing things down — clearly, with positions, for a forgetful reader — is the discipline of thinking at all. The vault is just where that discipline leaves its residue.
 
 There's a companion piece on the other half of the loop — what it costs to actually put thoughts into sentences — at [[On Writing]].

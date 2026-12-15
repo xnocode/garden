@@ -16,15 +16,15 @@ An embed (or *transclusion*) is what happens when you don't just link to another
 Prefix a wikilink with a bang to transclude the whole note:
 
 ```
-![[Digital Gardens]]
+![[The Vault]]
 ```
 
-![[Digital Gardens]]
+![[The Vault]]
 
 You can also embed just a section:
 
 ```
-![[Digital Gardens#The stream vs. the garden]]
+![[The Vault#How it's organized]]
 ```
 
 This is wonderful for things like definitions or canonical explanations you don't want to duplicate. Write it once, embed it everywhere.
@@ -42,7 +42,7 @@ Images work the same way. Drop a file into the `assets` folder and embed it:
 You can add alt text and dimensions with a pipe:
 
 ```
-![[vault-illustration.png|The garden at night, 400x400]]
+![[vault-illustration.png|The vault at night, 400x400]]
 ```
 
 ## When to embed vs. link
@@ -56,4 +56,4 @@ The mechanics of linking are covered in [[Wikilinks and Backlinks]]; this note i
 
 ## A subtle benefit
 
-Embeds make refactoring safe. If I realize my definition of "digital garden" is slightly off in five different notes, fixing it once and letting the embeds propagate is infinitely better than five manual edits — and far better than the silent drift that happens when you copy-paste. The embed is the garden's answer to DRY, applied to prose.
+Embeds make refactoring safe. If I realize my definition of an idea is slightly off in five different notes, fixing it once and letting the embeds propagate is infinitely better than five manual edits — and far better than the silent drift that happens when you copy-paste. The embed is a vault's answer to DRY, applied to prose.

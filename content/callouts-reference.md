@@ -9,7 +9,7 @@ updatedAt: 2026-07-23
 aliases: ["Callouts Reference"]
 ---
 
-Callouts are the little colored boxes you've been seeing throughout this garden. They pull a piece of text out of the flow and give it a flavor — a tip, a warning, a question. They render from a simple blockquote-with-a-tag syntax:
+Callouts are the little colored boxes you've been seeing throughout this vault. They pull a piece of text out of the flow and give it a flavor — a tip, a warning, a question. They render from a simple blockquote-with-a-tag syntax:
 
 ```
 > [!note] Optional Title
@@ -69,4 +69,4 @@ Add a `-` after the type to start collapsed, or a `+` to start expanded but stil
 
 ## A note on taste
 
-Callouts are seasoning, not the meal. I try to use them only when the *kind* of the aside genuinely matters — a warning is meaningfully different from a note, and reserving the visual treatment for that difference is what makes it land. If you're just starting out, [[Welcome to the Garden]] is a friendlier entry point than this reference.
+Callouts are seasoning, not the meal. I try to use them only when the *kind* of the aside genuinely matters — a warning is meaningfully different from a note, and reserving the visual treatment for that difference is what makes it land. If you're just starting out, [[Welcome to the Vault]] is a friendlier entry point than this reference.

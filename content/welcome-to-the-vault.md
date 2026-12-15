@@ -1,15 +1,15 @@
 ---
-title: "Welcome to the Garden"
+title: "Welcome to the Vault"
 description: "A quick orientation — search, the graph, backlinks, tags, and how to actually wander this place."
 author: Ridoy
 visibility: public
 date: 2024-08-16
 tags: [meta, guide]
 updatedAt: 2026-07-23
-aliases: ["Welcome to the Garden"]
+aliases: ["Welcome to the Vault"]
 ---
 
-Welcome in. If you're wondering how to actually move through this place, here's a short orientation. A digital garden rewards wandering more than reading top-to-bottom, so the tools below are really just suggestions for getting delightfully lost.
+Welcome in. If you're wondering how to actually move through this place, here's a short orientation. A knowledge vault rewards wandering more than reading top-to-bottom, so the tools below are really just suggestions for getting delightfully lost.
 
 ## Search
 
@@ -21,7 +21,7 @@ Every note here is connected to others through [[Wikilinks and Backlinks]]. The 
 
 ## Backlinks
 
-At the bottom of every note you'll find a **backlinks** section: every other note that links *to* the one you're reading. Backlinks are the soul of a garden. They turn a one-way citation into a conversation. See [[Digital Gardens]] for why this matters.
+Notes here connect via wikilinks and the interactive graph, turning one-way citations into a connected web of ideas. See [[The Vault]] for how it's organized.
 
 ## Tags and the explorer
 

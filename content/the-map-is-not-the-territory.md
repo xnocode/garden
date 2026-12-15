@@ -11,7 +11,7 @@ aliases: ["The Map Is Not the Territory"]
 
 The map is not the territory. The menu is not the meal. The index is not the library. The summary is not the argument. This is an old idea — Korzybski said it in 1933 — and it keeps being true.
 
-A digital garden is, in a sense, a map of a mind. The notes are the territory; the wikilinks, tags, graph, and backlinks are the map. The map is useful — it's how you navigate — but it's not the thing. ==If you only ever look at the graph, you've seen the shape of my thinking without thinking any of it.==
+An Obsidian vault is, in a sense, a map of a mind. The notes are the territory; the wikilinks, tags, and graph are the map. The map is useful — it's how you navigate — but it's not the thing. ==If you only ever look at the graph, you've seen the shape of my thinking without thinking any of it.==
 
 > [!abstract] The two levels
 > Every knowledge system operates on two levels:
@@ -31,4 +31,4 @@ This is why the [[Setup Guide|search palette]] is dangerous if it's your only en
 
 The lesson, if there is one: don't let the map replace the territory. Use the index, the tags, the search — they're tools. But every so often, open a note at random. Follow a link you didn't expect. Read the backlinks. The map will show you where to go; the territory is where you actually arrive.
 
-See [[On Wandering]], [[Digital Gardens]], [[Wikilinks and Backlinks]].
+See [[On Wandering]], [[The Vault]], [[Wikilinks and Backlinks]].

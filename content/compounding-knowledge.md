@@ -27,4 +27,4 @@ The same logic applies to [[Building a Second Brain]]. The CODE method (Capture,
 
 So: pick a system. Stick with it. Let the notes accumulate. Let the links thicken. Don't optimize the structure before the structure has had time to teach you what it wants to become.
 
-See [[On Thinking]], [[Digital Gardens]], [[The Art of Note Taking]].
+See [[On Thinking]], [[The Vault]], [[The Art of Note Taking]].

@@ -14,7 +14,7 @@ Diagrams render client-side, so on first paint you may see the raw source briefl
 
 ## A flowchart
 
-A simple decision tree for whether a note belongs in the garden:
+A simple decision tree for whether a note belongs in the vault:
 
 ```mermaid
 flowchart TD
@@ -46,17 +46,16 @@ sequenceDiagram
 
 ## A graph
 
-The shape of a small garden, nodes connected the way ideas are:
+The shape of a small vault, nodes connected the way ideas are:
 
 ```mermaid
 graph LR
-    Garden --- DigitalGardens
-    DigitalGardens --- Zettelkasten
-    DigitalGardens --- SecondBrain
+    Vault --- SecondBrain
+    SecondBrain --- Zettelkasten
     Zettelkasten --- NoteTaking
     NoteTaking --- OnThinking
     OnThinking --- OnWriting
-    OnWriting --- Garden
+    OnWriting --- Vault
 ```
 
 ## When to reach for Mermaid
