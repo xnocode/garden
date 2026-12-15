@@ -25,6 +25,7 @@ import { Sidebar } from "@/components/vault/sidebar";
 import { RightSidebar } from "@/components/vault/right-sidebar";
 import { MobileSidebar } from "@/components/vault/mobile-sidebar";
 import { extractToc, type TocItem } from "@/components/vault/table-of-contents";
+import { NoteHoverPopover } from "@/components/vault/note-hover-popover";
 import { useUIStore } from "@/lib/ui-store";
 
 export interface GardenAppData {
@@ -215,6 +216,7 @@ export function GardenClientRouter({ data }: Props) {
           />
         )}
       </div>
+      <NoteHoverPopover />
     </>
   );
 }

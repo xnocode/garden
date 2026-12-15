@@ -25,17 +25,7 @@ import { LocalGraph } from "./local-graph";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
 import { BooksGallery } from "./books-gallery";
-import { fetchNoteDetail } from "./note-loader";
 import { useUIStore } from "@/lib/ui-store";
-
-
-interface PreviewData {
-  slug: string;
-  title: string;
-  description: string | null;
-  html?: string;
-  hash?: string;
-}
 
 /** Strip a leading <h1>…</h1> from rendered HTML (title shown separately). */
 function stripLeadingH1(html: string, title: string): string {
@@ -91,13 +81,6 @@ function loadMermaidFromCDN(): Promise<any> {
 export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData }) {
   const readerMode = useUIStore((s) => s.readerMode);
   const [copied, setCopied] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{
-    x: number;
-    y: number;
-    data: PreviewData | null;
-  } | null>(null);
-  const previewTimer = useRef<NodeJS.Timeout | null>(null);
-  const hoverSlug = useRef<string | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const [loadingRandom, setLoadingRandom] = useState(false);
 
@@ -507,8 +490,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       // Internal note links → SPA navigation
       if (href.startsWith("/?p=")) {
         e.preventDefault();
-        setPreview(null);
-        hoverSlug.current = null;
         const url = new URL(href, window.location.origin);
         const slug = url.searchParams.get("p");
         if (slug) {
@@ -546,56 +527,9 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       }
     };
 
-    const onMouseOver = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest("a.internal-link");
-      if (!target) return;
-      const slug = target.getAttribute("data-slug");
-      if (!slug || target.getAttribute("data-broken") === "true") return;
-      if (hoverSlug.current === slug) return;
-      hoverSlug.current = slug;
-      if (previewTimer.current) clearTimeout(previewTimer.current);
-      previewTimer.current = setTimeout(async () => {
-        try {
-          const linkedNote = await fetchNoteDetail(slug);
-          if (!linkedNote || hoverSlug.current !== slug) return;
-          const href = target.getAttribute("href") ?? "";
-          const hashIdx = href.indexOf("#");
-          const hash = hashIdx !== -1 ? decodeURIComponent(href.slice(hashIdx + 1)) : undefined;
-          const rect = target.getBoundingClientRect();
-          setPreview({
-            data: {
-              slug: linkedNote.slug,
-              title: linkedNote.title,
-              description: linkedNote.description,
-              html: stripLeadingH1(linkedNote.html, linkedNote.title),
-              hash,
-            },
-            x: rect.left,
-            y: rect.bottom + 8 > window.innerHeight - 380 ? Math.max(12, rect.top - 368) : rect.bottom + 8,
-          });
-        } catch {
-          /* ignore */
-        }
-      }, 320);
-    };
-
-    const onMouseOut = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement).closest("a.internal-link");
-      if (!target) return;
-      const related = (e as MouseEvent).relatedTarget as HTMLElement | null;
-      if (related && target.contains(related)) return;
-      hoverSlug.current = null;
-      if (previewTimer.current) clearTimeout(previewTimer.current);
-      previewTimer.current = setTimeout(() => setPreview(null), 180);
-    };
-
     root.addEventListener("click", onClick);
-    root.addEventListener("mouseover", onMouseOver);
-    root.addEventListener("mouseout", onMouseOut);
     return () => {
       root.removeEventListener("click", onClick);
-      root.removeEventListener("mouseover", onMouseOver);
-      root.removeEventListener("mouseout", onMouseOut);
     };
   }, [html]);
 
@@ -711,71 +645,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
           {note.path}
         </span>
       </footer>
-
-      {/* Obsidian Publish-style Hover Popover */}
-      {preview && preview.data && (
-        <div
-          className="fixed z-50 w-[440px] max-w-[90vw] overflow-hidden rounded-lg border border-border bg-card shadow-2xl"
-          style={{
-            left: Math.max(12, Math.min(preview.x, window.innerWidth - 456)),
-            top: Math.max(12, Math.min(preview.y, window.innerHeight - 372)),
-          }}
-          onMouseEnter={() => {
-            if (previewTimer.current) clearTimeout(previewTimer.current);
-          }}
-          onMouseLeave={() => {
-            if (previewTimer.current) clearTimeout(previewTimer.current);
-            setPreview(null);
-          }}
-        >
-          <GardenLink
-            href={`/?p=${encodeURIComponent(preview.data.slug)}${
-              preview.data.hash ? `#${encodeURIComponent(preview.data.hash)}` : ""
-            }`}
-            onClick={() => setPreview(null)}
-            title={`Open ${preview.data.title}`}
-            aria-label={`Open ${preview.data.title}`}
-            className="absolute right-2.5 top-2.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded text-muted-foreground/70 transition-colors hover:bg-surface-2 hover:text-foreground"
-          >
-            <Link2 className="h-3.5 w-3.5" />
-          </GardenLink>
-          <div
-            ref={(el) => {
-              if (el && preview.data?.hash) {
-                const target = el.querySelector(`[id="${CSS.escape(preview.data.hash)}"]`) as HTMLElement | null;
-                if (target) el.scrollTop = Math.max(0, target.offsetTop - 12);
-              }
-            }}
-            onClick={(e) => {
-              const link = (e.target as HTMLElement).closest("a.internal-link");
-              if (!link) return;
-              const slug = link.getAttribute("data-slug");
-              if (!slug || link.getAttribute("data-broken") === "true") return;
-              e.preventDefault();
-              setPreview(null);
-              const href = link.getAttribute("href") ?? `/?p=${encodeURIComponent(slug)}`;
-              navigate(href);
-            }}
-            className="styled-scroll max-h-[360px] overflow-y-auto px-5 py-4"
-          >
-            <h4 className="pr-6 font-serif text-base font-bold text-heading leading-snug">
-              {preview.data.title}
-            </h4>
-            {preview.data.html ? (
-              <div
-                className="garden-prose mt-3 text-[13.5px] leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: preview.data.html }}
-              />
-            ) : (
-              preview.data.description && (
-                <p className="mt-2 text-[13.5px] text-muted-foreground">
-                  {preview.data.description}
-                </p>
-              )
-            )}
-          </div>
-        </div>
-      )}
     </article>
   );
 }
