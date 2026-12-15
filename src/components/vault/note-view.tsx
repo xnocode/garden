@@ -341,31 +341,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
     const hashTimer = setTimeout(scrollToCurrentHash, 60);
     window.addEventListener("hashchange", scrollToCurrentHash);
 
-    // 5. Interactive persistent checkboxes (localStorage per note)
-    const checkboxes = root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
-    const checkboxHandlers: Array<() => void> = [];
-    checkboxes.forEach((cb, idx) => {
-      cb.disabled = false;
-      const key = `garden-checkbox-${note.slug}-${idx}`;
-      try {
-        const saved = localStorage.getItem(key);
-        if (saved === "true") cb.checked = true;
-        else if (saved === "false") cb.checked = false;
-      } catch {
-        /* ignore */
-      }
-      const handler = () => {
-        try {
-          localStorage.setItem(key, cb.checked ? "true" : "false");
-        } catch {
-          /* ignore */
-        }
-      };
-      cb.addEventListener("change", handler);
-      checkboxHandlers.push(() => cb.removeEventListener("change", handler));
-    });
-
-    // 6. Custom minimal waveform audio player
+    // 5. Custom minimal waveform audio player
     const audioCleanups: Array<() => void> = [];
     const audios = root.querySelectorAll<HTMLAudioElement>("audio.audio-embed");
     const SVG_PLAY = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
@@ -468,7 +444,6 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       clearTimeout(hashTimer);
       window.removeEventListener("hashchange", scrollToCurrentHash);
       headingHandlers.forEach((fn) => fn());
-      checkboxHandlers.forEach((fn) => fn());
       audioCleanups.forEach((fn) => fn());
     };
   }, [html, note.slug]);

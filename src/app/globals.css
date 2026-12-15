@@ -1310,9 +1310,10 @@ select option {
   display: none !important;
 }
 
-/* Interactive study checkboxes */
+/* Read-only checkboxes (controlled from Obsidian markdown) */
 .garden-prose input[type="checkbox"] {
-  cursor: pointer;
+  cursor: default;
+  pointer-events: none;
   accent-color: var(--garden);
 }
 
