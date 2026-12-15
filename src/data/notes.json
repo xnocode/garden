@@ -259,6 +259,211 @@
     "seriesOrder": 12
   },
   {
+    "slug": "python",
+    "title": "Python",
+    "description": "Structured Python programming notes — basics, operators, and control flow.",
+    "author": "Ridoy",
+    "content": "\n# Python\n\nA structured collection of Python fundamentals — from character sets and variables to operators and control flow. Back to [[The Vault]].\n\n## Basics\n\n- [[Python Character Set]]\n- [[Python Keywords]]\n- [[Python Indentation]]\n- [[Python Case-Sensitive]]\n- [[Python First Program]]\n- [[Python Comments]]\n- [[Python Variables]]\n- [[Python Data Types]]\n- [[Python type() Function]]\n- [[Python Type Conversion]]\n- [[Python User Input]]\n- [[Python Style Guide]]\n\n## Operators\n\n- [[Python Operators]]\n- [[Python Arithmetic Operators]]\n- [[Python Assignment Operators]]\n- [[Python Relational Or Comparison]]\n- [[Python Logical Operators]]\n- [[Python Operator Precedence]]\n\n## Control Flow\n\n- [[Python Nesting]]\n- [[Python Conditional Statements]]\n- [[Python if Statements]]\n- [[Python if-else Statements]]\n- [[Python elif Statements]]\n- [[Python Match Case]]\n- [[Python Loops]]\n- [[Python While Loop]]\n- [[Python Break]]\n- [[Python Continue]]\n",
+    "html": "<h1 id=\"python\">Python</h1>\n<p>A structured collection of Python fundamentals — from character sets and variables to operators and control flow. Back to <a class=\"internal-link\" href=\"/index\" data-slug=\"index\">The Vault</a>.</p>\n<h2 id=\"basics\">Basics</h2>\n<ul>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-character-set\" data-slug=\"python-character-set\">Python Character Set</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-keywords\" data-slug=\"python-keywords\">Python Keywords</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-indentation\" data-slug=\"python-indentation\">Python Indentation</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-case-sensitive\" data-slug=\"python-case-sensitive\">Python Case-Sensitive</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-first-program\" data-slug=\"python-first-program\">Python First Program</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-comments\" data-slug=\"python-comments\">Python Comments</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-variables\" data-slug=\"python-variables\">Python Variables</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-data-types\" data-slug=\"python-data-types\">Python Data Types</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-type-function\" data-slug=\"python-type-function\">Python type() Function</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-type-conversion\" data-slug=\"python-type-conversion\">Python Type Conversion</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-user-input\" data-slug=\"python-user-input\">Python User Input</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Basics/python-style-guide\" data-slug=\"python-style-guide\">Python Style Guide</a></li>\n</ul>\n<h2 id=\"operators\">Operators</h2>\n<ul>\n<li><a class=\"internal-link\" href=\"/Python/Operators/python-operators\" data-slug=\"python-operators\">Python Operators</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Operators/python-arithmetic-operators\" data-slug=\"python-arithmetic-operators\">Python Arithmetic Operators</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Operators/python-assignment-operators\" data-slug=\"python-assignment-operators\">Python Assignment Operators</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Operators/python-relational-or-comparison\" data-slug=\"python-relational-or-comparison\">Python Relational Or Comparison</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Operators/python-logical-operators\" data-slug=\"python-logical-operators\">Python Logical Operators</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Operators/python-operator-precedence\" data-slug=\"python-operator-precedence\">Python Operator Precedence</a></li>\n</ul>\n<h2 id=\"control-flow\">Control Flow</h2>\n<ul>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-nesting\" data-slug=\"python-nesting\">Python Nesting</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-conditional-statements\" data-slug=\"python-conditional-statements\">Python Conditional Statements</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-if-statements\" data-slug=\"python-if-statements\">Python if Statements</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-if-else-statements\" data-slug=\"python-if-else-statements\">Python if-else Statements</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-elif-statements\" data-slug=\"python-elif-statements\">Python elif Statements</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-match-case\" data-slug=\"python-match-case\">Python Match Case</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-loops\" data-slug=\"python-loops\">Python Loops</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-while-loop\" data-slug=\"python-while-loop\">Python While Loop</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-break\" data-slug=\"python-break\">Python Break</a></li>\n<li><a class=\"internal-link\" href=\"/Python/Control%20Flow/python-continue\" data-slug=\"python-continue\">Python Continue</a></li>\n</ul>",
+    "raw": "---\ntitle: \"Python\"\ndescription: \"Structured Python programming notes — basics, operators, and control flow.\"\nauthor: Ridoy\nvisibility: public\ndate: 2026-12-15\nupdatedAt: 2026-12-15\ntags: [python, aiml]\nseriesOrder: 0\n---\n\n# Python\n\nA structured collection of Python fundamentals — from character sets and variables to operators and control flow. Back to [[The Vault]].\n\n## Basics\n\n- [[Python Character Set]]\n- [[Python Keywords]]\n- [[Python Indentation]]\n- [[Python Case-Sensitive]]\n- [[Python First Program]]\n- [[Python Comments]]\n- [[Python Variables]]\n- [[Python Data Types]]\n- [[Python type() Function]]\n- [[Python Type Conversion]]\n- [[Python User Input]]\n- [[Python Style Guide]]\n\n## Operators\n\n- [[Python Operators]]\n- [[Python Arithmetic Operators]]\n- [[Python Assignment Operators]]\n- [[Python Relational Or Comparison]]\n- [[Python Logical Operators]]\n- [[Python Operator Precedence]]\n\n## Control Flow\n\n- [[Python Nesting]]\n- [[Python Conditional Statements]]\n- [[Python if Statements]]\n- [[Python if-else Statements]]\n- [[Python elif Statements]]\n- [[Python Match Case]]\n- [[Python Loops]]\n- [[Python While Loop]]\n- [[Python Break]]\n- [[Python Continue]]\n",
+    "tags": [
+      "aiml",
+      "python"
+    ],
+    "aliases": [],
+    "links": [
+      {
+        "original": "The Vault",
+        "slug": "index",
+        "href": "/index",
+        "exists": true
+      },
+      {
+        "original": "Python Character Set",
+        "slug": "python-character-set",
+        "href": "/Python/Basics/python-character-set",
+        "exists": true
+      },
+      {
+        "original": "Python Keywords",
+        "slug": "python-keywords",
+        "href": "/Python/Basics/python-keywords",
+        "exists": true
+      },
+      {
+        "original": "Python Indentation",
+        "slug": "python-indentation",
+        "href": "/Python/Basics/python-indentation",
+        "exists": true
+      },
+      {
+        "original": "Python Case-Sensitive",
+        "slug": "python-case-sensitive",
+        "href": "/Python/Basics/python-case-sensitive",
+        "exists": true
+      },
+      {
+        "original": "Python First Program",
+        "slug": "python-first-program",
+        "href": "/Python/Basics/python-first-program",
+        "exists": true
+      },
+      {
+        "original": "Python Comments",
+        "slug": "python-comments",
+        "href": "/Python/Basics/python-comments",
+        "exists": true
+      },
+      {
+        "original": "Python Variables",
+        "slug": "python-variables",
+        "href": "/Python/Basics/python-variables",
+        "exists": true
+      },
+      {
+        "original": "Python Data Types",
+        "slug": "python-data-types",
+        "href": "/Python/Basics/python-data-types",
+        "exists": true
+      },
+      {
+        "original": "Python type() Function",
+        "slug": "python-type-function",
+        "href": "/Python/Basics/python-type-function",
+        "exists": true
+      },
+      {
+        "original": "Python Type Conversion",
+        "slug": "python-type-conversion",
+        "href": "/Python/Basics/python-type-conversion",
+        "exists": true
+      },
+      {
+        "original": "Python User Input",
+        "slug": "python-user-input",
+        "href": "/Python/Basics/python-user-input",
+        "exists": true
+      },
+      {
+        "original": "Python Style Guide",
+        "slug": "python-style-guide",
+        "href": "/Python/Basics/python-style-guide",
+        "exists": true
+      },
+      {
+        "original": "Python Operators",
+        "slug": "python-operators",
+        "href": "/Python/Operators/python-operators",
+        "exists": true
+      },
+      {
+        "original": "Python Arithmetic Operators",
+        "slug": "python-arithmetic-operators",
+        "href": "/Python/Operators/python-arithmetic-operators",
+        "exists": true
+      },
+      {
+        "original": "Python Assignment Operators",
+        "slug": "python-assignment-operators",
+        "href": "/Python/Operators/python-assignment-operators",
+        "exists": true
+      },
+      {
+        "original": "Python Relational Or Comparison",
+        "slug": "python-relational-or-comparison",
+        "href": "/Python/Operators/python-relational-or-comparison",
+        "exists": true
+      },
+      {
+        "original": "Python Logical Operators",
+        "slug": "python-logical-operators",
+        "href": "/Python/Operators/python-logical-operators",
+        "exists": true
+      },
+      {
+        "original": "Python Operator Precedence",
+        "slug": "python-operator-precedence",
+        "href": "/Python/Operators/python-operator-precedence",
+        "exists": true
+      },
+      {
+        "original": "Python Nesting",
+        "slug": "python-nesting",
+        "href": "/Python/Control%20Flow/python-nesting",
+        "exists": true
+      },
+      {
+        "original": "Python Conditional Statements",
+        "slug": "python-conditional-statements",
+        "href": "/Python/Control%20Flow/python-conditional-statements",
+        "exists": true
+      },
+      {
+        "original": "Python if Statements",
+        "slug": "python-if-statements",
+        "href": "/Python/Control%20Flow/python-if-statements",
+        "exists": true
+      },
+      {
+        "original": "Python if-else Statements",
+        "slug": "python-if-else-statements",
+        "href": "/Python/Control%20Flow/python-if-else-statements",
+        "exists": true
+      },
+      {
+        "original": "Python elif Statements",
+        "slug": "python-elif-statements",
+        "href": "/Python/Control%20Flow/python-elif-statements",
+        "exists": true
+      },
+      {
+        "original": "Python Match Case",
+        "slug": "python-match-case",
+        "href": "/Python/Control%20Flow/python-match-case",
+        "exists": true
+      },
+      {
+        "original": "Python Loops",
+        "slug": "python-loops",
+        "href": "/Python/Control%20Flow/python-loops",
+        "exists": true
+      },
+      {
+        "original": "Python While Loop",
+        "slug": "python-while-loop",
+        "href": "/Python/Control%20Flow/python-while-loop",
+        "exists": true
+      },
+      {
+        "original": "Python Break",
+        "slug": "python-break",
+        "href": "/Python/Control%20Flow/python-break",
+        "exists": true
+      },
+      {
+        "original": "Python Continue",
+        "slug": "python-continue",
+        "href": "/Python/Control%20Flow/python-continue",
+        "exists": true
+      }
+    ],
+    "wordCount": 104,
+    "visibility": "public",
+    "type": null,
+    "pdfUrl": null,
+    "coverImage": null,
+    "books": null,
+    "publishDate": "2026-12-15T00:00:00.000Z",
+    "createdAt": "2026-12-15T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "path": "Python/Python.md",
+    "folder": "Python",
+    "prevSlug": null,
+    "nextSlug": null,
+    "series": null,
+    "seriesOrder": 0
+  },
+  {
     "slug": "python-match-case",
     "title": "Python Match Case",
     "author": "Ridoy",
@@ -1193,6 +1398,121 @@
     "seriesOrder": null
   },
   {
+    "slug": "essays",
+    "title": "Essays",
+    "description": "Essays on thinking, note-taking, knowledge systems, and life.",
+    "author": "Ridoy",
+    "content": "\n# Essays\n\nLong-form notes on thinking, reading, writing, and personal knowledge systems. Back to [[The Vault]].\n\n## Notes in this folder\n\n- [[Building a Second Brain]]\n- [[Compounding Knowledge]]\n- [[Death]]\n- [[Links Are Thoughts]]\n- [[On Forgetting]]\n- [[On Reading Slowly]]\n- [[On Thinking]]\n- [[On Wandering]]\n- [[On Writing]]\n- [[The Art of Note Taking]]\n- [[The Map Is Not the Territory]]\n- [[Things Want to Experience]]\n- [[Zettelkasten Method]]\n",
+    "html": "<h1 id=\"essays\">Essays</h1>\n<p>Long-form notes on thinking, reading, writing, and personal knowledge systems. Back to <a class=\"internal-link\" href=\"/index\" data-slug=\"index\">The Vault</a>.</p>\n<h2 id=\"notes-in-this-folder\">Notes in this folder</h2>\n<ul>\n<li><a class=\"internal-link\" href=\"/Essays/building-a-second-brain\" data-slug=\"building-a-second-brain\">Building a Second Brain</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/compounding-knowledge\" data-slug=\"compounding-knowledge\">Compounding Knowledge</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/death\" data-slug=\"death\">Death</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/links-are-thoughts\" data-slug=\"links-are-thoughts\">Links Are Thoughts</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/on-forgetting\" data-slug=\"on-forgetting\">On Forgetting</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/on-reading-slowly\" data-slug=\"on-reading-slowly\">On Reading Slowly</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/on-thinking\" data-slug=\"on-thinking\">On Thinking</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/on-wandering\" data-slug=\"on-wandering\">On Wandering</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/on-writing\" data-slug=\"on-writing\">On Writing</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/the-art-of-note-taking\" data-slug=\"the-art-of-note-taking\">The Art of Note Taking</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/the-map-is-not-the-territory\" data-slug=\"the-map-is-not-the-territory\">The Map Is Not the Territory</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/things-want-to-experience\" data-slug=\"things-want-to-experience\">Things Want to Experience</a></li>\n<li><a class=\"internal-link\" href=\"/Essays/zettelkasten-method\" data-slug=\"zettelkasten-method\">Zettelkasten Method</a></li>\n</ul>",
+    "raw": "---\ntitle: \"Essays\"\ndescription: \"Essays on thinking, note-taking, knowledge systems, and life.\"\nauthor: Ridoy\nvisibility: public\ndate: 2026-12-15\nupdatedAt: 2026-12-15\ntags: [essay, thinking]\nseriesOrder: 0\n---\n\n# Essays\n\nLong-form notes on thinking, reading, writing, and personal knowledge systems. Back to [[The Vault]].\n\n## Notes in this folder\n\n- [[Building a Second Brain]]\n- [[Compounding Knowledge]]\n- [[Death]]\n- [[Links Are Thoughts]]\n- [[On Forgetting]]\n- [[On Reading Slowly]]\n- [[On Thinking]]\n- [[On Wandering]]\n- [[On Writing]]\n- [[The Art of Note Taking]]\n- [[The Map Is Not the Territory]]\n- [[Things Want to Experience]]\n- [[Zettelkasten Method]]\n",
+    "tags": [
+      "essay",
+      "thinking"
+    ],
+    "aliases": [],
+    "links": [
+      {
+        "original": "The Vault",
+        "slug": "index",
+        "href": "/index",
+        "exists": true
+      },
+      {
+        "original": "Building a Second Brain",
+        "slug": "building-a-second-brain",
+        "href": "/Essays/building-a-second-brain",
+        "exists": true
+      },
+      {
+        "original": "Compounding Knowledge",
+        "slug": "compounding-knowledge",
+        "href": "/Essays/compounding-knowledge",
+        "exists": true
+      },
+      {
+        "original": "Death",
+        "slug": "death",
+        "href": "/Essays/death",
+        "exists": true
+      },
+      {
+        "original": "Links Are Thoughts",
+        "slug": "links-are-thoughts",
+        "href": "/Essays/links-are-thoughts",
+        "exists": true
+      },
+      {
+        "original": "On Forgetting",
+        "slug": "on-forgetting",
+        "href": "/Essays/on-forgetting",
+        "exists": true
+      },
+      {
+        "original": "On Reading Slowly",
+        "slug": "on-reading-slowly",
+        "href": "/Essays/on-reading-slowly",
+        "exists": true
+      },
+      {
+        "original": "On Thinking",
+        "slug": "on-thinking",
+        "href": "/Essays/on-thinking",
+        "exists": true
+      },
+      {
+        "original": "On Wandering",
+        "slug": "on-wandering",
+        "href": "/Essays/on-wandering",
+        "exists": true
+      },
+      {
+        "original": "On Writing",
+        "slug": "on-writing",
+        "href": "/Essays/on-writing",
+        "exists": true
+      },
+      {
+        "original": "The Art of Note Taking",
+        "slug": "the-art-of-note-taking",
+        "href": "/Essays/the-art-of-note-taking",
+        "exists": true
+      },
+      {
+        "original": "The Map Is Not the Territory",
+        "slug": "the-map-is-not-the-territory",
+        "href": "/Essays/the-map-is-not-the-territory",
+        "exists": true
+      },
+      {
+        "original": "Things Want to Experience",
+        "slug": "things-want-to-experience",
+        "href": "/Essays/things-want-to-experience",
+        "exists": true
+      },
+      {
+        "original": "Zettelkasten Method",
+        "slug": "zettelkasten-method",
+        "href": "/Essays/zettelkasten-method",
+        "exists": true
+      }
+    ],
+    "wordCount": 59,
+    "visibility": "public",
+    "type": null,
+    "pdfUrl": null,
+    "coverImage": null,
+    "books": null,
+    "publishDate": "2026-12-15T00:00:00.000Z",
+    "createdAt": "2026-12-15T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "path": "Essays/Essays.md",
+    "folder": "Essays",
+    "prevSlug": null,
+    "nextSlug": null,
+    "series": null,
+    "seriesOrder": 0
+  },
+  {
     "slug": "on-reading-slowly",
     "title": "On Reading Slowly",
     "description": "Slow reading is not a deficiency — it's a discipline. The point of reading a note isn't to finish it, it's to be changed by it.",
@@ -1660,6 +1980,55 @@
     "seriesOrder": null
   },
   {
+    "slug": "manuscripts",
+    "title": "Manuscripts",
+    "description": "Longer manuscripts, reading lists, and notebooks.",
+    "author": "Ridoy",
+    "content": "\n# Manuscripts\n\nLonger-form notebooks, book lists, and structural drafts. Back to [[The Vault]].\n\n## Notes in this folder\n\n- [[Manuscripts & Notebooks]]\n- [[Structures of Manuscripts & Notebooks]]\n",
+    "html": "<h1 id=\"manuscripts\">Manuscripts</h1>\n<p>Longer-form notebooks, book lists, and structural drafts. Back to <a class=\"internal-link\" href=\"/index\" data-slug=\"index\">The Vault</a>.</p>\n<h2 id=\"notes-in-this-folder\">Notes in this folder</h2>\n<ul>\n<li><a class=\"internal-link\" href=\"/Manuscripts/books\" data-slug=\"books\">Manuscripts &#x26; Notebooks</a></li>\n<li><a class=\"internal-link\" href=\"/Manuscripts/manuscripts-and-notebooks\" data-slug=\"manuscripts-and-notebooks\">Structures of Manuscripts &#x26; Notebooks</a></li>\n</ul>",
+    "raw": "---\ntitle: \"Manuscripts\"\ndescription: \"Longer manuscripts, reading lists, and notebooks.\"\nauthor: Ridoy\nvisibility: public\ndate: 2026-12-15\nupdatedAt: 2026-12-15\ntags: [manuscripts, notebooks]\nseriesOrder: 0\n---\n\n# Manuscripts\n\nLonger-form notebooks, book lists, and structural drafts. Back to [[The Vault]].\n\n## Notes in this folder\n\n- [[Manuscripts & Notebooks]]\n- [[Structures of Manuscripts & Notebooks]]\n",
+    "tags": [
+      "manuscripts",
+      "notebooks"
+    ],
+    "aliases": [],
+    "links": [
+      {
+        "original": "The Vault",
+        "slug": "index",
+        "href": "/index",
+        "exists": true
+      },
+      {
+        "original": "Manuscripts & Notebooks",
+        "slug": "books",
+        "href": "/Manuscripts/books",
+        "exists": true
+      },
+      {
+        "original": "Structures of Manuscripts & Notebooks",
+        "slug": "manuscripts-and-notebooks",
+        "href": "/Manuscripts/manuscripts-and-notebooks",
+        "exists": true
+      }
+    ],
+    "wordCount": 26,
+    "visibility": "public",
+    "type": null,
+    "pdfUrl": null,
+    "coverImage": null,
+    "books": null,
+    "publishDate": "2026-12-15T00:00:00.000Z",
+    "createdAt": "2026-12-15T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "path": "Manuscripts/Manuscripts.md",
+    "folder": "Manuscripts",
+    "prevSlug": null,
+    "nextSlug": null,
+    "series": null,
+    "seriesOrder": 0
+  },
+  {
     "slug": "books",
     "title": "Manuscripts & Notebooks",
     "description": "A personal collection of handwritten notebooks, lecture notes, scanned manuscripts, and digital study materials — all shared via cloud storage and accessible through the interactive gallery.",
@@ -1767,7 +2136,7 @@
     ],
     "publishDate": "2026-08-27T00:00:00.000Z",
     "createdAt": "2026-08-27T00:00:00.000Z",
-    "updatedAt": "2026-12-15T07:20:02.403Z",
+    "updatedAt": "2026-12-15T07:45:08.254Z",
     "path": "Manuscripts/books.md",
     "folder": "Manuscripts",
     "prevSlug": null,
@@ -1780,9 +2149,9 @@
     "title": "The Vault",
     "description": "A personal Obsidian vault — a quiet, growing collection of notes, essays, and half-formed thoughts.",
     "author": "Ridoy",
-    "content": "\n# The Vault\n\nWelcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.\n\n> [!info] About this space\n> Notes on **thinking**, **knowledge**, **note-taking**, and the slow craft of building a second brain you actually trust. Start at [[Welcome to the Vault]] if you'd like a quick orientation.\n\nI used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by [[Wikilinks and Backlinks]], so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.\n\n## How it's organized\n\nNotes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph.\n\nIf a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.\n\n#vault\n",
-    "html": "<h1 id=\"the-vault\">The Vault</h1>\n<p>Welcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.</p>\n<div class=\"callout\" data-callout=\"info\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">About this space</span></div><div class=\"callout-content\">\n<p>\nNotes on <strong>thinking</strong>, <strong>knowledge</strong>, <strong>note-taking</strong>, and the slow craft of building a second brain you actually trust. Start at <a class=\"internal-link\" href=\"/Guides/welcome-to-the-vault\" data-slug=\"welcome-to-the-vault\">Welcome to the Vault</a> if you'd like a quick orientation.</p>\n</div></div>\n<p>I used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by <a class=\"internal-link\" href=\"/Guides/wikilinks-and-backlinks\" data-slug=\"wikilinks-and-backlinks\">Wikilinks and Backlinks</a>, so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.</p>\n<h2 id=\"how-its-organized\">How it's organized</h2>\n<p>Notes live in folders in Obsidian (<code>content/</code>) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph.</p>\n<p>If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.</p>\n<p><a class=\"tag-link\" href=\"/?tag=vault\">#vault</a></p>",
-    "raw": "---\ntitle: \"The Vault\"\ndescription: \"A personal Obsidian vault — a quiet, growing collection of notes, essays, and half-formed thoughts.\"\nauthor: Ridoy\nvisibility: public\ndate: 2024-08-01\ntags: [vault, meta]\nupdatedAt: 2026-12-15\naliases: [\"The Vault\"]\n---\n\n# The Vault\n\nWelcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.\n\n> [!info] About this space\n> Notes on **thinking**, **knowledge**, **note-taking**, and the slow craft of building a second brain you actually trust. Start at [[Welcome to the Vault]] if you'd like a quick orientation.\n\nI used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by [[Wikilinks and Backlinks]], so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.\n\n## How it's organized\n\nNotes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph.\n\nIf a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.\n\n#vault\n",
+    "content": "\n# The Vault\n\nWelcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.\n\n> [!info] About this space\n> Notes on **thinking**, **knowledge**, **note-taking**, and the slow craft of building a second brain you actually trust. Start at [[Welcome to the Vault]] if you'd like a quick orientation.\n\nI used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by [[Wikilinks and Backlinks]], so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.\n\n## How it's organized\n\nNotes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph:\n\n- [[Essays]] — essays on thinking, writing, and knowledge systems\n- [[Guides]] — setup guides and markdown/publish references\n- [[Manuscripts]] — reading lists and notebooks\n- [[Python]] — structured Python programming notes\n\nSee [[About]] and [[About me]] for more background.\n\nIf a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.\n\n#vault\n",
+    "html": "<h1 id=\"the-vault\">The Vault</h1>\n<p>Welcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.</p>\n<div class=\"callout\" data-callout=\"info\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">About this space</span></div><div class=\"callout-content\">\n<p>\nNotes on <strong>thinking</strong>, <strong>knowledge</strong>, <strong>note-taking</strong>, and the slow craft of building a second brain you actually trust. Start at <a class=\"internal-link\" href=\"/Guides/welcome-to-the-vault\" data-slug=\"welcome-to-the-vault\">Welcome to the Vault</a> if you'd like a quick orientation.</p>\n</div></div>\n<p>I used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by <a class=\"internal-link\" href=\"/Guides/wikilinks-and-backlinks\" data-slug=\"wikilinks-and-backlinks\">Wikilinks and Backlinks</a>, so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.</p>\n<h2 id=\"how-its-organized\">How it's organized</h2>\n<p>Notes live in folders in Obsidian (<code>content/</code>) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph:</p>\n<ul>\n<li><a class=\"internal-link\" href=\"/Essays/Essays\" data-slug=\"essays\">Essays</a> — essays on thinking, writing, and knowledge systems</li>\n<li><a class=\"internal-link\" href=\"/Guides/Guides\" data-slug=\"guides\">Guides</a> — setup guides and markdown/publish references</li>\n<li><a class=\"internal-link\" href=\"/Manuscripts/Manuscripts\" data-slug=\"manuscripts\">Manuscripts</a> — reading lists and notebooks</li>\n<li><a class=\"internal-link\" href=\"/Python/Python\" data-slug=\"python\">Python</a> — structured Python programming notes</li>\n</ul>\n<p>See <a class=\"internal-link\" href=\"/about\" data-slug=\"about\">About</a> and <a class=\"internal-link\" href=\"/about-me\" data-slug=\"about-me\">About me</a> for more background.</p>\n<p>If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.</p>\n<p><a class=\"tag-link\" href=\"/?tag=vault\">#vault</a></p>",
+    "raw": "---\ntitle: \"The Vault\"\ndescription: \"A personal Obsidian vault — a quiet, growing collection of notes, essays, and half-formed thoughts.\"\nauthor: Ridoy\nvisibility: public\ndate: 2024-08-01\ntags: [vault, meta]\nupdatedAt: 2026-12-15\naliases: [\"The Vault\"]\n---\n\n# The Vault\n\nWelcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.\n\n> [!info] About this space\n> Notes on **thinking**, **knowledge**, **note-taking**, and the slow craft of building a second brain you actually trust. Start at [[Welcome to the Vault]] if you'd like a quick orientation.\n\nI used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by [[Wikilinks and Backlinks]], so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.\n\n## How it's organized\n\nNotes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph:\n\n- [[Essays]] — essays on thinking, writing, and knowledge systems\n- [[Guides]] — setup guides and markdown/publish references\n- [[Manuscripts]] — reading lists and notebooks\n- [[Python]] — structured Python programming notes\n\nSee [[About]] and [[About me]] for more background.\n\nIf a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.\n\n#vault\n",
     "tags": [
       "meta",
       "vault"
@@ -1802,9 +2171,45 @@
         "slug": "wikilinks-and-backlinks",
         "href": "/Guides/wikilinks-and-backlinks",
         "exists": true
+      },
+      {
+        "original": "Essays",
+        "slug": "essays",
+        "href": "/Essays/Essays",
+        "exists": true
+      },
+      {
+        "original": "Guides",
+        "slug": "guides",
+        "href": "/Guides/Guides",
+        "exists": true
+      },
+      {
+        "original": "Manuscripts",
+        "slug": "manuscripts",
+        "href": "/Manuscripts/Manuscripts",
+        "exists": true
+      },
+      {
+        "original": "Python",
+        "slug": "python",
+        "href": "/Python/Python",
+        "exists": true
+      },
+      {
+        "original": "About",
+        "slug": "about",
+        "href": "/about",
+        "exists": true
+      },
+      {
+        "original": "About me",
+        "slug": "about-me",
+        "href": "/about-me",
+        "exists": true
       }
     ],
-    "wordCount": 222,
+    "wordCount": 258,
     "visibility": "public",
     "type": null,
     "pdfUrl": null,
@@ -1928,7 +2333,7 @@
     "description": "Transclusions let you compose notes from other notes — pulling in a section here, an image there, without copy-paste. A demonstration of building on what you've already written.",
     "author": "Ridoy",
     "content": "\nTransclusion is the idea that you don't have to copy content to reuse it. You just point at it. When the source changes, every place that transcludes it updates too. Ted Nelson coined the term in 1980 — it's older than the web.\n\nIn an Obsidian vault, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. ==Single source of truth, many presentations.==\n\nHere's the \"Standard callouts\" section from the [[Callouts Reference]], inlined directly:\n\n![[Callouts Reference#Standard callouts]]\n\nAnd here's the opening of the [[The Vault]] note, to set context:\n\n![[The Vault]]\n\nYou can also transclude a specific block by its `^blockid`. Here's the \"atomicity\" principle from the [[Zettelkasten Method]]:\n\n![[Zettelkasten Method#^atomicity]]\n\nNotice how each transclusion gets its own framed container with a link back to the source. That link is the contract — it says \"this content came from there, and if you want the full context, go look.\"\n\n> [!tip] When to transclude vs. link\n> - **Link** when the reader needs to navigate — \"for more, see X.\"\n> - **Transclude** when the reader needs the content *here*, in this context, but it belongs to another note.\n> - **Copy** almost never. If you're copying, you're creating a maintenance burden.\n\nThe [[Embeds and Transclusions]] reference covers the full syntax. The key forms:\n- `![[Note]]` — embed the whole note\n- `![[Note#heading]]` — embed just a section (shown above)\n- `![[image.png]]` — embed an image asset\n\nComposition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how [[Compounding Knowledge|knowledge compounds]]: the same idea serves many arguments.\n\nSee [[Embeds and Transclusions]], [[Links Are Thoughts]], [[The Map Is Not the Territory]].\n",
-    "html": "<p>Transclusion is the idea that you don't have to copy content to reuse it. You just point at it. When the source changes, every place that transcludes it updates too. Ted Nelson coined the term in 1980 — it's older than the web.</p>\n<p>In an Obsidian vault, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. <mark class=\"text-highlight\">Single source of truth, many presentations.</mark></p>\n<p>Here's the \"Standard callouts\" section from the <a class=\"internal-link\" href=\"/Guides/callouts-reference\" data-slug=\"callouts-reference\">Callouts Reference</a>, inlined directly:</p>\n<p></p><div class=\"transclusion\"><div class=\"transclusion-header\"><span class=\"transclusion-icon\">⌖</span><a class=\"transclusion-link\" href=\"/?p=callouts-reference#standard-callouts\">Callouts Reference § Standard callouts</a></div><div class=\"transclusion-body\"><h2 id=\"standard-callouts\">Standard callouts</h2>\n<div class=\"callout\" data-callout=\"note\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">Note</span></div><div class=\"callout-content\">\n<p>\nFor general asides that don't fit the categories below.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"abstract\"><div class=\"callout-title\"><span class=\"callout-title-icon\">📋</span><span class=\"callout-title-text\">Abstract</span></div><div class=\"callout-content\">\n<p>\nA summary or overview. Good for tldr-style framing at the top of a long note.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"info\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">Info</span></div><div class=\"callout-content\">\n<p>\nContextual background that's helpful but not essential.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"tip\"><div class=\"callout-title\"><span class=\"callout-title-icon\">💡</span><span class=\"callout-title-text\">Tip</span></div><div class=\"callout-content\">\n<p>\nA piece of advice that will save the reader time.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"success\"><div class=\"callout-title\"><span class=\"callout-title-icon\">✓</span><span class=\"callout-title-text\">Success</span></div><div class=\"callout-content\">\n<p>\nWhen something has been verified to work, or a goal has been reached.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"question\"><div class=\"callout-title\"><span class=\"callout-title-icon\">❓</span><span class=\"callout-title-text\">Question</span></div><div class=\"callout-content\">\n<p>\nAn open thread — something worth sitting with rather than answering.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"warning\"><div class=\"callout-title\"><span class=\"callout-title-icon\">⚠</span><span class=\"callout-title-text\">Warning</span></div><div class=\"callout-content\">\n<p>\nA common pitfall. Pay attention here.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"failure\"><div class=\"callout-title\"><span class=\"callout-title-icon\">✕</span><span class=\"callout-title-text\">Failure</span></div><div class=\"callout-content\">\n<p>\nDocumenting what <em>didn't</em> work, which is often more instructive than what did.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"danger\"><div class=\"callout-title\"><span class=\"callout-title-icon\">⚡</span><span class=\"callout-title-text\">Danger</span></div><div class=\"callout-content\">\n<p>\nHigher stakes than a warning — data loss, irreversible actions.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"bug\"><div class=\"callout-title\"><span class=\"callout-title-icon\">🐛</span><span class=\"callout-title-text\">Bug</span></div><div class=\"callout-content\">\n<p>\nA known issue or gotcha in a tool or system.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"example\"><div class=\"callout-title\"><span class=\"callout-title-icon\">📖</span><span class=\"callout-title-text\">Example</span></div><div class=\"callout-content\">\n<p>\nA concrete illustration of the surrounding concept.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"quote\"><div class=\"callout-title\"><span class=\"callout-title-icon\">“</span><span class=\"callout-title-text\">Quote</span></div><div class=\"callout-content\">\n<p>\nA quotation, attributed in the body or title.</p>\n</div></div></div></div><p></p>\n<p>And here's the opening of the <a class=\"internal-link\" href=\"/index\" data-slug=\"index\">The Vault</a> note, to set context:</p>\n<p></p><div class=\"transclusion\"><div class=\"transclusion-header\"><span class=\"transclusion-icon\">⌖</span><a class=\"transclusion-link\" href=\"/?p=index\">The Vault</a></div><div class=\"transclusion-body\"><p>Welcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.</p>\n<div class=\"callout\" data-callout=\"info\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">About this space</span></div><div class=\"callout-content\">\n<p>\nNotes on <strong>thinking</strong>, <strong>knowledge</strong>, <strong>note-taking</strong>, and the slow craft of building a second brain you actually trust. Start at <a class=\"internal-link\" href=\"/Guides/welcome-to-the-vault\" data-slug=\"welcome-to-the-vault\">Welcome to the Vault</a> if you'd like a quick orientation.</p>\n</div></div>\n<p>I used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by <a class=\"internal-link\" href=\"/Guides/wikilinks-and-backlinks\" data-slug=\"wikilinks-and-backlinks\">Wikilinks and Backlinks</a>, so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.</p>\n<h2 id=\"how-its-organized\">How it's organized</h2>\n<p>Notes live in folders in Obsidian (<code>content/</code>) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph.</p>\n<p>If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.</p>\n<p><a class=\"tag-link\" href=\"/?tag=vault\">#vault</a></p></div></div><p></p>\n<p>You can also transclude a specific block by its <code>^blockid</code>. Here's the \"atomicity\" principle from the <a class=\"internal-link\" href=\"/Essays/zettelkasten-method\" data-slug=\"zettelkasten-method\">Zettelkasten Method</a>:</p>\n<p></p><div class=\"transclusion\"><div class=\"transclusion-header\"><span class=\"transclusion-icon\">⌖</span><a class=\"transclusion-link\" href=\"/?p=zettelkasten-method#^atomicity\">Zettelkasten Method ^atomicity</a></div><div class=\"transclusion-body\"><p><strong>Atomicity.</strong> One idea per note. Not one topic — one <em>idea</em>. If a note tries to do two things, split it. The reason is that atomic notes can be recombined infinitely; bloated notes can only be read in the order you wrote them. An atomic note titled \"the stream vs. the vault\" can join a future essay you haven't imagined yet. A six-paragraph note titled \"stuff about notes\" cannot.</p></div></div><p></p>\n<p>Notice how each transclusion gets its own framed container with a link back to the source. That link is the contract — it says \"this content came from there, and if you want the full context, go look.\"</p>\n<div class=\"callout\" data-callout=\"tip\"><div class=\"callout-title\"><span class=\"callout-title-icon\">💡</span><span class=\"callout-title-text\">When to transclude vs. link</span></div><div class=\"callout-content\">\n\n<ul>\n<li><strong>Link</strong> when the reader needs to navigate — \"for more, see X.\"</li>\n<li><strong>Transclude</strong> when the reader needs the content <em>here</em>, in this context, but it belongs to another note.</li>\n<li><strong>Copy</strong> almost never. If you're copying, you're creating a maintenance burden.</li>\n</ul>\n</div></div>\n<p>The <a class=\"internal-link\" href=\"/Guides/embeds-and-transclusions\" data-slug=\"embeds-and-transclusions\">Embeds and Transclusions</a> reference covers the full syntax. The key forms:</p>\n<ul>\n<li><code>![[Note]]</code> — embed the whole note</li>\n<li><code>![[Note#heading]]</code> — embed just a section (shown above)</li>\n<li><code>![[image.png]]</code> — embed an image asset</li>\n</ul>\n<p>Composition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how <a class=\"internal-link\" href=\"/Essays/compounding-knowledge\" title=\"knowledge compounds\" data-slug=\"compounding-knowledge\">knowledge compounds</a>: the same idea serves many arguments.</p>\n<p>See <a class=\"internal-link\" href=\"/Guides/embeds-and-transclusions\" data-slug=\"embeds-and-transclusions\">Embeds and Transclusions</a>, <a class=\"internal-link\" href=\"/Essays/links-are-thoughts\" data-slug=\"links-are-thoughts\">Links Are Thoughts</a>, <a class=\"internal-link\" href=\"/Essays/the-map-is-not-the-territory\" data-slug=\"the-map-is-not-the-territory\">The Map Is Not the Territory</a>.</p>",
+    "html": "<p>Transclusion is the idea that you don't have to copy content to reuse it. You just point at it. When the source changes, every place that transcludes it updates too. Ted Nelson coined the term in 1980 — it's older than the web.</p>\n<p>In an Obsidian vault, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. <mark class=\"text-highlight\">Single source of truth, many presentations.</mark></p>\n<p>Here's the \"Standard callouts\" section from the <a class=\"internal-link\" href=\"/Guides/callouts-reference\" data-slug=\"callouts-reference\">Callouts Reference</a>, inlined directly:</p>\n<p></p><div class=\"transclusion\"><div class=\"transclusion-header\"><span class=\"transclusion-icon\">⌖</span><a class=\"transclusion-link\" href=\"/?p=callouts-reference#standard-callouts\">Callouts Reference § Standard callouts</a></div><div class=\"transclusion-body\"><h2 id=\"standard-callouts\">Standard callouts</h2>\n<div class=\"callout\" data-callout=\"note\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">Note</span></div><div class=\"callout-content\">\n<p>\nFor general asides that don't fit the categories below.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"abstract\"><div class=\"callout-title\"><span class=\"callout-title-icon\">📋</span><span class=\"callout-title-text\">Abstract</span></div><div class=\"callout-content\">\n<p>\nA summary or overview. Good for tldr-style framing at the top of a long note.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"info\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">Info</span></div><div class=\"callout-content\">\n<p>\nContextual background that's helpful but not essential.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"tip\"><div class=\"callout-title\"><span class=\"callout-title-icon\">💡</span><span class=\"callout-title-text\">Tip</span></div><div class=\"callout-content\">\n<p>\nA piece of advice that will save the reader time.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"success\"><div class=\"callout-title\"><span class=\"callout-title-icon\">✓</span><span class=\"callout-title-text\">Success</span></div><div class=\"callout-content\">\n<p>\nWhen something has been verified to work, or a goal has been reached.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"question\"><div class=\"callout-title\"><span class=\"callout-title-icon\">❓</span><span class=\"callout-title-text\">Question</span></div><div class=\"callout-content\">\n<p>\nAn open thread — something worth sitting with rather than answering.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"warning\"><div class=\"callout-title\"><span class=\"callout-title-icon\">⚠</span><span class=\"callout-title-text\">Warning</span></div><div class=\"callout-content\">\n<p>\nA common pitfall. Pay attention here.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"failure\"><div class=\"callout-title\"><span class=\"callout-title-icon\">✕</span><span class=\"callout-title-text\">Failure</span></div><div class=\"callout-content\">\n<p>\nDocumenting what <em>didn't</em> work, which is often more instructive than what did.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"danger\"><div class=\"callout-title\"><span class=\"callout-title-icon\">⚡</span><span class=\"callout-title-text\">Danger</span></div><div class=\"callout-content\">\n<p>\nHigher stakes than a warning — data loss, irreversible actions.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"bug\"><div class=\"callout-title\"><span class=\"callout-title-icon\">🐛</span><span class=\"callout-title-text\">Bug</span></div><div class=\"callout-content\">\n<p>\nA known issue or gotcha in a tool or system.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"example\"><div class=\"callout-title\"><span class=\"callout-title-icon\">📖</span><span class=\"callout-title-text\">Example</span></div><div class=\"callout-content\">\n<p>\nA concrete illustration of the surrounding concept.</p>\n</div></div>\n<div class=\"callout\" data-callout=\"quote\"><div class=\"callout-title\"><span class=\"callout-title-icon\">“</span><span class=\"callout-title-text\">Quote</span></div><div class=\"callout-content\">\n<p>\nA quotation, attributed in the body or title.</p>\n</div></div></div></div><p></p>\n<p>And here's the opening of the <a class=\"internal-link\" href=\"/index\" data-slug=\"index\">The Vault</a> note, to set context:</p>\n<p></p><div class=\"transclusion\"><div class=\"transclusion-header\"><span class=\"transclusion-icon\">⌖</span><a class=\"transclusion-link\" href=\"/?p=index\">The Vault</a></div><div class=\"transclusion-body\"><p>Welcome. This is my personal Obsidian vault — not a chronological blog or a portfolio, but a living collection of notes that I refine over time. Some are polished essays; others are rough drafts I'm still turning over in my head. Nothing here is \"finished\" in the way a traditional article is finished, and I think that's the point.</p>\n<div class=\"callout\" data-callout=\"info\"><div class=\"callout-title\"><span class=\"callout-title-icon\">ℹ</span><span class=\"callout-title-text\">About this space</span></div><div class=\"callout-content\">\n<p>\nNotes on <strong>thinking</strong>, <strong>knowledge</strong>, <strong>note-taking</strong>, and the slow craft of building a second brain you actually trust. Start at <a class=\"internal-link\" href=\"/Guides/welcome-to-the-vault\" data-slug=\"welcome-to-the-vault\">Welcome to the Vault</a> if you'd like a quick orientation.</p>\n</div></div>\n<p>I used to write exclusively in chronological streams — a blog where each post was a tidy conclusion, dated and forgotten. This vault is the opposite. Ideas here are interconnected by <a class=\"internal-link\" href=\"/Guides/wikilinks-and-backlinks\" data-slug=\"wikilinks-and-backlinks\">Wikilinks and Backlinks</a>, so a thought written in one corner can quietly connect to another. A note from last spring might be revised tomorrow because something I read today changed my mind.</p>\n<h2 id=\"how-its-organized\">How it's organized</h2>\n<p>Notes live in folders in Obsidian (<code>content/</code>) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph:</p>\n<ul>\n<li><a class=\"internal-link\" href=\"/Essays/Essays\" data-slug=\"essays\">Essays</a> — essays on thinking, writing, and knowledge systems</li>\n<li><a class=\"internal-link\" href=\"/Guides/Guides\" data-slug=\"guides\">Guides</a> — setup guides and markdown/publish references</li>\n<li><a class=\"internal-link\" href=\"/Manuscripts/Manuscripts\" data-slug=\"manuscripts\">Manuscripts</a> — reading lists and notebooks</li>\n<li><a class=\"internal-link\" href=\"/Python/Python\" data-slug=\"python\">Python</a> — structured Python programming notes</li>\n</ul>\n<p>See <a class=\"internal-link\" href=\"/about\" data-slug=\"about\">About</a> and <a class=\"internal-link\" href=\"/about-me\" data-slug=\"about-me\">About me</a> for more background.</p>\n<p>If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.</p>\n<p><a class=\"tag-link\" href=\"/?tag=vault\">#vault</a></p></div></div><p></p>\n<p>You can also transclude a specific block by its <code>^blockid</code>. Here's the \"atomicity\" principle from the <a class=\"internal-link\" href=\"/Essays/zettelkasten-method\" data-slug=\"zettelkasten-method\">Zettelkasten Method</a>:</p>\n<p></p><div class=\"transclusion\"><div class=\"transclusion-header\"><span class=\"transclusion-icon\">⌖</span><a class=\"transclusion-link\" href=\"/?p=zettelkasten-method#^atomicity\">Zettelkasten Method ^atomicity</a></div><div class=\"transclusion-body\"><p><strong>Atomicity.</strong> One idea per note. Not one topic — one <em>idea</em>. If a note tries to do two things, split it. The reason is that atomic notes can be recombined infinitely; bloated notes can only be read in the order you wrote them. An atomic note titled \"the stream vs. the vault\" can join a future essay you haven't imagined yet. A six-paragraph note titled \"stuff about notes\" cannot.</p></div></div><p></p>\n<p>Notice how each transclusion gets its own framed container with a link back to the source. That link is the contract — it says \"this content came from there, and if you want the full context, go look.\"</p>\n<div class=\"callout\" data-callout=\"tip\"><div class=\"callout-title\"><span class=\"callout-title-icon\">💡</span><span class=\"callout-title-text\">When to transclude vs. link</span></div><div class=\"callout-content\">\n\n<ul>\n<li><strong>Link</strong> when the reader needs to navigate — \"for more, see X.\"</li>\n<li><strong>Transclude</strong> when the reader needs the content <em>here</em>, in this context, but it belongs to another note.</li>\n<li><strong>Copy</strong> almost never. If you're copying, you're creating a maintenance burden.</li>\n</ul>\n</div></div>\n<p>The <a class=\"internal-link\" href=\"/Guides/embeds-and-transclusions\" data-slug=\"embeds-and-transclusions\">Embeds and Transclusions</a> reference covers the full syntax. The key forms:</p>\n<ul>\n<li><code>![[Note]]</code> — embed the whole note</li>\n<li><code>![[Note#heading]]</code> — embed just a section (shown above)</li>\n<li><code>![[image.png]]</code> — embed an image asset</li>\n</ul>\n<p>Composition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how <a class=\"internal-link\" href=\"/Essays/compounding-knowledge\" title=\"knowledge compounds\" data-slug=\"compounding-knowledge\">knowledge compounds</a>: the same idea serves many arguments.</p>\n<p>See <a class=\"internal-link\" href=\"/Guides/embeds-and-transclusions\" data-slug=\"embeds-and-transclusions\">Embeds and Transclusions</a>, <a class=\"internal-link\" href=\"/Essays/links-are-thoughts\" data-slug=\"links-are-thoughts\">Links Are Thoughts</a>, <a class=\"internal-link\" href=\"/Essays/the-map-is-not-the-territory\" data-slug=\"the-map-is-not-the-territory\">The Map Is Not the Territory</a>.</p>",
     "raw": "---\ntitle: \"Composing with Transclusions\"\ndescription: \"Transclusions let you compose notes from other notes — pulling in a section here, an image there, without copy-paste. A demonstration of building on what you've already written.\"\nauthor: Ridoy\nvisibility: public\ndate: 2024-08-03\ntags: [reference, embeds, composition, vault]\nupdatedAt: 2026-07-23\naliases: [\"Composing with Transclusions\"]\n---\n\nTransclusion is the idea that you don't have to copy content to reuse it. You just point at it. When the source changes, every place that transcludes it updates too. Ted Nelson coined the term in 1980 — it's older than the web.\n\nIn an Obsidian vault, transclusion means: instead of quoting a paragraph from another note, you embed it. The reader sees the content inline, but it lives in one place. ==Single source of truth, many presentations.==\n\nHere's the \"Standard callouts\" section from the [[Callouts Reference]], inlined directly:\n\n![[Callouts Reference#Standard callouts]]\n\nAnd here's the opening of the [[The Vault]] note, to set context:\n\n![[The Vault]]\n\nYou can also transclude a specific block by its `^blockid`. Here's the \"atomicity\" principle from the [[Zettelkasten Method]]:\n\n![[Zettelkasten Method#^atomicity]]\n\nNotice how each transclusion gets its own framed container with a link back to the source. That link is the contract — it says \"this content came from there, and if you want the full context, go look.\"\n\n> [!tip] When to transclude vs. link\n> - **Link** when the reader needs to navigate — \"for more, see X.\"\n> - **Transclude** when the reader needs the content *here*, in this context, but it belongs to another note.\n> - **Copy** almost never. If you're copying, you're creating a maintenance burden.\n\nThe [[Embeds and Transclusions]] reference covers the full syntax. The key forms:\n- `![[Note]]` — embed the whole note\n- `![[Note#heading]]` — embed just a section (shown above)\n- `![[image.png]]` — embed an image asset\n\nComposition is the payoff. Once you have a few dozen notes, new notes become assemblies of existing ones — you write the connective tissue, and transclusions provide the substance. It's how [[Compounding Knowledge|knowledge compounds]]: the same idea serves many arguments.\n\nSee [[Embeds and Transclusions]], [[Links Are Thoughts]], [[The Map Is Not the Territory]].\n",
     "tags": [
       "composition",
@@ -2300,6 +2705,121 @@
     "nextSlug": null,
     "series": null,
     "seriesOrder": null
+  },
+  {
+    "slug": "guides",
+    "title": "Guides",
+    "description": "Reference guides for writing, embedding, linking, and publishing notes in this vault.",
+    "author": "Ridoy",
+    "content": "\n# Guides\n\nPractical references and setup documentation for how this vault works. Back to [[The Vault]].\n\n## Notes in this folder\n\n- [[Welcome to the Vault]]\n- [[Setup Guide — Local + Vercel Deployment]]\n- [[How Posting Actually Works]]\n- [[Wikilinks and Backlinks]]\n- [[Embeds and Transclusions]]\n- [[Composing with Transclusions]]\n- [[Tags and Organization]]\n- [[Callouts Reference]]\n- [[Media Embeds Reference]]\n- [[Mermaid Diagrams]]\n- [[Math and LaTeX]]\n- [[Contribution Graph]]\n- [[Code Execution Playground]]\n",
+    "html": "<h1 id=\"guides\">Guides</h1>\n<p>Practical references and setup documentation for how this vault works. Back to <a class=\"internal-link\" href=\"/index\" data-slug=\"index\">The Vault</a>.</p>\n<h2 id=\"notes-in-this-folder\">Notes in this folder</h2>\n<ul>\n<li><a class=\"internal-link\" href=\"/Guides/welcome-to-the-vault\" data-slug=\"welcome-to-the-vault\">Welcome to the Vault</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/setup-guide\" data-slug=\"setup-guide\">Setup Guide — Local + Vercel Deployment</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/how-posting-works\" data-slug=\"how-posting-works\">How Posting Actually Works</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/wikilinks-and-backlinks\" data-slug=\"wikilinks-and-backlinks\">Wikilinks and Backlinks</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/embeds-and-transclusions\" data-slug=\"embeds-and-transclusions\">Embeds and Transclusions</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/composing-with-transclusions\" data-slug=\"composing-with-transclusions\">Composing with Transclusions</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/tags-and-organization\" data-slug=\"tags-and-organization\">Tags and Organization</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/callouts-reference\" data-slug=\"callouts-reference\">Callouts Reference</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/media-embeds-reference\" data-slug=\"media-embeds-reference\">Media Embeds Reference</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/mermaid-diagrams\" data-slug=\"mermaid-diagrams\">Mermaid Diagrams</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/math-and-latex\" data-slug=\"math-and-latex\">Math and LaTeX</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/contribution-graph\" data-slug=\"contribution-graph\">Contribution Graph</a></li>\n<li><a class=\"internal-link\" href=\"/Guides/code-execution-playground\" data-slug=\"code-execution-playground\">Code Execution Playground</a></li>\n</ul>",
+    "raw": "---\ntitle: \"Guides\"\ndescription: \"Reference guides for writing, embedding, linking, and publishing notes in this vault.\"\nauthor: Ridoy\nvisibility: public\ndate: 2026-12-15\nupdatedAt: 2026-12-15\ntags: [guide, reference]\nseriesOrder: 0\n---\n\n# Guides\n\nPractical references and setup documentation for how this vault works. Back to [[The Vault]].\n\n## Notes in this folder\n\n- [[Welcome to the Vault]]\n- [[Setup Guide — Local + Vercel Deployment]]\n- [[How Posting Actually Works]]\n- [[Wikilinks and Backlinks]]\n- [[Embeds and Transclusions]]\n- [[Composing with Transclusions]]\n- [[Tags and Organization]]\n- [[Callouts Reference]]\n- [[Media Embeds Reference]]\n- [[Mermaid Diagrams]]\n- [[Math and LaTeX]]\n- [[Contribution Graph]]\n- [[Code Execution Playground]]\n",
+    "tags": [
+      "guide",
+      "reference"
+    ],
+    "aliases": [],
+    "links": [
+      {
+        "original": "The Vault",
+        "slug": "index",
+        "href": "/index",
+        "exists": true
+      },
+      {
+        "original": "Welcome to the Vault",
+        "slug": "welcome-to-the-vault",
+        "href": "/Guides/welcome-to-the-vault",
+        "exists": true
+      },
+      {
+        "original": "Setup Guide — Local + Vercel Deployment",
+        "slug": "setup-guide",
+        "href": "/Guides/setup-guide",
+        "exists": true
+      },
+      {
+        "original": "How Posting Actually Works",
+        "slug": "how-posting-works",
+        "href": "/Guides/how-posting-works",
+        "exists": true
+      },
+      {
+        "original": "Wikilinks and Backlinks",
+        "slug": "wikilinks-and-backlinks",
+        "href": "/Guides/wikilinks-and-backlinks",
+        "exists": true
+      },
+      {
+        "original": "Embeds and Transclusions",
+        "slug": "embeds-and-transclusions",
+        "href": "/Guides/embeds-and-transclusions",
+        "exists": true
+      },
+      {
+        "original": "Composing with Transclusions",
+        "slug": "composing-with-transclusions",
+        "href": "/Guides/composing-with-transclusions",
+        "exists": true
+      },
+      {
+        "original": "Tags and Organization",
+        "slug": "tags-and-organization",
+        "href": "/Guides/tags-and-organization",
+        "exists": true
+      },
+      {
+        "original": "Callouts Reference",
+        "slug": "callouts-reference",
+        "href": "/Guides/callouts-reference",
+        "exists": true
+      },
+      {
+        "original": "Media Embeds Reference",
+        "slug": "media-embeds-reference",
+        "href": "/Guides/media-embeds-reference",
+        "exists": true
+      },
+      {
+        "original": "Mermaid Diagrams",
+        "slug": "mermaid-diagrams",
+        "href": "/Guides/mermaid-diagrams",
+        "exists": true
+      },
+      {
+        "original": "Math and LaTeX",
+        "slug": "math-and-latex",
+        "href": "/Guides/math-and-latex",
+        "exists": true
+      },
+      {
+        "original": "Contribution Graph",
+        "slug": "contribution-graph",
+        "href": "/Guides/contribution-graph",
+        "exists": true
+      },
+      {
+        "original": "Code Execution Playground",
+        "slug": "code-execution-playground",
+        "href": "/Guides/code-execution-playground",
+        "exists": true
+      }
+    ],
+    "wordCount": 62,
+    "visibility": "public",
+    "type": null,
+    "pdfUrl": null,
+    "coverImage": null,
+    "books": null,
+    "publishDate": "2026-12-15T00:00:00.000Z",
+    "createdAt": "2026-12-15T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z",
+    "path": "Guides/Guides.md",
+    "folder": "Guides",
+    "prevSlug": null,
+    "nextSlug": null,
+    "series": null,
+    "seriesOrder": 0
   },
   {
     "slug": "mermaid-diagrams",

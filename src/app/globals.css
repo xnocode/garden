@@ -346,10 +346,9 @@
 .published-section-header {
   text-transform: uppercase;
   color: var(--foreground);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  opacity: 0.85;
 }
 .backlink-items-container {
   margin-top: 6px;

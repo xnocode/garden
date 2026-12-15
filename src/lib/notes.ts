@@ -446,17 +446,20 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
     return min;
   };
 
-  const sortTree = (node: ExplorerNode) => {
-    for (const c of node.children!) if (c.type === "folder") sortTree(c);
+  const sortTree = (node: ExplorerNode, depth = 0) => {
+    for (const c of node.children!) if (c.type === "folder") sortTree(c, depth + 1);
     node.children!.sort((a, b) => {
       if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
-      const oa = minOrder(a);
-      const ob = minOrder(b);
-      if (oa !== ob) return oa - ob;
+      // Top-level (main) folders sort A–Z; subfolders & files sort by serial number first
+      if (!(depth === 0 && a.type === "folder" && b.type === "folder")) {
+        const oa = minOrder(a);
+        const ob = minOrder(b);
+        if (oa !== ob) return oa - ob;
+      }
       return a.name.localeCompare(b.name, undefined, { numeric: true });
     });
   };
-  sortTree(root);
+  sortTree(root, 0);
   return root.children!;
 })();
 
