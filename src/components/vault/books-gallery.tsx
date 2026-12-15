@@ -2,9 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import type { BookItem } from "@/lib/notes";
+import { NotebookCard } from "./notebook-card";
 import { BookReaderModal } from "./book-reader-modal";
-import { parseCloudUrl } from "@/lib/cloud-pdf";
-import { Search, BookOpen, ArrowUpRight } from "lucide-react";
+import { Search, BookOpen } from "lucide-react";
 
 interface BooksGalleryProps {
   books: BookItem[];
@@ -14,7 +14,6 @@ interface BooksGalleryProps {
 export function BooksGallery({ books, description }: BooksGalleryProps) {
   const [selectedBook, setSelectedBook] = useState<BookItem | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const filteredBooks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -30,7 +29,7 @@ export function BooksGallery({ books, description }: BooksGalleryProps) {
   }, [books, searchQuery]);
 
   return (
-    <section className="max-w-[72ch] space-y-6">
+    <section className="max-w-[72ch] space-y-8">
       {description && (
         <p className="text-[15px] leading-relaxed text-muted-foreground">
           {description}
@@ -64,7 +63,7 @@ export function BooksGallery({ books, description }: BooksGalleryProps) {
         </div>
       </div>
 
-      {/* Clean list/grid */}
+      {/* 3D standing notebooks grid */}
       {filteredBooks.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border p-10 text-center">
           <BookOpen className="mx-auto h-7 w-7 text-muted-foreground/40" />
@@ -72,76 +71,19 @@ export function BooksGallery({ books, description }: BooksGalleryProps) {
             No notebooks found
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Try a different search term.
+            Try adjusting your search query.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3">
-          {filteredBooks.map((book, idx) => {
-            const key = `${book.title}-${idx}`;
-            const hasCover = Boolean(book.cover && !failedImages[key]);
-            const cloudInfo = parseCloudUrl(book.link);
-            const metaParts = [
-              book.category,
-              book.pages,
-              cloudInfo?.providerName,
-            ].filter(Boolean);
-
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setSelectedBook(book)}
-                className="group flex w-full items-start gap-4 rounded-lg border border-border bg-surface/25 p-3.5 text-left transition-colors hover:border-garden/50 hover:bg-surface/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-garden"
-              >
-                {/* Compact cover thumbnail */}
-                <div
-                  className="relative h-20 w-14 flex-shrink-0 overflow-hidden rounded-md border border-border/80 bg-surface-2"
-                  style={
-                    !hasCover && book.color
-                      ? { backgroundColor: book.color }
-                      : undefined
-                  }
-                >
-                  {hasCover ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={book.cover}
-                      alt={book.title}
-                      onError={() =>
-                        setFailedImages((prev) => ({ ...prev, [key]: true }))
-                      }
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center">
-                      <BookOpen className="h-5 w-5 text-white/80" />
-                    </div>
-                  )}
-                </div>
-
-                {/* Details */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-[15px] font-semibold leading-snug text-foreground transition-colors group-hover:text-garden">
-                      {book.title}
-                    </h3>
-                    <ArrowUpRight className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-garden" />
-                  </div>
-                  {book.description && (
-                    <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">
-                      {book.description}
-                    </p>
-                  )}
-                  {metaParts.length > 0 && (
-                    <p className="mt-2 text-xs text-muted-foreground/75">
-                      {metaParts.join(" · ")}
-                    </p>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-12 justify-items-center pt-2">
+          {filteredBooks.map((book, idx) => (
+            <NotebookCard
+              key={`${book.title}-${idx}`}
+              book={book}
+              index={idx}
+              onClick={() => setSelectedBook(book)}
+            />
+          ))}
         </div>
       )}
 

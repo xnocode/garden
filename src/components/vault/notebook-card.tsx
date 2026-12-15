@@ -43,7 +43,7 @@ export function NotebookCard({ book, onClick, index = 0 }: NotebookCardProps) {
       className="group relative flex flex-col items-center cursor-pointer select-none py-4 px-2 transition-transform duration-200 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-garden transform-gpu"
     >
       {/* ── 3D STANDING NOTEBOOK CONTAINER ────────────────────────────────── */}
-      <div className="relative w-48 sm:w-56 h-72 sm:h-80 flex items-center justify-center transition-transform duration-300 transform-gpu group-hover:-translate-y-2">
+      <div className="relative w-40 sm:w-44 h-56 sm:h-64 flex items-center justify-center transition-transform duration-300 transform-gpu group-hover:-translate-y-2">
         
         {/* Layer 1: Leftmost open parchment pages (peeking behind for realistic depth) */}
         <div
@@ -173,7 +173,7 @@ export function NotebookCard({ book, onClick, index = 0 }: NotebookCardProps) {
 
               {/* Bottom Footer Stamp */}
               <div className="pb-1 pl-2 flex items-center justify-between opacity-70 text-[9px] font-mono">
-                <span>{book.publishYear || "Garden Archive"}</span>
+                <span>{book.publishYear || "Vault Archive"}</span>
                 <Sparkles className="h-3 w-3" />
               </div>
             </div>
@@ -192,7 +192,7 @@ export function NotebookCard({ book, onClick, index = 0 }: NotebookCardProps) {
         </div>
 
         {/* Layer 4: Stationery Pen at Base */}
-        <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-40 sm:w-44 h-3 z-30 pointer-events-none drop-shadow-sm">
+        <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-32 sm:w-36 h-3 z-30 pointer-events-none drop-shadow-sm">
           {/* Pen Body (Silver Metallic) */}
           <div className="relative h-2 w-full rounded-full bg-gradient-to-b from-gray-200 via-gray-100 to-gray-400 dark:from-zinc-400 dark:via-zinc-300 dark:to-zinc-600 shadow-xs flex items-center justify-between px-1">
             {/* Pen Clip */}
@@ -211,7 +211,7 @@ export function NotebookCard({ book, onClick, index = 0 }: NotebookCardProps) {
       </div>
 
       {/* ── NOTEBOOK TITLE & METADATA LABELS (BELOW) ────────────────────── */}
-      <div className="mt-6 text-center max-w-[210px] sm:max-w-[230px] w-full">
+      <div className="mt-6 text-center max-w-[180px] sm:max-w-[195px] w-full">
         <h4 className="font-serif text-sm font-semibold text-foreground group-hover:text-garden transition-colors line-clamp-2 leading-snug">
           {book.title}
         </h4>
