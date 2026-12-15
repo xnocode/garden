@@ -59,11 +59,15 @@ const parsedOrder =
     : null;
 
 if (parsedOrder !== null) {
-  const hasCollision = siblingNumbered.some((item) => item.order === parsedOrder);
-  if (hasCollision) {
-    // Shift descending so updates never step on each other
+  const existingOrders = new Set(siblingNumbered.map((item) => item.order));
+  if (existingOrders.has(parsedOrder)) {
+    let cursor = parsedOrder;
+    while (existingOrders.has(cursor)) {
+      cursor++;
+    }
+    // Only shift the contiguous collision chain [parsedOrder, cursor - 1]
     const toShift = siblingNumbered
-      .filter((item) => item.order >= parsedOrder)
+      .filter((item) => item.order >= parsedOrder && item.order < cursor)
       .sort((a, b) => b.order - a.order);
     for (const item of toShift) {
       await app.fileManager.processFrontMatter(item.file, (fm) => {
