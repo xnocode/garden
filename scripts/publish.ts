@@ -657,13 +657,26 @@ async function exportJsonData(rendered: RenderedNote[]) {
   );
 
   // Sync optional folder order config (content/_folder-order.json -> src/data/folder-order.json)
+  // Automatically prunes any folder keys that no longer exist in content/.
   const folderOrderSrc = join(CONTENT_DIR, "_folder-order.json");
-  let folderOrderJson = "{}";
+  let folderOrderJson = "{}\n";
   if (existsSync(folderOrderSrc)) {
     try {
-      const rawOrder = await readFile(folderOrderSrc, "utf8");
-      JSON.parse(rawOrder);
-      folderOrderJson = rawOrder.trim() + "\n";
+      const parsedMap = JSON.parse(await readFile(folderOrderSrc, "utf8")) as Record<string, unknown>;
+      const cleanedMap: Record<string, number> = {};
+      let pruned = false;
+      for (const [folderKey, val] of Object.entries(parsedMap)) {
+        const num = typeof val === "number" ? val : Number(val);
+        if (existsSync(join(CONTENT_DIR, folderKey)) && !Number.isNaN(num)) {
+          cleanedMap[folderKey] = num;
+        } else {
+          pruned = true;
+        }
+      }
+      folderOrderJson = JSON.stringify(cleanedMap, null, 2) + "\n";
+      if (pruned) {
+        await writeFile(folderOrderSrc, folderOrderJson, "utf8");
+      }
     } catch {
       folderOrderJson = "{}\n";
     }

@@ -48,7 +48,12 @@ if (mode === "notes") {
     const existingOrderFile = app.vault.getAbstractFileByPath(orderFilePath);
     if (existingOrderFile) {
       try {
-        folderMap = JSON.parse(await app.vault.read(existingOrderFile));
+        const rawMap = JSON.parse(await app.vault.read(existingOrderFile));
+        for (const [k, v] of Object.entries(rawMap)) {
+          if (app.vault.getAbstractFileByPath(k)) {
+            folderMap[k] = v;
+          }
+        }
       } catch {
         folderMap = {};
       }
