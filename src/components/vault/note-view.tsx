@@ -18,6 +18,7 @@ import { TableOfContents, extractToc } from "./table-of-contents";
 import { LocalGraph } from "./local-graph";
 import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
+import { NoteWidgets } from "./note-widgets";
 import { BooksGallery } from "./books-gallery";
 import { useUIStore } from "@/lib/ui-store";
 import { pathToNoteHref } from "@/lib/note-href";
@@ -549,6 +550,7 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
               dangerouslySetInnerHTML={{ __html: html }}
             />
             <CodeBlockRunner key={note.slug} />
+            <NoteWidgets key={`widgets-${note.slug}`} />
 
             {/* Links to this page (matching docs.obsidian.md) */}
             {note.backlinks.length > 0 && (
