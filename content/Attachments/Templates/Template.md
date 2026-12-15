@@ -10,33 +10,31 @@ const cleanTitle = !isUntitled
       .replace(/\b[a-z]/g, c => c.toUpperCase())
   : "";
 
-const files = app.vault.getMarkdownFiles()
-  .filter(f => !f.path.includes("Templates") && f.path !== tp.file.path(true))
-  .sort((a, b) => b.stat.ctime - a.stat.ctime);
+// Folder-based order number: if notes in the current folder use order numbers,
+// suggest max + 1; otherwise leave empty for A–Z sorting.
+const curFolder = tp.file.folder(true);
+let maxOrder = 0;
+let hasNumberedNotes = false;
 
-const lastFile = files.length > 0 ? files[0] : null;
-
-// Series: default = series of the last created note (Enter to continue it).
-// Leave empty for a standalone note. seriesOrder auto-increments by scanning
-// the vault for the highest existing order in that series.
-const lastFm = lastFile ? app.metadataCache.getFileCache(lastFile)?.frontmatter : null;
-const lastSeries = (lastFm && typeof lastFm.series === "string" && lastFm.series.trim()) ? lastFm.series.trim() : "";
-const seriesName = await tp.system.prompt("Series (empty = standalone note)", lastSeries);
-
-let seriesOrder = "";
-if (seriesName && seriesName.trim()) {
-  let max = 0;
-  for (const f of app.vault.getMarkdownFiles()) {
-    if (f.path.includes("Templates")) continue;
-    const fm = app.metadataCache.getFileCache(f)?.frontmatter;
-    if (fm && fm.series === seriesName.trim()) {
-      const order = typeof fm.seriesOrder === "number" ? fm.seriesOrder : (typeof fm.seriesNumber === "number" ? fm.seriesNumber : 0);
-      max = Math.max(max, order);
-    }
+for (const f of app.vault.getMarkdownFiles()) {
+  if (f.path.includes("Templates") || f.path === tp.file.path(true)) continue;
+  const folder = f.parent?.path ?? "";
+  if (folder !== curFolder) continue;
+  const fm = app.metadataCache.getFileCache(f)?.frontmatter;
+  if (!fm) continue;
+  const raw = fm.order ?? fm.seriesOrder ?? fm.seriesNumber ?? fm.series_order ?? fm.serial;
+  const num = typeof raw === "number" ? raw : Number(raw);
+  if (!Number.isNaN(num) && raw !== null && raw !== undefined && raw !== "") {
+    hasNumberedNotes = true;
+    if (num > maxOrder) maxOrder = num;
   }
-  seriesOrder = max + 1;
 }
 
+const defaultOrder = hasNumberedNotes ? String(maxOrder + 1) : "";
+const orderInput = await tp.system.prompt("Order number (empty = alphabetical)", defaultOrder);
+const parsedOrder = orderInput && orderInput.trim() !== "" && !Number.isNaN(Number(orderInput.trim()))
+  ? Number(orderInput.trim())
+  : null;
 -%>
 ---
 title: "<% cleanTitle %>"
@@ -46,8 +44,5 @@ author: Ridoy
 visibility: public
 date: <% tp.file.creation_date("YYYY-MM-DD") %>
 updatedAt: <% tp.file.last_modified_date("YYYY-MM-DD") %>
-tags: []
-series: "<% seriesName %>"
-seriesOrder: <% seriesOrder %>
+tags: []<% parsedOrder !== null ? `\norder: ${parsedOrder}` : "" %>
 ---
-
