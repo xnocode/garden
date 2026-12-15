@@ -335,10 +335,6 @@ $ bun run dev            # preview at localhost:3000`}</code>
           with keyboard navigation.
         </li>
         <li>
-          <strong>Release History</strong> — view feature updates and release logs at{" "}
-          <GardenLink href="/?view=changelog" className="text-garden underline font-medium">Changelog</GardenLink>.
-        </li>
-        <li>
           <strong>RSS feed</strong> (<code>/api/rss</code>) and{" "}
           <strong>sitemap</strong> (<code>/api/sitemap</code>).
         </li>

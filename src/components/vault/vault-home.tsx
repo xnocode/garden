@@ -101,7 +101,7 @@ export function GardenHome({ data }: { data: HomeData }) {
       {/* Explore */}
       <section id="explore" className="scroll-mt-10">
         <h2>Explore</h2>
-        <p>Browse manuscripts, notebooks, and release history.</p>
+        <p>Browse manuscripts, notebooks, and colophon.</p>
         <ul>
           <li>
             <GardenLink href="/Manuscripts/books" className="text-garden hover:underline">
@@ -114,12 +114,6 @@ export function GardenHome({ data }: { data: HomeData }) {
               Colophon
             </GardenLink>{" "}
             <span className="text-muted-foreground">— How this vault is built and published</span>
-          </li>
-          <li>
-            <GardenLink href="/?view=changelog" className="text-garden hover:underline">
-              Changelog
-            </GardenLink>{" "}
-            <span className="text-muted-foreground">— Release notes and feature updates</span>
           </li>
         </ul>
       </section>

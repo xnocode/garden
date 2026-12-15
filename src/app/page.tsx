@@ -60,17 +60,6 @@ export default async function Page() {
   // even with 1,000+ notes.
   const noteDetails: Record<string, NoteDetail> = {};
 
-  // Load static JSON data files
-  let changelogEntries: any[] = [];
-  try {
-    const fs = await import("fs/promises");
-    const path = await import("path");
-    const changelogRaw = await fs
-      .readFile(path.join(process.cwd(), "src/data/changelog.json"), "utf8")
-      .catch(() => "[]");
-    changelogEntries = JSON.parse(changelogRaw) ?? [];
-  } catch { /* use defaults */ }
-
   const appData = {
     notes,
     noteDetails,
@@ -80,7 +69,6 @@ export default async function Page() {
     explorer,
     stats: { ...stats, totalVisitors },
     onThisDay,
-    changelogEntries,
   };
 
   return (

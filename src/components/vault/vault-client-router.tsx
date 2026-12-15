@@ -18,7 +18,6 @@ import {
   SearchView,
   ColophonView,
 } from "@/components/vault/views";
-import { ChangelogView } from "@/components/vault/changelog-view";
 import { Sidebar } from "@/components/vault/sidebar";
 import { RightSidebar } from "@/components/vault/right-sidebar";
 import { MobileSidebar } from "@/components/vault/mobile-sidebar";
@@ -42,7 +41,6 @@ export interface GardenAppData {
     totalVisitors: number;
   };
   onThisDay: NoteSummary[];
-  changelogEntries: any[];
 }
 
 interface Props {
@@ -137,9 +135,6 @@ export function GardenClientRouter({ data }: Props) {
   } else if (view === "colophon") {
     content = <ColophonView noteCount={data.stats.totalNotes} stats={data.stats} />;
     mainWidthClass = "max-w-3xl";
-  } else if (view === "changelog") {
-    content = <ChangelogView entries={data.changelogEntries} />;
-    mainWidthClass = "max-w-4xl";
   } else if (q) {
     content = <SearchView q={q} results={searchResults} />;
     mainWidthClass = "max-w-3xl";
