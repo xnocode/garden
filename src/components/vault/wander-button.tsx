@@ -25,7 +25,7 @@ export function WanderButton({ featuredSlug }: WanderButtonProps) {
       if (featuredSlug) {
         navigate(`/?p=${encodeURIComponent(featuredSlug)}`);
       } else {
-        navigate("/?view=index");
+        navigate("/");
       }
     } finally {
       setLoading(false);

@@ -1,8 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { GardenLink, navigate } from "./vault-link";
+import { GardenLink } from "./vault-link";
 import {
   Network,
   Hash,
@@ -13,216 +11,10 @@ import {
   Code2,
   BookMarked,
   BookOpen,
-  ChevronLeft,
-  ChevronRight,
-  X,
 } from "lucide-react";
 import type { NoteSummary, TagInfo, GraphData, SeriesEntry } from "@/lib/notes";
 import { NoteCard } from "./note-card";
 import { formatDate } from "./note-card";
-
-const INDEX_PAGE_SIZE = 30;
-
-function getPageNumbers(current: number, total: number): Array<number | "…"> {
-  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
-  const pages: Array<number | "…"> = [1];
-  if (current > 3) pages.push("…");
-  const start = Math.max(2, current - 1);
-  const end = Math.min(total - 1, current + 1);
-  for (let i = start; i <= end; i++) pages.push(i);
-  if (current < total - 2) pages.push("…");
-  pages.push(total);
-  return pages;
-}
-
-// ----------------------------------------------------------------------------
-// Index view — paginated listing of all notes
-// ----------------------------------------------------------------------------
-export function IndexView({ notes }: { notes: NoteSummary[] }) {
-  const sp = useSearchParams();
-  const [filterQuery, setFilterQuery] = useState("");
-
-  const allNotes = useMemo(() => {
-    return [...notes].sort((a, b) => a.title.localeCompare(b.title));
-  }, [notes]);
-
-  const filtered = useMemo(() => {
-    const q = filterQuery.trim().toLowerCase();
-    if (!q) return allNotes;
-    return allNotes.filter(
-      (n) =>
-        n.title.toLowerCase().includes(q) ||
-        (n.description ?? "").toLowerCase().includes(q) ||
-        n.tags.some((t) => t.toLowerCase().includes(q))
-    );
-  }, [allNotes, filterQuery]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / INDEX_PAGE_SIZE));
-  const rawPage = Number(sp.get("page") || "1");
-  const currentPage = Number.isFinite(rawPage)
-    ? Math.min(totalPages, Math.max(1, Math.floor(rawPage)))
-    : 1;
-
-  const pageNotes = useMemo(() => {
-    const start = (currentPage - 1) * INDEX_PAGE_SIZE;
-    return filtered.slice(start, start + INDEX_PAGE_SIZE);
-  }, [filtered, currentPage]);
-
-  const goToPage = (page: number) => {
-    const clamped = Math.min(totalPages, Math.max(1, page));
-    navigate(`/?view=index&page=${clamped}`);
-  };
-
-  const pageNumbers = getPageNumbers(currentPage, totalPages);
-
-  return (
-    <div className="garden-fade-in mx-auto max-w-4xl">
-      <header className="mb-6 border-b border-border pb-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
-              <BookMarked className="h-7 w-7 text-garden" />
-              All Notes
-            </h1>
-            <p className="mt-2 text-muted-foreground">
-              Every note in the garden, alphabetical.{" "}
-              <span className="font-mono text-sm text-foreground">
-                {filtered.length} notes
-              </span>
-              {totalPages > 1 && (
-                <span className="ml-2 font-mono text-xs text-muted-foreground">
-                  · Page {currentPage} of {totalPages}
-                </span>
-              )}
-            </p>
-          </div>
-
-          <div className="relative w-full sm:w-64">
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="text"
-              value={filterQuery}
-              onChange={(e) => {
-                setFilterQuery(e.target.value);
-                if (currentPage !== 1) goToPage(1);
-              }}
-              placeholder="Filter notes…"
-              aria-label="Filter all notes"
-              className="w-full rounded-lg border border-border bg-surface/50 py-1.5 pl-8 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-garden/50 focus:bg-surface focus:outline-none"
-            />
-            {filterQuery && (
-              <button
-                type="button"
-                onClick={() => setFilterQuery("")}
-                aria-label="Clear filter"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {pageNotes.length === 0 ? (
-        <p className="py-10 text-center text-sm text-muted-foreground">
-          No notes match your filter.
-        </p>
-      ) : (
-        <ul className="space-y-1">
-          {pageNotes.map((n, idx) => (
-            <li key={n.slug}>
-              <GardenLink
-                href={`/?p=${encodeURIComponent(n.slug)}`}
-                className="group flex items-baseline justify-between gap-4 rounded-lg border border-transparent px-3 py-2.5 transition-all hover:border-border hover:bg-surface/60"
-              >
-                <span className="flex min-w-0 flex-1 items-baseline gap-3">
-                  <span className="w-7 flex-shrink-0 font-mono text-[11px] text-muted-foreground/50">
-                    {(currentPage - 1) * INDEX_PAGE_SIZE + idx + 1}.
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="font-medium text-foreground transition-colors group-hover:text-garden">
-                      {n.title}
-                    </span>
-                    {n.description && (
-                      <span className="ml-3 hidden text-sm text-muted-foreground sm:inline">
-                        {n.description.length > 90
-                          ? n.description.slice(0, 87) + "…"
-                          : n.description}
-                      </span>
-                    )}
-                  </span>
-                </span>
-                <div className="flex flex-shrink-0 items-center gap-2">
-                  {n.tags.slice(0, 2).map((t) => (
-                    <span
-                      key={t}
-                      className="hidden font-mono text-[10px] text-garden/50 sm:inline"
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-              </GardenLink>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {totalPages > 1 && (
-        <nav
-          aria-label="Notes pagination"
-          className="mt-8 flex flex-wrap items-center justify-center gap-1.5 border-t border-border pt-6"
-        >
-          <button
-            type="button"
-            disabled={currentPage <= 1}
-            onClick={() => goToPage(currentPage - 1)}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-surface/50 px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" />
-            <span>Prev</span>
-          </button>
-
-          {pageNumbers.map((item, i) =>
-            item === "…" ? (
-              <span
-                key={`ellipsis-${i}`}
-                className="inline-flex h-8 w-8 items-center justify-center font-mono text-xs text-muted-foreground"
-              >
-                …
-              </span>
-            ) : (
-              <button
-                key={item}
-                type="button"
-                onClick={() => goToPage(item)}
-                aria-current={item === currentPage ? "page" : undefined}
-                className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md border px-2 font-mono text-xs transition-colors ${
-                  item === currentPage
-                    ? "border-garden/50 bg-garden/15 font-semibold text-garden"
-                    : "border-border bg-surface/50 text-muted-foreground hover:border-garden/40 hover:text-foreground"
-                }`}
-              >
-                {item}
-              </button>
-            )
-          )}
-
-          <button
-            type="button"
-            disabled={currentPage >= totalPages}
-            onClick={() => goToPage(currentPage + 1)}
-            className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-surface/50 px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-garden/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
-          >
-            <span>Next</span>
-            <ChevronRight className="h-3.5 w-3.5" />
-          </button>
-        </nav>
-      )}
-    </div>
-  );
-}
 
 // ----------------------------------------------------------------------------
 // Tag view — notes with a specific tag
@@ -232,8 +24,8 @@ export function TagView({ tag, notes }: { tag: string; notes: NoteSummary[] }) {
     <div className="garden-fade-in mx-auto max-w-5xl">
       <header className="mb-8 border-b border-border pb-6">
         <nav className="mb-2 text-sm text-muted-foreground">
-          <GardenLink href="/?view=index" className="hover:text-garden">
-            ← all notes
+          <GardenLink href="/" className="hover:text-garden">
+            ← home
           </GardenLink>
         </nav>
         <h1 className="flex items-center gap-3 font-serif text-3xl font-semibold text-heading">
@@ -612,12 +404,6 @@ export function NotFoundView({ slug }: { slug: string }) {
           className="inline-flex items-center gap-2 rounded-md bg-garden px-4 py-2 text-sm font-medium text-garden-foreground"
         >
           <Sprout className="h-4 w-4" /> Back to the garden
-        </GardenLink>
-        <GardenLink
-          href="/?view=index"
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-surface/60 px-4 py-2 text-sm font-medium text-foreground hover:border-garden/40"
-        >
-          Browse the index
         </GardenLink>
       </div>
     </div>

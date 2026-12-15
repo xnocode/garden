@@ -17,12 +17,6 @@ export async function GET() {
   urls.push(
     `    <url><loc>${SITE_URL}/</loc><lastmod>${now}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`
   );
-  urls.push(
-    `    <url><loc>${SITE_URL}/?view=index</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`
-  );
-  urls.push(
-    `    <url><loc>${SITE_URL}/?view=tags</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>`
-  );
 
   for (const n of notes) {
     const lastmod = n.publishDate ?? n.updatedAt;

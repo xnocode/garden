@@ -49,12 +49,8 @@ export function GardenHome({ data }: { data: HomeData }) {
     <div className="garden-fade-in garden-prose max-w-[72ch]">
       <h1>xnocode</h1>
       <p>
-        Welcome to xnocode — a living collection of notes, essays, and ideas grown in Obsidian. Wander through the{" "}
-        <GardenLink href="/?view=index&page=1" className="text-garden hover:underline">
-          full index
-        </GardenLink>{" "}
-        ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words
-        {views > 0 ? `, ${views.toLocaleString()} views` : ""}) or explore the interactive graph in the right sidebar.
+        Welcome to xnocode — a living collection of notes, essays, and ideas grown in Obsidian ({stats.totalNotes} notes, {stats.totalWords.toLocaleString()} words
+        {views > 0 ? `, ${views.toLocaleString()} views` : ""}). Browse folders in the sidebar or explore the interactive graph on the right.
       </p>
 
       {/* Featured */}
@@ -106,14 +102,8 @@ export function GardenHome({ data }: { data: HomeData }) {
       {/* Explore */}
       <section id="explore" className="scroll-mt-10">
         <h2>Explore</h2>
-        <p>Browse the garden by index, manuscripts, writing activity, or tasks.</p>
+        <p>Browse by manuscripts, writing activity, or tasks.</p>
         <ul>
-          <li>
-            <GardenLink href="/?view=index&page=1" className="text-garden hover:underline">
-              All notes
-            </GardenLink>{" "}
-            <span className="text-muted-foreground">— Paginated directory of all {stats.totalNotes} notes</span>
-          </li>
           <li>
             <GardenLink href="/?p=books" className="text-garden hover:underline">
               Manuscripts &amp; Notebooks

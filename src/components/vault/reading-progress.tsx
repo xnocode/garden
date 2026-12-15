@@ -105,10 +105,7 @@ export function ReadingProgress() {
         return;
       }
       if (gPressed) {
-        if (e.key === "i") {
-          e.preventDefault();
-          navigate("/?view=index");
-        } else if (e.key === "l") {
+        if (e.key === "l") {
           e.preventDefault();
           navigate("/?view=life");
         } else if (e.key === "h") {

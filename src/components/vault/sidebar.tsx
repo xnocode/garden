@@ -12,7 +12,6 @@ import { HighlightMatch, useNoteSearch } from "./command-palette";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
 const QUICK_LINKS = [
-  { label: "Index", href: "/?view=index&page=1" },
   { label: "Manuscripts", href: "/?p=books" },
   { label: "Rhythm", href: "/?view=rhythm" },
   { label: "Tasks", href: "/?view=tasks" },
