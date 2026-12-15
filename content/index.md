@@ -20,14 +20,7 @@ I used to write exclusively in chronological streams — a blog where each post 
 
 ## How it's organized
 
-Notes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph:
-
-- [[Essays]] — essays on thinking, writing, and knowledge systems
-- [[Guides]] — setup guides and markdown/publish references
-- [[Manuscripts]] — reading lists and notebooks
-- [[Python]] — structured Python programming notes
-
-See [[About]] and [[About me]] for more background.
+Notes live in folders in Obsidian (`content/`) and connect across topics via wikilinks and tags. You can explore them from the sidebar tree, the search bar, or the interactive graph.
 
 If a note feels incomplete, it probably is. Ideas are always mid-revision—I'd rather share notes while they're useful than wait forever for perfection.
 

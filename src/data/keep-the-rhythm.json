@@ -21905,6 +21905,30 @@
           }
         ],
         "id": 1386
+      },
+      {
+        "date": "2026-12-15",
+        "filePath": "Python/Basics/python-case-sensitive.md",
+        "wordCountStart": 73,
+        "charCountStart": 544,
+        "changes": [],
+        "id": 1387
+      },
+      {
+        "date": "2026-12-15",
+        "filePath": "Python/Basics/python-first-program.md",
+        "wordCountStart": 156,
+        "charCountStart": 1006,
+        "changes": [],
+        "id": 1388
+      },
+      {
+        "date": "2026-12-15",
+        "filePath": "Python/Basics/python-character-set.md",
+        "wordCountStart": 87,
+        "charCountStart": 613,
+        "changes": [],
+        "id": 1389
       }
     ]
   }
