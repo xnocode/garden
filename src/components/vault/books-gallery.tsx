@@ -75,7 +75,7 @@ export function BooksGallery({ books, description }: BooksGalleryProps) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-14 justify-items-center pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 justify-items-center pt-4">
           {filteredBooks.map((book, idx) => (
             <NotebookCard
               key={`${book.title}-${idx}`}
