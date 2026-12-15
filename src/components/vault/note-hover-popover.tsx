@@ -78,7 +78,7 @@ export function NoteHoverPopover() {
   useEffect(() => {
     const onMouseOver = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
-        '.garden-prose a.internal-link, .garden-prose a[href^="/"]'
+        '.garden-prose a.internal-link, .garden-prose a[href^="/"], .backlinks a.internal-link'
       ) as HTMLElement | null;
       if (!target) return;
       // Ignore links inside the popover itself unless user hovers them intentionally? Keep simple: ignore inside popover
@@ -121,7 +121,7 @@ export function NoteHoverPopover() {
 
     const onMouseOut = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
-        '.garden-prose a.internal-link, .garden-prose a[href^="/"]'
+        '.garden-prose a.internal-link, .garden-prose a[href^="/"], .backlinks a.internal-link'
       ) as HTMLElement | null;
       if (!target) return;
       const related = e.relatedTarget as HTMLElement | null;

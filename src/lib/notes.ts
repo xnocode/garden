@@ -434,17 +434,27 @@ const PRECOMPUTED_EXPLORER: ExplorerNode[] = (() => {
       }
     }
   }
+  const minOrder = (node: ExplorerNode): number => {
+    if (node.type === "file") {
+      return node.seriesOrder ?? Number.MAX_SAFE_INTEGER;
+    }
+    let min = Number.MAX_SAFE_INTEGER;
+    for (const c of node.children ?? []) {
+      const m = minOrder(c);
+      if (m < min) min = m;
+    }
+    return min;
+  };
+
   const sortTree = (node: ExplorerNode) => {
+    for (const c of node.children!) if (c.type === "folder") sortTree(c);
     node.children!.sort((a, b) => {
       if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
-      if (a.series && b.series && a.series === b.series) {
-        const oa = a.seriesOrder ?? Number.MAX_SAFE_INTEGER;
-        const ob = b.seriesOrder ?? Number.MAX_SAFE_INTEGER;
-        if (oa !== ob) return oa - ob;
-      }
-      return a.name.localeCompare(b.name);
+      const oa = minOrder(a);
+      const ob = minOrder(b);
+      if (oa !== ob) return oa - ob;
+      return a.name.localeCompare(b.name, undefined, { numeric: true });
     });
-    for (const c of node.children!) if (c.type === "folder") sortTree(c);
   };
   sortTree(root);
   return root.children!;

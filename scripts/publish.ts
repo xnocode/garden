@@ -309,7 +309,12 @@ async function parsePass(files: string[]): Promise<ParsedFile[]> {
           ? data.series.trim()
           : null,
       seriesOrder: (() => {
-        const rawOrder = data.seriesOrder ?? data.seriesNumber ?? data.series_order;
+        const rawOrder =
+          data.seriesOrder ??
+          data.seriesNumber ??
+          data.series_order ??
+          data.order ??
+          data.serial;
         if (typeof rawOrder === "number") return rawOrder;
         if (typeof rawOrder === "string" && rawOrder.trim() !== "") {
           const n = Number(rawOrder);

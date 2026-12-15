@@ -337,6 +337,38 @@
   opacity: 0.65;
 }
 
+/* Links to this page (matching docs.obsidian.md) */
+.backlinks {
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  padding: 30px 0 0;
+}
+.published-section-header {
+  text-transform: uppercase;
+  color: var(--foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+.backlink-items-container {
+  margin-top: 6px;
+  font-size: 16px;
+}
+.backlink-item {
+  margin-bottom: 2px;
+}
+.backlinks a.internal-link {
+  color: var(--garden);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.backlinks a.internal-link:hover {
+  color: var(--garden-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .garden-prose strong { color: var(--heading); font-weight: 650; }
 .garden-prose em { font-style: italic; }
 

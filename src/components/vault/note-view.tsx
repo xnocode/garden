@@ -7,8 +7,6 @@ import {
   Clock,
   FileText,
   Hash,
-  ChevronLeft,
-  ChevronRight,
   BookOpen,
   Share2,
   Shuffle,
@@ -581,47 +579,31 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
               dangerouslySetInnerHTML={{ __html: html }}
             />
             <CodeBlockRunner key={note.slug} />
-          </div>
 
-          {/* Prev / Next */}
-          <nav className="mt-12 grid grid-cols-1 gap-3 border-t border-border pt-6 sm:grid-cols-2">
-            {note.prev ? (
-              <GardenLink
-                href={`/?p=${encodeURIComponent(note.prev.slug)}`}
-                className="group flex items-center gap-3 rounded-lg border border-border bg-surface/30 p-4 transition-colors hover:border-garden/40"
-              >
-                <ChevronLeft className="h-5 w-5 text-muted-foreground group-hover:text-garden" />
-                <span className="min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">
-                    Previous
-                  </span>
-                  <span className="block truncate font-medium text-foreground group-hover:text-garden">
-                    {note.prev.title}
-                  </span>
-                </span>
-              </GardenLink>
-            ) : (
-              <div />
+            {/* Links to this page (matching docs.obsidian.md) */}
+            {note.backlinks.length > 0 && (
+              <div className="backlinks">
+                <div className="published-section-header">
+                  <span>Links to this page</span>
+                </div>
+                <div className="backlink-items-container">
+                  {[...note.backlinks]
+                    .sort((a, b) => a.title.localeCompare(b.title))
+                    .map((b) => (
+                      <div key={b.slug} className="backlink-item">
+                        <GardenLink
+                          href={pathToNoteHref(b.path)}
+                          className="internal-link"
+                          data-slug={b.slug}
+                        >
+                          {b.title}
+                        </GardenLink>
+                      </div>
+                    ))}
+                </div>
+              </div>
             )}
-            {note.next ? (
-              <GardenLink
-                href={`/?p=${encodeURIComponent(note.next.slug)}`}
-                className="group flex items-center justify-end gap-3 rounded-lg border border-border bg-surface/30 p-4 text-right transition-colors hover:border-garden/40"
-              >
-                <span className="min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">
-                    Next
-                  </span>
-                  <span className="block truncate font-medium text-foreground group-hover:text-garden">
-                    {note.next.title}
-                  </span>
-                </span>
-                <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:text-garden" />
-              </GardenLink>
-            ) : (
-              <div />
-            )}
-          </nav>
+          </div>
       </>
 
       {/* Stats footer */}
