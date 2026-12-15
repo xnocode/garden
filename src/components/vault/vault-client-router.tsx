@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type {
   NoteSummary,
   NoteDetail,
@@ -11,7 +11,7 @@ import type {
   SeriesEntry,
 } from "@/lib/notes";
 import { NoteView } from "@/components/vault/note-view";
-import { NoteLoader } from "@/components/vault/note-loader";
+import { NoteLoader, fetchNoteDetail } from "@/components/vault/note-loader";
 import { GardenHome } from "@/components/vault/vault-home";
 import {
   IndexView,
@@ -25,7 +25,7 @@ import { WritingRhythmView } from "@/components/vault/writing-rhythm-view";
 import { Sidebar } from "@/components/vault/sidebar";
 import { RightSidebar } from "@/components/vault/right-sidebar";
 import { MobileSidebar } from "@/components/vault/mobile-sidebar";
-import { extractToc } from "@/components/vault/table-of-contents";
+import { extractToc, type TocItem } from "@/components/vault/table-of-contents";
 import { useUIStore } from "@/lib/ui-store";
 
 export interface GardenAppData {
@@ -166,10 +166,28 @@ export function GardenClientRouter({ data }: Props) {
   }
 
   const showRightGraphSidebar = !readerMode;
-  const activeNoteToc = useMemo(
-    () => (p && data.noteDetails?.[p] ? extractToc(data.noteDetails[p].html) : []),
-    [p, data.noteDetails]
-  );
+  const [loadedToc, setLoadedToc] = useState<{ slug: string; items: TocItem[] } | null>(null);
+
+  useEffect(() => {
+    if (!p || data.noteDetails?.[p]) return;
+    let active = true;
+    fetchNoteDetail(p)
+      .then((note) => {
+        if (!active) return;
+        setLoadedToc(note ? { slug: p, items: extractToc(note.html) } : null);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [p, data.noteDetails]);
+
+  const activeNoteToc = useMemo(() => {
+    if (!p) return [];
+    if (data.noteDetails?.[p]) return extractToc(data.noteDetails[p].html);
+    if (loadedToc?.slug === p) return loadedToc.items;
+    return [];
+  }, [p, data.noteDetails, loadedToc]);
 
   return (
     <>
