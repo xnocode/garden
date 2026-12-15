@@ -1,6 +1,5 @@
 ---
 title: Python Type Conversion
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 10
-aliases: ["Python Type Conversion"]
 ---
 
 ```text

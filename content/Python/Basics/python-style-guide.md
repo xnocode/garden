@@ -1,6 +1,5 @@
 ---
 title: Python Style Guide
-description: A style guide provides conventions for writing clean, readable, and consistent Python code.
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-23
 order: 28
-aliases: ["Python Style Guide"]
 ---
 `tot_price` → snake_case  
 `totPrice` → camelCase  

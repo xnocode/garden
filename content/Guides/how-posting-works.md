@@ -1,12 +1,10 @@
 ---
 title: "How Posting Actually Works"
-description: "A plain-English walkthrough of the environment — where notes live, what the publish command does, and how a note goes from Obsidian to xnocode.vercel.app."
 author: Ridoy
 visibility: public
 date: 2024-09-05
 tags: [reference, setup, guide, environment]
 updatedAt: 2026-12-14
-aliases: ["How Posting Actually Works"]
 ---
 
 This note explains **exactly** how posting works in **Vault** (`xnocode/vault`). No jargon — just the actual flow.
@@ -40,7 +38,6 @@ The file has two parts: **frontmatter** (metadata at the top) and **body** (the 
 ```markdown
 ---
 title: "My First Note"
-description: "What this note is about."
 visibility: public
 author: Ridoy
 date: 2026-12-14
@@ -126,7 +123,6 @@ In the left Explorer sidebar:
 ```yaml
 ---
 title: "Python Indentation"
-description: ""
 visibility: public
 author: Ridoy
 date: 2026-12-15

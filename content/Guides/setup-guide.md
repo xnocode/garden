@@ -1,12 +1,10 @@
 ---
 title: "Setup Guide — Local + Vercel Deployment"
-description: "Step-by-step guide to run Vault locally, publish notes from the terminal, and deploy live on Vercel."
 author: Ridoy
 visibility: public
 date: 2024-09-04
 tags: [reference, setup, deployment, guide]
 updatedAt: 2026-12-14
-aliases: ["Setup Guide — Local + Vercel Deployment", "Setup Guide"]
 ---
 
 This guide shows how **Vault** (`xnocode/vault`) is set up locally, how notes are published from `content/`, and how the site deploys to **Vercel** at `https://xnocode.vercel.app`.
@@ -45,7 +43,6 @@ Open `content/` as an Obsidian vault. Every note uses YAML frontmatter:
 ```yaml
 ---
 title: "My Note"
-description: "A short summary."
 visibility: public
 author: Ridoy
 date: 2026-12-14

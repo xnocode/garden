@@ -1,6 +1,5 @@
 ---
 title: Python elif Statements
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-17
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 22
-aliases: ["Python elif Statements"]
 ---
 Used to check multiple conditions.
 

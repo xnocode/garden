@@ -1,6 +1,5 @@
 ---
 title: Python if Statements
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-17
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 20
-aliases: ["Python if Statements"]
 ---
 Used to make decisions in a program based on conditions. If the condition is `True`, the block will execute.
 

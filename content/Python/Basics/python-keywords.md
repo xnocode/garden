@@ -1,6 +1,5 @@
 ---
 title: Python Keywords
-description: Keywords are reserved words with predefined meanings in Python.
 date: 2026-07-16
 tags:
   - aiml
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
 order: 2
-aliases: ["Python Keywords"]
 ---
 These are the keywords in Python.
 

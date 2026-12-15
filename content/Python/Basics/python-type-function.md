@@ -1,6 +1,5 @@
 ---
 title: Python type() Function
-description: The type() function is used to determine the data type of a value or variable.
 date: 2026-07-16
 tags:
   - aiml
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
 order: 9
-aliases: ["Python type() Function"]
 ---
 We can check the data type of a variable using the `type()` function.
 

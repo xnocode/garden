@@ -1,6 +1,5 @@
 ---
 title: Python Case-Sensitive
-description: Python is case-sensitive, meaning uppercase and lowercase letters are treated as different characters.
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-23
 order: 4
-aliases: ["Python Case-Sensitive"]
 ---
 Python is a case-sensitive language. This means uppercase and lowercase letters are treated as different.
 

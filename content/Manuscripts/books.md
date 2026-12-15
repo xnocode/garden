@@ -1,6 +1,5 @@
 ---
 title: "Manuscripts & Notebooks"
-description: "A personal collection of handwritten notebooks, lecture notes, scanned manuscripts, and digital study materials — all shared via cloud storage and accessible through the interactive gallery."
 tags: [manuscripts, notebooks, notes, reference, library]
 author: "Ridoy"
 date: 2026-08-27
@@ -55,6 +54,5 @@ books:
     color: "#7e5265"
     description: "Root-finding algorithms, polynomial interpolation, numerical integration, ODE solving, and error analysis with worked proofs."
     tags: [mathematics, numerical-analysis, algorithms]
-aliases: ["Manuscripts & Notebooks"]
 ---
 

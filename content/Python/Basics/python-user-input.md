@@ -1,6 +1,5 @@
 ---
 title: Python User Input
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 11
-aliases: ["Python User Input"]
 ---
 `input()` → used to take input from the user
 

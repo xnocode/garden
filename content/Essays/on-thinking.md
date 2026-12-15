@@ -1,12 +1,10 @@
 ---
 title: "On Thinking"
-description: "A personal essay on what thinking actually feels like — slow, recursive, and inseparable from the act of writing."
 author: Ridoy
 visibility: public
 date: 2024-08-26
 tags: [essay, thinking]
 updatedAt: 2026-07-23
-aliases: ["On Thinking"]
 ---
 
 I used to believe thinking happened in the head and writing was just the cleanup — a transcription of ideas that had already arrived. ==I no longer believe this.== For me, and I suspect for most people who write regularly, thinking and writing are the same act performed at different speeds. The thought doesn't exist fully formed before the sentence; the sentence *is* the thought, working itself out on the page.

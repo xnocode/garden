@@ -1,6 +1,5 @@
 ---
 title: Python Variables
-description: A variable is a named reference used to store and access data in Python.
 date: 2026-07-16
 tags:
   - python
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-23
 order: 7
-aliases: ["Python Variables"]
 ---
 Variables are like containers where we can store data.
 

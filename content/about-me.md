@@ -1,13 +1,11 @@
 ---
 title: About me
-description: The more I learn, the more I realize how much I don't know.
 date: 2026-04-08
 tags:
   - about
 author: Ridoy
 visibility: public
 updatedAt: 2026-07-23
-aliases: ["About me"]
 ---
 
 ![|577x376](https://res.cloudinary.com/dqkxxdrsg/image/upload/v1778474263/obsidian/i4mjxrsalwamndyylw4y.png)

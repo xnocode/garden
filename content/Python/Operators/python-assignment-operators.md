@@ -1,6 +1,5 @@
 ---
 title: Python Assignment Operators
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 14
-aliases: ["Python Assignment Operators"]
 ---
 ```text
 a = b

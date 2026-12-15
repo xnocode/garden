@@ -1,12 +1,10 @@
 ---
 title: "Welcome to the Vault"
-description: "A quick orientation — search, the graph, backlinks, tags, and how to actually wander this place."
 author: Ridoy
 visibility: public
 date: 2024-08-16
 tags: [meta, guide]
 updatedAt: 2026-07-23
-aliases: ["Welcome to the Vault"]
 ---
 
 Welcome in. If you're wondering how to actually move through this place, here's a short orientation. A knowledge vault rewards wandering more than reading top-to-bottom, so the tools below are really just suggestions for getting delightfully lost.

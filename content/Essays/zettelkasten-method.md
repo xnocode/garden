@@ -1,12 +1,10 @@
 ---
 title: "Zettelkasten Method"
-description: "Niklas Luhmann's note-taking system — atomic notes, unique IDs, dense links. The grammar a linked vault runs on."
 author: Ridoy
 visibility: public
 date: 2024-08-21
 tags: [essay, knowledge, zettelkasten]
 updatedAt: 2026-07-23
-aliases: ["Zettelkasten Method"]
 ---
 
 The Zettelkasten is a note-taking method developed by the German sociologist Niklas Luhmann, who used it to write something like seventy books and four hundred articles over his career. The system is deceptively simple: write small, link densely, give every note an ID. Its power comes from what those constraints do to your thinking.

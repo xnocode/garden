@@ -1,6 +1,5 @@
 ---
 title: Python Continue
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-18
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 27
-aliases: ["Python Continue"]
 ---
 `continue` is used to skip the current iteration and move to the next one.
 

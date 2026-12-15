@@ -1,6 +1,5 @@
 ---
 title: Python Nesting
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-18
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 18
-aliases: ["Python Nesting"]
 ---
 Nesting means writing one conditional statement inside another.
 

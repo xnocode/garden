@@ -1,12 +1,10 @@
 ---
 title: "Compounding Knowledge"
-description: "Notes compound like interest. The value of a note is not just what it holds, but what it connects to — and those connections grow over time."
 author: Ridoy
 visibility: public
 date: 2024-08-20
 tags: [essay, knowledge, thinking]
 updatedAt: 2026-07-23
-aliases: ["Compounding Knowledge"]
 ---
 
 Money compounds because the interest earns interest. Knowledge can compound the same way — but only if you let it. A note that connects to three other notes is worth more than three notes that connect to nothing, because the next note you write can link to all four, and the one after that can build on the structure that's emerging.

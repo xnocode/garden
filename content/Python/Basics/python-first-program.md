@@ -1,6 +1,5 @@
 ---
 title: Python First Program
-description: Learn how to write, run, and understand your first Python program.
 date: 2026-07-16
 tags:
   - python
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
 order: 5
-aliases: ["Python First Program"]
 ---
 In Python, this is the first program we are writing where we print something on the screen. So we created our first file here,
 

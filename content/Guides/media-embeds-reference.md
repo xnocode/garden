@@ -1,12 +1,10 @@
 ---
 title: "Media Embeds Reference"
-description: "Test image, audio, video, PDF, and ink drawing embeds — all the media types supported by the vault."
 author: Ridoy
 visibility: public
 date: 2024-09-02
 tags: [reference, media, embeds]
 updatedAt: 2026-07-23
-aliases: ["Media Embeds Reference"]
 ---
 
 This note tests all media embed types. Use `![[filename.ext]]` to embed any supported media in your notes.

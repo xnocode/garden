@@ -1,6 +1,5 @@
 ---
 title: Python Operators
-description: Operators are symbols or keywords that perform operations on one or more operands.
 date: 2026-07-16
 tags:
   - aiml
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
 order: 12
-aliases: ["Python Operators"]
 ---
 Operators are used to perform operations on variables and values.
 

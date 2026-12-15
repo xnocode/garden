@@ -1,6 +1,5 @@
 ---
 title: Python Indentation
-description: Python uses indentation instead of braces to group statements into blocks.
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - aiml
 updatedAt: 2026-07-23
 order: 3
-aliases: ["Python Indentation"]
 ---
 Indentation means adding spaces at the beginning of a line to define code blocks. In Python, indentation is required. It tells Python which lines belong together.
 

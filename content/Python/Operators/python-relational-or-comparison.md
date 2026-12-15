@@ -1,6 +1,5 @@
 ---
 title: Python Relational Or Comparison
-description: Comparison operators compare two values and return a boolean result.
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-23
 order: 15
-aliases: ["Python Relational Or Comparison"]
 ---
 ```text
 a == b

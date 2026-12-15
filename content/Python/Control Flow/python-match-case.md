@@ -1,6 +1,5 @@
 ---
 title: Python Match Case
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-18
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 23
-aliases: ["Python Match Case"]
 ---
 Used to match a value against multiple conditions (similar to switch case).
 

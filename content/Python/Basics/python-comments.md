@@ -1,6 +1,5 @@
 ---
 title: Python Comments
-description: Comments are non-executable text used to explain or document Python code.
 date: 2026-07-16
 tags:
   - aiml
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
 order: 6
-aliases: ["Python Comments"]
 ---
 Comments are used to understand the code later or to leave messages in the code.
 

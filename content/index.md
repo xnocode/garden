@@ -1,12 +1,10 @@
 ---
 title: "The Vault"
-description: "A personal Obsidian vault — a quiet, growing collection of notes, essays, and half-formed thoughts."
 author: Ridoy
 visibility: public
 date: 2024-08-01
 tags: [vault, meta]
 updatedAt: 2026-12-15
-aliases: ["The Vault"]
 ---
 
 # The Vault

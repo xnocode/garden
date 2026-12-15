@@ -1,6 +1,5 @@
 ---
 title: Python While Loop
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-18
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 25
-aliases: ["Python While Loop"]
 ---
 A `while` loop runs as long as the condition is `True`.
 

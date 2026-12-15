@@ -1,6 +1,5 @@
 ---
 title: Python Arithmetic Operators
-description: Arithmetic operators perform mathematical operations on numeric operands.
 date: 2026-07-16
 tags:
   - aiml
@@ -9,7 +8,6 @@ author: Ridoy
 visibility: public
 updatedAt: 2026-07-22
 order: 13
-aliases: ["Python Arithmetic Operators"]
 ---
 
 ```python

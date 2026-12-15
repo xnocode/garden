@@ -1,6 +1,5 @@
 ---
 title: Python Operator Precedence
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 17
-aliases: ["Python Operator Precedence"]
 ---
 **Operator Precedence** → priority of operators (which runs first)
 

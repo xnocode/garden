@@ -1,12 +1,10 @@
 ---
 title: "On Writing"
-description: "An essay on writing as a practice — the resistance, the revision, and the strange relief of finishing a sentence."
 author: Ridoy
 visibility: public
 date: 2024-08-27
 tags: [essay, writing]
 updatedAt: 2026-07-23
-aliases: ["On Writing"]
 ---
 
 Writing is the thing I keep doing despite having nothing clever to say about how it works. Every essay I've started about writing has collapsed into either cliché ("just write every day") or pretension ("the blank page is a mirror for the soul"), and I'm not sure this one will escape that gravity. But this vault is the right place to try, because here an unfinished essay is allowed to sit until it's ready.

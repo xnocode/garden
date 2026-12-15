@@ -1,6 +1,5 @@
 ---
 title: "About"
-description: "About the author — who maintains this vault, why, and what they're trying to figure out by writing it down."
 author: Ridoy
 visibility: public
 date: 2024-08-15

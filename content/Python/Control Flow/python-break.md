@@ -1,6 +1,5 @@
 ---
 title: Python Break
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-18
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 26
-aliases: ["Python Break"]
 ---
 `break` is used to stop the loop immediately.
 

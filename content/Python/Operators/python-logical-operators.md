@@ -1,6 +1,5 @@
 ---
 title: Python Logical Operators
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 16
-aliases: ["Python Logical Operators"]
 ---
 1. `not` → used to get the opposite value
 

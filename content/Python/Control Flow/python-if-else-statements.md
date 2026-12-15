@@ -1,6 +1,5 @@
 ---
 title: Python if-else Statements
-description:
 author: Ridoy
 visibility: public
 date: 2026-07-17
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-22
 order: 21
-aliases: ["Python if-else Statements"]
 ---
 If the condition is `True`, `if` block runs. If `False`, `else` block runs
 

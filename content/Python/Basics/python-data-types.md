@@ -1,6 +1,5 @@
 ---
 title: Python Data Types
-description: A data type defines the type of value that can be stored and manipulated in Python.
 author: Ridoy
 visibility: public
 date: 2026-07-16
@@ -9,7 +8,6 @@ tags:
   - python
 updatedAt: 2026-07-23
 order: 8
-aliases: ["Python Data Types"]
 ---
 These are the fundamental data types in Python:
 

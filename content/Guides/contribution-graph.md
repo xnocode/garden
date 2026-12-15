@@ -1,12 +1,10 @@
 ---
 title: "Contribution Graph"
-description: "A GitHub-style heatmap showing your vault activity over time, rendered from the Obsidian Contribution Graph plugin."
 author: Ridoy
 visibility: public
 date: 2024-09-03
 tags: [reference, graph, visualization]
 updatedAt: 2026-07-23
-aliases: ["Contribution Graph"]
 ---
 
 This note tests the **Obsidian Contribution Graph** plugin integration. The code blocks below use the exact same format as the plugin.
