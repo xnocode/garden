@@ -4,9 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Link2 } from "lucide-react";
 import { GardenLink, navigate } from "./vault-link";
 import { fetchNoteDetail } from "./note-loader";
+import { pathToNoteHref } from "@/lib/note-href";
 
 interface PopoverState {
   slug: string;
+  href: string;
   title: string;
   description: string | null;
   html: string;
@@ -48,6 +50,18 @@ function extractSlugFromLink(el: HTMLElement): { slug: string; hash?: string } |
     const p = params.get("p");
     if (p) return { slug: p, hash };
   }
+
+  if (
+    href.startsWith("/") &&
+    !href.startsWith("//") &&
+    !href.startsWith("/?") &&
+    !href.startsWith("/api/") &&
+    !href.startsWith("/content-assets/")
+  ) {
+    const pathPart = (hashIdx !== -1 ? href.slice(0, hashIdx) : href).replace(/^\/+|\/+$/g, "");
+    const lastSeg = pathPart.split("/").pop();
+    if (lastSeg) return { slug: decodeURIComponent(lastSeg), hash };
+  }
   return null;
 }
 
@@ -64,7 +78,7 @@ export function NoteHoverPopover() {
   useEffect(() => {
     const onMouseOver = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
-        '.garden-prose a.internal-link, .garden-prose a[href^="/?p="]'
+        '.garden-prose a.internal-link, .garden-prose a[href^="/"]'
       ) as HTMLElement | null;
       if (!target) return;
       // Ignore links inside the popover itself unless user hovers them intentionally? Keep simple: ignore inside popover
@@ -89,6 +103,7 @@ export function NoteHoverPopover() {
 
           setPopover({
             slug: linkedNote.slug,
+            href: pathToNoteHref(linkedNote.path, parsed.hash),
             title: linkedNote.title,
             description: linkedNote.description,
             html: stripLeadingH1(linkedNote.html, linkedNote.title),
@@ -106,7 +121,7 @@ export function NoteHoverPopover() {
 
     const onMouseOut = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
-        '.garden-prose a.internal-link, .garden-prose a[href^="/?p="]'
+        '.garden-prose a.internal-link, .garden-prose a[href^="/"]'
       ) as HTMLElement | null;
       if (!target) return;
       const related = e.relatedTarget as HTMLElement | null;
@@ -148,9 +163,7 @@ export function NoteHoverPopover() {
       }}
     >
       <GardenLink
-        href={`/?p=${encodeURIComponent(popover.slug)}${
-          popover.hash ? `#${encodeURIComponent(popover.hash)}` : ""
-        }`}
+        href={popover.href}
         onClick={() => setPopover(null)}
         title={`Open ${popover.title}`}
         aria-label={`Open ${popover.title}`}

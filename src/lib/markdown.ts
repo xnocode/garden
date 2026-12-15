@@ -32,6 +32,7 @@ import { visit } from "unist-util-visit";
 import type { Root, RootContent, Text } from "mdast";
 import type { Element, ElementContent, Root as HastRoot } from "hast";
 import { readFileSync } from "node:fs";
+import { pathToNoteHref } from "./note-href";
 import { join } from "node:path";
 import { createHighlighter } from "shiki";
 
@@ -44,6 +45,8 @@ export interface WikiLinkTarget {
   original: string;
   /** Resolved slug (lowercased, kebab). */
   slug: string;
+  /** Clean URL path (e.g. /Essays/on-thinking). */
+  href?: string;
   /** Optional heading anchor (#heading) — without the #. */
   heading?: string;
   /** Optional block reference (^id) — without the ^. */
@@ -69,8 +72,8 @@ export interface RenderContext {
   slugs: Set<string>;
   /** Map of alias → slug for resolving [[alias]] links. */
   aliasToSlug: Map<string, string>;
-  /** Map of slug → { title, description } for embed cards. */
-  noteMeta: Map<string, { title: string; description?: string }>;
+  /** Map of slug → { title, description, path } for embed cards & clean URLs. */
+  noteMeta: Map<string, { title: string; description?: string; path?: string }>;
   /** Public base path for embedded assets. */
   assetBase?: string;
   /**
@@ -297,9 +300,11 @@ export function remarkObsidianLinks(ctx: RenderContext, links: WikiLinkTarget[])
           const isAudio = AUDIO_EXT.test(resolved.slug) || AUDIO_EXT.test(targetStr);
           const isPdf = PDF_EXT.test(resolved.slug) || PDF_EXT.test(targetStr);
           const isMedia = isImage || isVideo || isAudio || isPdf;
+          const meta = ctx.noteMeta.get(resolved.slug);
           const target: WikiLinkTarget = {
             original: targetStr,
             slug: resolved.slug,
+            href: meta?.path ? pathToNoteHref(meta.path) : undefined,
             heading: resolved.heading,
             block: resolved.block,
             alias,
@@ -319,9 +324,11 @@ export function remarkObsidianLinks(ctx: RenderContext, links: WikiLinkTarget[])
             height,
           } as any);
         } else {
+          const meta = ctx.noteMeta.get(resolved.slug);
           const target: WikiLinkTarget = {
             original: targetStr,
             slug: resolved.slug,
+            href: meta?.path ? pathToNoteHref(meta.path) : undefined,
             heading: resolved.heading,
             block: resolved.block,
             alias,
@@ -651,7 +658,7 @@ export function remarkUrlPreviews() {
 export const handlers = {
   wikiLink(_h: any, node: WikiLinkNode) {
     const t = node.target;
-    let href = `/?p=${encodeURIComponent(t.slug)}`;
+    let href = t.href || `/?p=${encodeURIComponent(t.slug)}`;
     if (t.heading) href += `#${encodeURIComponent(slugify(t.heading))}`;
     if (t.block) href += `#^${t.block}`;
     const className = t.exists

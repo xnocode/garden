@@ -26,6 +26,7 @@ import { useRecordVisit } from "./reading-history";
 import { CodeBlockRunner } from "./code-block-runner";
 import { BooksGallery } from "./books-gallery";
 import { useUIStore } from "@/lib/ui-store";
+import { pathToNoteHref } from "@/lib/note-href";
 
 /** Strip a leading <h1>…</h1> from rendered HTML (title shown separately). */
 function stripLeadingH1(html: string, title: string): string {
@@ -293,9 +294,10 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
         if (hash) {
           history.replaceState(null, "", `#${hash}`);
         }
-        const url = `${window.location.origin}/?p=${encodeURIComponent(
-          note.slug
-        )}${hash ? `#${hash}` : ""}`;
+        const url = `${window.location.origin}${pathToNoteHref(
+          note.path,
+          hash || undefined
+        )}`;
         try {
           await navigator.clipboard.writeText(url);
           btn.innerHTML = CHECK_SVG;
@@ -487,15 +489,16 @@ export function NoteView({ note, graph }: { note: NoteDetail; graph?: GraphData 
       const target = (e.target as HTMLElement).closest("a");
       if (!target) return;
       const href = target.getAttribute("href") ?? "";
-      // Internal note links → SPA navigation
-      if (href.startsWith("/?p=")) {
+      // Internal note links → SPA navigation (clean paths & legacy ?p=slug)
+      if (
+        target.classList.contains("internal-link") ||
+        href.startsWith("/?p=") ||
+        (href.startsWith("/") && !href.startsWith("//") && !href.startsWith("/?") && !href.startsWith("/api/") && !href.startsWith("/content-assets/"))
+      ) {
         e.preventDefault();
-        const url = new URL(href, window.location.origin);
-        const slug = url.searchParams.get("p");
-        if (slug) {
-          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-          navigate(`/?p=${encodeURIComponent(slug)}${url.hash}`);
-        }
+        if (target.getAttribute("data-broken") === "true") return;
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        navigate(href);
         return;
       }
       // Tag links

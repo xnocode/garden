@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { GardenLink } from "./vault-link";
+import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
 import type { WritingStatsSummary } from "@/lib/writing-stats";
 
@@ -62,7 +63,7 @@ export function GardenHome({ data }: { data: HomeData }) {
             {featured.map((n) => (
               <li key={n.slug}>
                 <GardenLink
-                  href={`/?p=${encodeURIComponent(n.slug)}`}
+                  href={pathToNoteHref(n.path)}
                   className="text-garden hover:underline font-medium"
                 >
                   {n.title}
@@ -85,7 +86,7 @@ export function GardenHome({ data }: { data: HomeData }) {
             {recent.map((n) => (
               <li key={n.slug}>
                 <GardenLink
-                  href={`/?p=${encodeURIComponent(n.slug)}`}
+                  href={pathToNoteHref(n.path)}
                   className="text-garden hover:underline font-medium"
                 >
                   {n.title}

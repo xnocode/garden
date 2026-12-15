@@ -321,14 +321,20 @@
   border-bottom-color: var(--garden-hover);
 }
 
-/* Internal wikilink style */
+/* Internal & external link styles (matching docs.obsidian.md) */
 .garden-prose a.internal-link {
   border-bottom-color: color-mix(in srgb, var(--garden) 30%, transparent);
 }
 .garden-prose a.internal-link.broken {
-  color: var(--destructive);
-  border-bottom: 1px dashed var(--destructive);
-  opacity: 0.85;
+  color: var(--muted-foreground);
+  border-bottom: 1px dashed var(--border);
+  opacity: 0.55;
+  cursor: default;
+}
+.garden-prose a.external-link::after {
+  content: " ↗";
+  font-size: 0.78em;
+  opacity: 0.65;
 }
 
 .garden-prose strong { color: var(--heading); font-weight: 650; }

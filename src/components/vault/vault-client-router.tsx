@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type {
   NoteSummary,
@@ -55,11 +55,26 @@ interface Props {
 
 export function GardenClientRouter({ data }: Props) {
   const searchParams = useSearchParams();
-  const p = searchParams.get("p") ?? undefined;
+  const pathname = usePathname();
+  const querySlug = searchParams.get("p") ?? undefined;
   const tag = searchParams.get("tag") ?? undefined;
   const view = searchParams.get("view") ?? undefined;
   const q = searchParams.get("q") ?? undefined;
   const readerMode = useUIStore((s) => s.readerMode);
+
+  // Resolve active note slug from either clean path (/Essays/on-thinking) or legacy ?p=slug
+  const p = useMemo(() => {
+    if (querySlug) return querySlug;
+    if (!pathname || pathname === "/") return undefined;
+    const raw = decodeURIComponent(pathname.replace(/^\/+|\/+$/g, ""));
+    const lower = raw.toLowerCase();
+    const matched = data.notes.find(
+      (n) =>
+        n.path.replace(/\.md$/i, "").toLowerCase() === lower ||
+        n.slug.toLowerCase() === lower
+    );
+    return matched?.slug ?? raw.split("/").pop() ?? undefined;
+  }, [querySlug, pathname, data.notes]);
 
   // The #garden-boot script veils the app for direct note/view links until
   // the right view has rendered client-side; lift the veil on first render.

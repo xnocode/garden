@@ -1,6 +1,7 @@
 "use client";
 
 import { navigate } from "./vault-link";
+import { pathToNoteHref } from "@/lib/note-href";
 
 import { useEffect, useRef, useState, useCallback, useMemo, useSyncExternalStore, useDeferredValue } from "react";
 import { Search, FileText, Hash, CornerDownLeft, X, Zap } from "lucide-react";
@@ -267,9 +268,9 @@ export function CommandPalette() {
 
 
   const go = useCallback(
-    (slug: string) => {
+    (notePath: string) => {
       setSearchOpen(false);
-      navigate(`/?p=${encodeURIComponent(slug)}`);
+      navigate(pathToNoteHref(notePath));
     },
     [setSearchOpen]
   );
@@ -283,7 +284,7 @@ export function CommandPalette() {
       setActive((a) => Math.max(a - 1, 0));
     } else if (e.key === "Enter" && results[activeIdx]) {
       e.preventDefault();
-      go(results[activeIdx].slug);
+      go(results[activeIdx].path);
     }
   };
 
@@ -369,7 +370,7 @@ export function CommandPalette() {
                 key={r.slug}
                 ref={(el) => { itemRefs.current[i] = el; }}
                 onMouseEnter={() => setActive(i)}
-                onClick={() => go(r.slug)}
+                onClick={() => go(r.path)}
                 className={`flex w-full items-start justify-between gap-3 rounded-md px-3 py-2 text-left transition-colors ${
                   i === activeIdx
                     ? "bg-accent text-foreground"

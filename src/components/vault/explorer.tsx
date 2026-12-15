@@ -1,6 +1,7 @@
 "use client";
 
 import { GardenLink } from "./vault-link";
+import { pathToNoteHref } from "@/lib/note-href";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useSyncExternalStore } from "react";
 import { ChevronRight } from "lucide-react";
@@ -92,7 +93,7 @@ function TreeNode({
     const isActive = currentSlug === node.slug;
     return (
       <GardenLink
-        href={`/?p=${encodeURIComponent(node.slug!)}`}
+        href={pathToNoteHref(node.path)}
         className={`group flex items-start py-1 pr-2 text-[13.5px] leading-snug transition-colors ${
           depth > 0 ? "border-l border-border/70" : ""
         } ${

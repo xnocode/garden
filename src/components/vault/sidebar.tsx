@@ -6,6 +6,7 @@ import { Search, Sparkles, ArrowRight, X } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
 import { GardenLink, navigate } from "./vault-link";
+import { pathToNoteHref } from "@/lib/note-href";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
 import { HighlightMatch, useNoteSearch } from "./command-palette";
@@ -52,10 +53,10 @@ export function Sidebar({
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, []);
 
-  const openSearchResult = (slug: string) => {
+  const openSearchResult = (notePath: string) => {
     setSearchFocused(false);
     setSearchQuery("");
-    navigate(`/?p=${encodeURIComponent(slug)}`);
+    navigate(pathToNoteHref(notePath));
   };
 
   useRecordVisit(currentSlug, currentSlug);
@@ -108,7 +109,7 @@ export function Sidebar({
                   setActiveIdx((i) => Math.max(i - 1, 0));
                 } else if (e.key === "Enter" && results[clampedIdx]) {
                   e.preventDefault();
-                  openSearchResult(results[clampedIdx].slug);
+                  openSearchResult(results[clampedIdx].path);
                 } else if (e.key === "Escape") {
                   setSearchFocused(false);
                   setSearchQuery("");
@@ -153,7 +154,7 @@ export function Sidebar({
                     key={r.slug}
                     type="button"
                     onMouseEnter={() => setActiveIdx(i)}
-                    onClick={() => openSearchResult(r.slug)}
+                    onClick={() => openSearchResult(r.path)}
                     className={`flex w-full flex-col rounded-md px-3 py-1.5 text-left transition-colors ${
                       i === clampedIdx
                         ? "bg-accent text-foreground"

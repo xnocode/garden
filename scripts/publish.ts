@@ -399,14 +399,14 @@ async function publish() {
   // Build registry for wikilink resolution
   const slugs = new Set(publishable.map((p) => p.slug));
   const aliasToSlug = new Map<string, string>();
-  const noteMeta = new Map<string, { title: string; description?: string }>();
+  const noteMeta = new Map<string, { title: string; description?: string; path?: string }>();
   for (const p of publishable) {
     const relNoExt = p.path.replace(/\.md$/i, "").toLowerCase();
     aliasToSlug.set(p.slug, p.slug);
     aliasToSlug.set(relNoExt, p.slug);
     aliasToSlug.set(p.title.toLowerCase(), p.slug);
     for (const a of p.aliases) aliasToSlug.set(a.toLowerCase(), p.slug);
-    noteMeta.set(p.slug, { title: p.title, description: p.description });
+    noteMeta.set(p.slug, { title: p.title, description: p.description, path: p.path });
   }
 
   // Build notes data for contribution graph (real data, not random)
