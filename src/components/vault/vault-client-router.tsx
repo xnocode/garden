@@ -18,9 +18,7 @@ import {
   SearchView,
   ColophonView,
 } from "@/components/vault/views";
-import { TaskwarriorView } from "@/components/vault/taskwarrior-view";
 import { ChangelogView } from "@/components/vault/changelog-view";
-import { WritingRhythmView } from "@/components/vault/writing-rhythm-view";
 import { Sidebar } from "@/components/vault/sidebar";
 import { RightSidebar } from "@/components/vault/right-sidebar";
 import { MobileSidebar } from "@/components/vault/mobile-sidebar";
@@ -44,9 +42,7 @@ export interface GardenAppData {
     totalVisitors: number;
   };
   onThisDay: NoteSummary[];
-  taskData: any;
   changelogEntries: any[];
-  writingStats: any;
 }
 
 interface Props {
@@ -141,14 +137,8 @@ export function GardenClientRouter({ data }: Props) {
   } else if (view === "colophon") {
     content = <ColophonView noteCount={data.stats.totalNotes} stats={data.stats} />;
     mainWidthClass = "max-w-3xl";
-  } else if (view === "tasks") {
-    content = <TaskwarriorView data={data.taskData} writingStats={data.writingStats} />;
-    mainWidthClass = "max-w-[800px]";
   } else if (view === "changelog") {
     content = <ChangelogView entries={data.changelogEntries} />;
-    mainWidthClass = "max-w-4xl";
-  } else if (view === "rhythm") {
-    content = <WritingRhythmView stats={data.writingStats} />;
     mainWidthClass = "max-w-4xl";
   } else if (q) {
     content = <SearchView q={q} results={searchResults} />;
@@ -169,7 +159,6 @@ export function GardenClientRouter({ data }: Props) {
           tags: data.tags,
           graph: data.graph,
           onThisDay: data.onThisDay,
-          writingStats: data.writingStats,
           stats: data.stats,
         }}
       />

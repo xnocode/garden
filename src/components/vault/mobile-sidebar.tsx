@@ -10,11 +10,9 @@ import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 import { Sprout } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Garden", href: "/", key: "home" },
-  { label: "Manuscripts", href: "/?p=books", key: "books" },
-  { label: "Rhythm", href: "/?view=rhythm", key: "rhythm" },
-  { label: "Taskwarrior", href: "/?view=tasks", key: "tasks" },
-  { label: "About", href: "/?p=about", key: "about" },
+  { label: "Vault", href: "/", key: "home" },
+  { label: "Manuscripts", href: "/Manuscripts/books", key: "books" },
+  { label: "About", href: "/about", key: "about" },
 ];
 
 function useActiveKey(): string {

@@ -13,10 +13,8 @@ import { HighlightMatch, useNoteSearch } from "./command-palette";
 import type { ExplorerNode, NoteSummary } from "@/lib/notes";
 
 const QUICK_LINKS = [
-  { label: "Manuscripts", href: "/?p=books" },
-  { label: "Rhythm", href: "/?view=rhythm" },
-  { label: "Tasks", href: "/?view=tasks" },
-  { label: "About", href: "/?p=about" },
+  { label: "Manuscripts", href: "/Manuscripts/books" },
+  { label: "About", href: "/about" },
 ];
 
 /**

@@ -14,7 +14,6 @@ import { CommandPalette } from "@/components/vault/command-palette";
 import { ReadingProgress } from "@/components/vault/reading-progress";
 import { ShortcutsHelp } from "@/components/vault/shortcuts-help";
 import { getTotalVisitors } from "@/lib/analytics";
-import { getWritingStats } from "@/lib/writing-stats";
 import { GardenClientRouter } from "@/components/vault/vault-client-router";
 import { Suspense } from "react";
 import type { Metadata } from "next";
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   // Load all data in parallel at build time
-  const [notes, explorer, graph, tags, series, stats, onThisDay, writingStats, totalVisitors] =
+  const [notes, explorer, graph, tags, series, stats, onThisDay, totalVisitors] =
     await Promise.all([
       listNotes(),
       getExplorer(),
@@ -53,7 +52,6 @@ export default async function Page() {
       getSeries(),
       getStats(),
       getOnThisDay(),
-      getWritingStats(),
       getTotalVisitors(),
     ]);
 
@@ -63,36 +61,14 @@ export default async function Page() {
   const noteDetails: Record<string, NoteDetail> = {};
 
   // Load static JSON data files
-  let taskData: any = { exportedAt: new Date().toISOString(), stats: { total: 0, pending: 0, completed: 0 }, tasks: [] };
   let changelogEntries: any[] = [];
   try {
     const fs = await import("fs/promises");
     const path = await import("path");
-    const [taskRaw, changelogRaw] = await Promise.all([
-      fs.readFile(path.join(process.cwd(), "src/data/tasks.json"), "utf8").catch(() => "null"),
-      fs.readFile(path.join(process.cwd(), "src/data/changelog.json"), "utf8").catch(() => "[]"),
-    ]);
-    taskData = JSON.parse(taskRaw) ?? taskData;
+    const changelogRaw = await fs
+      .readFile(path.join(process.cwd(), "src/data/changelog.json"), "utf8")
+      .catch(() => "[]");
     changelogEntries = JSON.parse(changelogRaw) ?? [];
-
-    const { isTaskwarriorPublic } = await import("@/lib/settings");
-    const isPublic = await isTaskwarriorPublic();
-    if (!isPublic && taskData) {
-      taskData = {
-        ...taskData,
-        isBlurred: true,
-        tasks: (taskData.tasks || []).map((t: any) => ({
-          ...t,
-          description: "",
-          project: t.project ? "" : null,
-        })),
-        completedTasks: (taskData.completedTasks || []).map((t: any) => ({
-          ...t,
-          description: "",
-          project: t.project ? "" : null,
-        })),
-      };
-    }
   } catch { /* use defaults */ }
 
   const appData = {
@@ -104,9 +80,7 @@ export default async function Page() {
     explorer,
     stats: { ...stats, totalVisitors },
     onThisDay,
-    taskData,
     changelogEntries,
-    writingStats,
   };
 
   return (

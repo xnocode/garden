@@ -69,13 +69,7 @@ async function main() {
     process.exit(1);
   }
 
-  // Step 2: Export Taskwarrior snapshot
-  console.log("\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  console.log("  Step 2/5: Export Taskwarrior data");
-  console.log("  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-  run("bun run scripts/export-tasks.ts", "Snapshotting tasks…");
-
-  // Step 2.5: Keep private notes out of GitHub
+  // Step 2: Keep private notes out of GitHub
   console.log("\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   console.log("  Step 2.5/5: Protecting private notes");
   console.log("  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");

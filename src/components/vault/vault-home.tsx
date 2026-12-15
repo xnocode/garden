@@ -8,7 +8,6 @@ import { useEffect, useState } from "react";
 import { GardenLink } from "./vault-link";
 import { pathToNoteHref } from "@/lib/note-href";
 import type { NoteSummary, TagInfo, GraphData } from "@/lib/notes";
-import type { WritingStatsSummary } from "@/lib/writing-stats";
 
 interface HomeData {
   recent: NoteSummary[];
@@ -16,7 +15,6 @@ interface HomeData {
   tags: TagInfo[];
   graph: GraphData;
   onThisDay: NoteSummary[];
-  writingStats?: WritingStatsSummary;
   stats: {
     totalNotes: number;
     totalWords: number;
@@ -103,25 +101,25 @@ export function GardenHome({ data }: { data: HomeData }) {
       {/* Explore */}
       <section id="explore" className="scroll-mt-10">
         <h2>Explore</h2>
-        <p>Browse by manuscripts, writing activity, or tasks.</p>
+        <p>Browse manuscripts, notebooks, and release history.</p>
         <ul>
           <li>
-            <GardenLink href="/?p=books" className="text-garden hover:underline">
+            <GardenLink href="/Manuscripts/books" className="text-garden hover:underline">
               Manuscripts &amp; Notebooks
             </GardenLink>{" "}
             <span className="text-muted-foreground">— Handwritten notebooks and study PDFs</span>
           </li>
           <li>
-            <GardenLink href="/?view=rhythm" className="text-garden hover:underline">
-              Writing rhythm
+            <GardenLink href="/?view=colophon" className="text-garden hover:underline">
+              Colophon
             </GardenLink>{" "}
-            <span className="text-muted-foreground">— Activity streaks and contribution history</span>
+            <span className="text-muted-foreground">— How this vault is built and published</span>
           </li>
           <li>
-            <GardenLink href="/?view=tasks" className="text-garden hover:underline">
-              Taskwarrior
+            <GardenLink href="/?view=changelog" className="text-garden hover:underline">
+              Changelog
             </GardenLink>{" "}
-            <span className="text-muted-foreground">— Active tasks and study progress</span>
+            <span className="text-muted-foreground">— Release notes and feature updates</span>
           </li>
         </ul>
       </section>

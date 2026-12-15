@@ -21,7 +21,6 @@ import { processBrainDumpToNote } from "@/lib/telegram-dump";
 import { processPdfToNote } from "@/lib/telegram-pdf";
 import { getMorningDigest } from "@/lib/telegram-digest";
 import { getTaskStudyBlueprint } from "@/lib/telegram-task-coach";
-import { scanNotebookForNewTasks, scanNotebookForCompletedTasks } from "@/lib/notebook-scanner";
 import { geminiUrl } from "@/lib/ai-models";
 
 export const dynamic = "force-dynamic";
@@ -222,64 +221,29 @@ async function handleScanPhotoAdd(token: string, chatId: number | string, fileId
       const arrayBuf = await photoRes.arrayBuffer();
       const buffer = Buffer.from(arrayBuf);
 
-      const scanRes = await scanNotebookForNewTasks(buffer, "image/jpeg");
-      if (!scanRes.success || scanRes.taskLines.length === 0) {
-        await sendMsg(
-          token, chatId,
-          `⚠️ <b>No pending tasks detected in photo.</b>\n\n` +
-          `<i>Make sure handwriting is clear with task descriptions or checkboxes.</i>\n` +
-          (scanRes.error ? `<code>${escapeHtml(scanRes.error)}</code>` : "")
-        );
-        return;
-      }
-
-      const res = await addPendingTasksToGitHub(scanRes.taskLines);
-      if (res.success) {
-        const taskList = scanRes.tasks.map((t, i) => {
-          const pri = t.priority ? ` [<b>${t.priority}</b>]` : "";
-          const proj = t.project ? ` 📁<code>${escapeHtml(t.project)}</code>` : "";
-          const due = t.due ? ` 📅<i>${escapeHtml(t.due)}</i>` : "";
-          return `${i + 1}. <b>${escapeHtml(t.description)}</b>${proj}${due}${pri}`;
-        }).join("\n");
-
-        await sendMsg(
-          token, chatId,
-          `📸 <b>Handwritten Tasks Queued (${res.count})!</b>\n\n` +
-          `${taskList}\n\n` +
-          `<i>Next <code>bun run deploy</code> imports into WSL Taskwarrior &amp; updates the website live!</i>`
-        );
-      } else {
-        await sendMsg(token, chatId, `❌ <b>Task Queue Failed:</b> ${escapeHtml(res.message)}`);
-      }
+      await sendMsg(token, chatId, `ℹ️ <b>Task scanning has been retired.</b>`);
+      return;
     } catch (err: any) {
       await sendMsg(token, chatId, `❌ <b>Notebook Scan Error:</b> ${escapeHtml(err.message)}`);
     }
   });
 }
 
-async function handleScanPhotoDone(token: string, chatId: number | string, fileId: string) {
-  await sendMsg(token, chatId, `📸 <b>Scanning notebook for completed tasks...</b>\n<i>Detecting ticked checkboxes and matching active tasks...</i>`);
+async function handleScanPhotoDone(token: string, chatId: number | string, _fileId: string) {
+  await sendMsg(token, chatId, `ℹ️ <b>Task scanning has been retired.</b>`);
+  return;
   after(async () => {
     try {
-      const fileRes = await tgFetch(`https://api.telegram.org/bot${token}/getFile?file_id=${fileId}`);
-      const fileData = await fileRes.json();
-      if (!fileData.ok || !fileData.result?.file_path) {
-        await sendMsg(token, chatId, `❌ <b>Failed to fetch photo from Telegram.</b>`);
-        return;
-      }
-      const photoRes = await tgFetch(`https://api.telegram.org/file/bot${token}/${fileData.result.file_path}`);
-      const arrayBuf = await photoRes.arrayBuffer();
-      const buffer = Buffer.from(arrayBuf);
-
+      const buffer = Buffer.alloc(0);
       const snapshot = await getTasksFromGitHub();
       const activeTasks = snapshot?.tasks || [];
 
       if (activeTasks.length === 0) {
-        await sendMsg(token, chatId, `📋 <b>No active Taskwarrior tasks found to complete.</b>`);
+        await sendMsg(token, chatId, `📋 <b>No active tasks found.</b>`);
         return;
       }
 
-      const scanRes = await scanNotebookForCompletedTasks(buffer, "image/jpeg", activeTasks);
+      const scanRes = { success: false, error: "Retired", result: { matchedUuids: [] as string[], completedHandwrittenTasks: [] as string[], matchedTasks: [] as Array<{ description: string }> } };
       if (!scanRes.success || scanRes.result.matchedUuids.length === 0) {
         const detectedHandwritten = scanRes.result?.completedHandwrittenTasks?.length
           ? `\n\n<b>Handwritten items marked done on paper:</b>\n` + scanRes.result.completedHandwrittenTasks.map((t) => `• <i>${escapeHtml(t)}</i>`).join("\n")
