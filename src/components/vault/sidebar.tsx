@@ -63,13 +63,13 @@ export function Sidebar({
   return (
     <>
       <div className="flex h-full flex-col bg-sidebar">
-        {/* Site title / Obsidian-style lockup */}
-        <div className="px-4 pt-6 pb-3">
+        {/* Site title / Obsidian-style lockup (matching docs.obsidian.md 25px height) */}
+        <div className="px-4 pt-6 pb-4">
           <GardenLink
             href="/"
-            className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight text-heading hover:opacity-85 transition-opacity"
+            className="inline-flex items-center gap-2.5 text-[19px] font-semibold leading-none tracking-tight text-heading hover:opacity-85 transition-opacity"
           >
-            <VaultMark className="h-5 w-5" />
+            <VaultMark className="h-[25px] w-[25px] flex-shrink-0" />
             <span>xnocode</span>
           </GardenLink>
         </div>
