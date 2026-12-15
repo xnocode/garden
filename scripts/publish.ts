@@ -656,6 +656,20 @@ async function exportJsonData(rendered: RenderedNote[]) {
     "utf8"
   );
 
+  // Sync optional folder order config (content/_folder-order.json -> src/data/folder-order.json)
+  const folderOrderSrc = join(CONTENT_DIR, "_folder-order.json");
+  let folderOrderJson = "{}";
+  if (existsSync(folderOrderSrc)) {
+    try {
+      const rawOrder = await readFile(folderOrderSrc, "utf8");
+      JSON.parse(rawOrder);
+      folderOrderJson = rawOrder.trim() + "\n";
+    } catch {
+      folderOrderJson = "{}\n";
+    }
+  }
+  await writeFile(join(dataDir, "folder-order.json"), folderOrderJson, "utf8");
+
   // Export per-note static JSON files (public/notes/<slug>.json) for scalable lazy-loading
   try {
     execSync("bun run scripts/export-note-pages.ts", { stdio: "inherit" });

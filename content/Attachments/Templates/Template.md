@@ -10,10 +10,59 @@ const cleanTitle = !isUntitled
       .replace(/\b[a-z]/g, c => c.toUpperCase())
   : "";
 
-// Per-folder / per-subfolder order numbering starting at 1.
-// Only checks notes in the current folder; if the chosen order collides,
-// shifts only the contiguous collision chain [parsedOrder, cursor - 1] by +1.
 const curFolder = tp.file.folder(true);
+
+// --- 1. Subfolder / sub-subfolder order (stored in _folder-order.json) ---
+if (curFolder && curFolder.includes("/")) {
+  const orderFilePath = "_folder-order.json";
+  let folderMap = {};
+  const existingOrderFile = app.vault.getAbstractFileByPath(orderFilePath);
+  if (existingOrderFile) {
+    try {
+      folderMap = JSON.parse(await app.vault.read(existingOrderFile));
+    } catch {
+      folderMap = {};
+    }
+  }
+
+  if (!(curFolder in folderMap)) {
+    const parentPrefix = curFolder.slice(0, curFolder.lastIndexOf("/") + 1);
+    const siblings = Object.entries(folderMap).filter(([k]) => {
+      if (!k.startsWith(parentPrefix)) return false;
+      const rest = k.slice(parentPrefix.length);
+      return !rest.includes("/");
+    });
+    const maxSib = siblings.reduce((m, [, v]) => Math.max(m, Number(v) || 0), 0);
+    const sug = siblings.length > 0 ? String(maxSib + 1) : "1";
+    const sfInput = await tp.system.prompt(`Subfolder order for "${curFolder}" (empty = A-Z)`, sug);
+    const sfOrder = sfInput && sfInput.trim() !== "" && !Number.isNaN(Number(sfInput.trim()))
+      ? Number(sfInput.trim())
+      : null;
+
+    if (sfOrder !== null) {
+      const used = new Set(siblings.map(([, v]) => Number(v)));
+      if (used.has(sfOrder)) {
+        let cursor = sfOrder;
+        while (used.has(cursor)) cursor++;
+        for (const [k, v] of siblings) {
+          const num = Number(v);
+          if (num >= sfOrder && num < cursor) {
+            folderMap[k] = num + 1;
+          }
+        }
+      }
+      folderMap[curFolder] = sfOrder;
+      const serialized = JSON.stringify(folderMap, null, 2) + "\n";
+      if (existingOrderFile) {
+        await app.vault.modify(existingOrderFile, serialized);
+      } else {
+        await app.vault.create(orderFilePath, serialized);
+      }
+    }
+  }
+}
+
+// --- 2. Note order inside current folder (starts at 1 per folder) ---
 let subMax = 0;
 let hasNumbered = false;
 const folderNumbered = [];
@@ -35,7 +84,7 @@ for (const f of app.vault.getMarkdownFiles()) {
 }
 
 const defaultOrder = hasNumbered ? String(subMax + 1) : "";
-const orderInput = await tp.system.prompt("Order number (empty = alphabetical)", defaultOrder);
+const orderInput = await tp.system.prompt("Note order number (empty = alphabetical)", defaultOrder);
 const parsedOrder =
   orderInput && orderInput.trim() !== "" && !Number.isNaN(Number(orderInput.trim()))
     ? Number(orderInput.trim())
