@@ -6,6 +6,7 @@ import { Search, Sparkles, ArrowRight, X } from "lucide-react";
 import { useRecordVisit } from "./reading-history";
 import { Explorer } from "./explorer";
 import { GardenLink, navigate } from "./vault-link";
+import { VaultMark } from "./vault-mark";
 import { pathToNoteHref } from "@/lib/note-href";
 import { ThemeToggle } from "./theme-toggle";
 import { AISearchModal } from "./ai-search-modal";
@@ -68,14 +69,7 @@ export function Sidebar({
             href="/"
             className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight text-heading hover:opacity-85 transition-opacity"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5 text-garden"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 2L4.5 6.5 3 14.5 10.5 22l7-3.5L21 10l-9-8zm0 2.6l6.1 5.4-2.3 6.5-5.3 2.7-5-5 1.1-6.1L12 4.6z" />
-            </svg>
+            <VaultMark className="h-5 w-5" />
             <span>xnocode</span>
           </GardenLink>
         </div>

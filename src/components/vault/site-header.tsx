@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { GardenLink } from "./vault-link";
-import { Search, Menu, Sprout, Sparkles } from "lucide-react";
+import { Search, Menu, Sparkles } from "lucide-react";
+import { VaultMark } from "./vault-mark";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useUIStore } from "@/lib/ui-store";
 import { ThemeToggle } from "./theme-toggle";
@@ -51,7 +52,7 @@ export function SiteHeader() {
             className="group flex items-center gap-2 font-serif text-lg font-semibold tracking-tight text-heading"
           >
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-garden/10 text-garden ring-1 ring-garden/30 transition-transform group-hover:scale-105">
-              <Sprout className="h-4 w-4" />
+              <VaultMark className="h-4 w-4" />
             </span>
             <span className="hidden sm:inline">xnocode</span>
           </GardenLink>
